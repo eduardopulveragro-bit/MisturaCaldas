@@ -1,6 +1,6 @@
 nome,nomes_alternativos,registro_mapa,formulacao,posicao,fonte,data_conferencia,principio_ativo
 Roundup Original DI,Roundup|Glifosato|Glifosato Nufarm|Glifos|Original Mais|Original DI|Xeque Mate|Trop|Trop Max|Crucial|Glyphosate|Glyphosate SL|Glyphosate isopropyl,,SL,16,placeholder removido - aguarda registro MAPA real,2024-01-10,glifosato
-Engeo Pleno S,Engeo|Engeo Pleno,,SC,8,placeholder removido - aguarda registro MAPA real,2024-01-10,tiametoxam+lambda-cialotrina
+Engeo Pleno S,Engeo|Engeo Pleno|Eforia|Eforia ZC|Engeo Pleno ZC|Eforia Syngenta,,SC,8,placeholder removido - aguarda registro MAPA real,2024-01-10,tiametoxam+lambda-cialotrina
 Lannate BR,Lannate|Metomil|Lannate 215|Metomil SL|Lannate 215 SL,123860,SL,16,ADAPAR PR — bula PDF 2026,2026-11-24,metomil
 Opera Ultra,Opera|Opera 183|Opera SE|Piraclostrobina+Epoxiconazol SE|Opera Ultra BASF,9310,SE,10,ADAPAR PR — bula PDF 2026,2026-11-24,piraclostrobina+epoxiconazol
 Score,Score 250 EC|Difenoconazol|Fleris|Difo 250|Agrotop|Pilardifen|Ditor|Kaori|Score Ultra|Difenoconazol EC|Difenconazol|Difenoconazole,002894,EC,11,ADAPAR PR — bula PDF 2026,2026-11-24,difenoconazol
@@ -41,7 +41,7 @@ Diflumax,Diflumax 240 SC,162017,SC,8,Siagro ADAPAR 2025,2026-11-24,diflubenzurom
 Ademir Wet,Ademir,,ADJUVANTE,2,adjuvante condicionador de calda,2026-10-09,
 Soberan,Soberam|Soberan 420 SC|Tembotriona,5108,SC,8,Siagro ADAPAR 2025,2026-11-24,tembotriona
 Kasumin,Kassumin|Kasumaiz|Casugamicina,1648702,SL,16,Siagro ADAPAR 2025,2026-11-24,casugamicina
-Belt,Belt 480 SC|Flubendiamida|Belt SC|Flubendiamida SC|Flubendiamide|Flubendiamide SC,02509,SC,8,ADAPAR PR — bula PDF 2026,2026-11-24,flubendiamida
+Belt,Belt 480 SC|Flubendiamida|Belt SC|Flubendiamida SC|Flubendiamide|Flubendiamide SC|Belt Smart|Belt Smart SC,02509,SC,8,ADAPAR PR — bula PDF 2026,2026-11-24,flubendiamida
 Multikel Zinco,Multikel Zn|Multikel,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,
 Biocomoni,BioCoMoNi|Bio Co Mo Ni|Multi Biocomoni|Multi BioCoMoNi|Biocomini|Multi Biocomini,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,
 Terpen,Terpen Óleo de Laranja|Terpem|Terpen Agro,,OLEO_LARANJA,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,d-limoneno
@@ -480,7 +480,7 @@ Blazer 240 SL,Blazer|Blazer SL|Blazer BASF|Acifluorfena-sodica SL|Acifluorfena|T
 Milagro SC,Milagro|Milagro Syngenta|Nicossulfuron SC Syngenta milho,,SC,8,pesquisa web — soja/milho,2026-11-11,nicossulfuron
 Principal WG,Principal|Principal Corteva|Nicossulfuron+Rimsulfuron WG milho,,WG,6,pesquisa web — soja/milho,2026-11-11,nicossulfuron+rimsulfuron
 Convey SC,Convey|Convey FMC|Flumicloraque-pentilico SC FMC soja,,SC,8,pesquisa web — soja/milho,2026-11-11,flumicloraque-pentilico
-Voliam Flexi SC,Voliam Flexi|Voliam Flexi Syngenta|Clorantraniliprole+Tiametoxam SC,2413,SC,8,Siagro ADAPAR 2025,2026-11-24,clorantraniliprole+tiametoxam
+Voliam Flexi SC,Voliam Flexi|Voliam Flexi Syngenta|Clorantraniliprole+Tiametoxam SC|Durivo|Durivo SC|Durivo Syngenta,2413,SC,8,Siagro ADAPAR 2025,2026-11-24,clorantraniliprole+tiametoxam
 Transform WG,Transform|Transform Corteva|Transform 240 WG|Sulfoxaflor WG,,WG,6,pesquisa web — soja/milho,2026-11-11,sulfoxaflor
 Chess WG,Chess|Chess Syngenta|Pimetrozina WG Syngenta aficida|Pimetrozina,3308,WG,6,Siagro ADAPAR 2025,2026-11-24,pimetrozina
 Danirun EC,Danirun|Danirun Sipcam|Fenpiroximato EC acaricida,,EC,11,pesquisa web — soja/milho,2026-11-11,fenpiroximato
@@ -672,7 +672,7 @@ Adver 240 SC,Adver SC|Adver 240|Clorfenapir Tecnomyl|Clorfenapir,01522,SC,8,pesq
 Viance,Viance 240 EC|Viance cletodim,28917,EC,11,pesquisa web — reg MAPA 28917 Tecnomyl cletodim 240g/L EC graminicida,2026-11-19,cletodim
 Mbio Stimulus,MBio Stimulus|Mbio|Stimulus Mosaic,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,aminoacidos
 Lift Oil Union,Lift Oil|LiftOil Union,,OLEO_MINERAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-26,oleo mineral
-Engenia 480 SL,Engenia|Engenia BASF|Engenia dicamba|Dicamba 480 BASF|Dicamba BASF,,SL,16,cadastro manual — herbicida SL dicamba BASF tecnologia Xtend soja,2026-11-21,dicamba
+Engenia 480 SL,Engenia|Engenia BASF|Engenia dicamba|Dicamba 480 BASF|Dicamba BASF|Xtendimax|Xtendimax 2|Xtendicam|Xtendimax Bayer,,SL,16,cadastro manual — herbicida SL dicamba BASF tecnologia Xtend soja,2026-11-21,dicamba
 Neoron 500 EC,Neoron|Neoron EC|Bromopropilato EC|Neoron Syngenta,,EC,11,cadastro manual — acaricida EC bromopropilato Syngenta citros/algodao,2026-11-21,bromopropilato
 Lebaycid 500 EC,Lebaycid|Lebaycid EC|Fenoato EC|Fentião EC|Fentoato Bayer,,EC,11,cadastro manual — acaricida/inseticida EC fentoato Bayer cafe/citros,2026-11-21,fentoato
 Ambush EC,Ambush 500|Ambush EC Syngenta|Permetrina 500 EC|Permethrin|Permethrin EC|Permethrina EC,,EC,11,cadastro manual — inseticida EC permetrina Syngenta algodao/soja,2026-11-21,permetrina
@@ -1024,3 +1024,6 @@ Aminovance,"aminovance foliar,aminovance fertilizante",,FERTILIZANTE,18,usuario,
 Judoka,"judoka inseticida,judoka lambda",1911,EC,11,consulta web - Tecnomyl MAPA 1911,2026-11-29,lambda-cialotrina
 Adephix,"adephix syntech,adephix adjuvante,syntech adephix",,ADJUVANTE,2,consulta web - Syntech Agro adjuvante tecnologia aplicacao,2026-11-29,tensoativos+dispersantes
 Prover,"prover herbicida,prover pre-emergente",,EC,11,pendente confirmacao - usuario disse que e pre-emergente; confirmar empresa e principio ativo,2026-11-29,desconhecido
+Vantacor,"vantacor fmc,vantacor 300 sc,clorantraniliprole 300 sc fmc,rynaxypyr 300 sc",,SC,8,consulta ADAPAR — FMC inseticida clorantraniliprole 300 SC lepidopteros,2026-11-29,clorantraniliprole
+Instivo,"instivo bayer,instivo sc,flupyradifurone spirotetramat,sivanto movento combo",,SC,8,consulta ADAPAR — Bayer inseticida SC sugadores flupyradifurone+spirotetramat,2026-11-29,flupyradifurone+spirotetramat
+Flexstar GT,"flexstar gt syngenta,fomesafen glifosato,flexstar",,SL,16,consulta ADAPAR — Syngenta herbicida SL fomesafen+glifosato pos-emergente soja,2026-11-29,fomesafen+glifosato
