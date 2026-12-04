@@ -760,7 +760,9 @@ def delta_t():
 @login_required
 def api_buscar_produtos():
     import csv as _csv
-    q = request.args.get("q", "").strip().lower()
+    from src.ordenacao import _normalizar
+    q = _normalizar(request.args.get("q", ""))
+    tokens = q.split()
     if len(q) < 2:
         return jsonify([])
     caminho = Path(__file__).parent / "data" / "produtos.csv"
@@ -770,29 +772,38 @@ def api_buscar_produtos():
             for row in _csv.DictReader(f):
                 nome = row.get("nome", "").strip()
                 aliases_raw = row.get("nomes_alternativos", "")
-                todos = [nome] + [a.strip() for a in aliases_raw.split("|") if a.strip()]
-                match = next((n for n in todos if q in n.lower()), None)
-                if match:
-                    resultados.append({
-                        "nome": nome,
-                        "formulacao": row.get("formulacao", ""),
-                        "principio_ativo": row.get("principio_ativo", ""),
-                        "match": match,
-                    })
+                nomes = [_normalizar(n) for n in [nome] + [a for a in aliases_raw.split("|") if a.strip()]]
+                pa = _normalizar(row.get("principio_ativo", "") or "")
+                palavras = {w for n in nomes for w in n.split()}
+
+                # cada termo digitado precisa aparecer no nome, apelidos ou princípio ativo
+                score = 0
+                for t in tokens:
+                    if any(n.startswith(t) for n in nomes):
+                        score += 0
+                    elif any(w.startswith(t) for w in palavras):
+                        score += 1
+                    elif any(t in n for n in nomes):
+                        score += 2
+                    elif t in pa:
+                        score += 3
+                    else:
+                        score = None
+                        break
+                if score is None:
+                    continue
+                if q in nomes:
+                    score -= 1
+                resultados.append((score, nome.lower(), {
+                    "nome": nome,
+                    "formulacao": row.get("formulacao", ""),
+                    "principio_ativo": row.get("principio_ativo", ""),
+                }))
     except OSError:
         return jsonify([])
 
-    def _sort_key(r):
-        m = r["match"].lower()
-        n = r["nome"].lower()
-        if m == q or n == q:
-            return 0
-        if m.startswith(q) or n.startswith(q):
-            return 1
-        return 2
-
-    resultados.sort(key=_sort_key)
-    return jsonify(resultados[:10])
+    resultados.sort(key=lambda r: (r[0], r[1]))
+    return jsonify([r[2] for r in resultados[:10]])
 
 
 @app.route("/clientes")
