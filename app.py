@@ -647,14 +647,16 @@ def processar():
         if not cliente_form or (cliente_form.get("usuario_id") and cliente_form["usuario_id"] != current_user.id):
             cliente_id_form = None
 
-    # Registrar uso automaticamente a cada calda processada
+    # Registrar a calda automaticamente. Se o formulário informa o registro da geração anterior
+    # (mesma fazenda e talhão), atualiza esse registro em vez de criar outro.
+    historico_id = None
     try:
-        historico_mod.criar({
+        campos = {
             "usuario_id": current_user.id,
             "cliente_id": cliente_id_form,
             "talhao": request.form.get("talhao", "").strip()[:120],
             "mensagem_original": mensagem,
-            "cultura": (operacao.get("cultura") or "").strip(),
+            "cultura": (operacao.get("cultura") or "").strip() or None,
             "vazao_L_ha": operacao.get("vazao_L_ha"),
             "area_ha": operacao.get("area_tanque_ha"),
             "produtos": [
@@ -672,11 +674,19 @@ def processar():
                 for it in itens_ordenados
             ],
             "operacao": operacao if operacao else None,
-        })
+        }
+        registro = None
+        historico_id_form = request.form.get("historico_id", "").strip()
+        if historico_id_form:
+            registro = historico_mod.atualizar(historico_id_form, current_user.id, campos)
+        if not registro:
+            registro = historico_mod.criar(campos)
+        historico_id = (registro or {}).get("id")
     except Exception as e:
         logger.warning("auto-historico: %s", e)
 
     return jsonify({
+        "historico_id": historico_id,
         "ordem": [
             {
                 "posicao": it["posicao"],
@@ -918,6 +928,11 @@ def api_historico_criar():
     dados = request.get_json(silent=True) or {}
     dados["usuario_id"] = current_user.id
     try:
+        registro = None
+        if dados.get("historico_id"):
+            registro = historico_mod.atualizar(dados["historico_id"], current_user.id, dados)
+        if registro:
+            return jsonify(registro), 200
         registro = historico_mod.criar(dados)
         return jsonify(registro), 201
     except Exception as e:

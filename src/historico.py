@@ -91,6 +91,43 @@ def criar(dados: dict) -> dict:
     return r.json()[0]
 
 
+def atualizar(historico_id: str, usuario_id: str, dados: dict) -> dict | None:
+    """Atualiza só os campos informados. Devolve None se o registro não existe ou não é do usuário."""
+    if not _disponivel():
+        raise RuntimeError("Supabase não configurado — histórico não disponível")
+    try:
+        historico_id = str(uuid.UUID(str(historico_id)))
+    except ValueError:
+        return None
+    row: dict = {}
+    for k in ("data_aplicacao", "cultura", "talhao", "notas", "mensagem_original"):
+        if dados.get(k) is not None:
+            row[k] = str(dados[k]).strip()
+    for k in ("produtos", "operacao", "cliente_id"):
+        if dados.get(k) is not None:
+            row[k] = dados[k]
+    for destino, origens in (("area_ha", ("area_ha",)), ("vazao_l_ha", ("vazao_L_ha", "vazao_l_ha")),
+                             ("temp_amb", ("temp_amb",)), ("rh_amb", ("rh_amb",)), ("delta_t", ("delta_t",))):
+        for o in origens:
+            if dados.get(o) is not None:
+                row[destino] = _float_ou_none(dados[o])
+                break
+    if not row:
+        return {"id": historico_id}
+    url = _url("/rest/v1/historico_caldas") + f"?id=eq.{historico_id}&usuario_id=eq.{usuario_id}"
+    r = requests.patch(url, headers=_headers(), json=row, timeout=10)
+    for coluna in ("mensagem_original", "cliente_id"):
+        if not r.ok and r.status_code == 400 and coluna in r.text and coluna in row:
+            row.pop(coluna)
+            r = requests.patch(url, headers=_headers(), json=row, timeout=10)
+    if not r.ok:
+        import logging as _log
+        _log.getLogger(__name__).error("historico atualizar %s: %s", r.status_code, r.text)
+        raise RuntimeError(f"Supabase {r.status_code}: {r.text}")
+    registros = r.json()
+    return registros[0] if registros else None
+
+
 def excluir(historico_id: str, usuario_id: str) -> bool:
     if not _disponivel():
         return False

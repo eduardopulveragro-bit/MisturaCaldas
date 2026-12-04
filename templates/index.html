@@ -838,7 +838,14 @@
       {% if current_user.tipo == 'consultor' %}
       if (clienteSel && clienteSel.value) fd.set('cliente_id', clienteSel.value);
       {% endif %}
-      fd.set('talhao', (document.getElementById('nome-aplicacao').value || '').trim());
+      const talhaoAtual = (document.getElementById('nome-aplicacao').value || '').trim();
+      const clienteAtual = fd.get('cliente_id') || '';
+      fd.set('talhao', talhaoAtual);
+      // Mesma fazenda e talhão logo após a geração anterior: atualiza o registro em vez de criar outro
+      const h = window._hist;
+      if (h && h.id && h.cliente === clienteAtual && h.talhao === talhaoAtual && Date.now() - h.ts < 30 * 60 * 1000) {
+        fd.set('historico_id', h.id);
+      }
       if (formulacoesExtra) {
         fd.set('formulacoes', JSON.stringify(formulacoesExtra));
       }
@@ -852,6 +859,9 @@
           status.className = 'erro';
           return;
         }
+        window._hist = dados.historico_id
+          ? { id: dados.historico_id, cliente: clienteAtual, talhao: talhaoAtual, ts: Date.now() }
+          : null;
 
         const desconhecidos = dados.ordem.filter(it => (it.formulacao || '').toUpperCase() === 'DESCONHECIDA');
 
@@ -1516,6 +1526,7 @@
       const payload = {
         data_aplicacao: data,
         cliente_id: clienteIdVal,
+        historico_id: window._hist ? window._hist.id : undefined,
         cultura: document.getElementById('hst-cultura').value.trim(),
         talhao:  document.getElementById('hst-talhao').value.trim(),
         area_ha: document.getElementById('hst-area').value || null,
