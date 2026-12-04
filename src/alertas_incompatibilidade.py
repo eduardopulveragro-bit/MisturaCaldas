@@ -21,6 +21,11 @@ def _eh_glifosato(item: dict) -> bool:
     return any(x in n for x in ("glifosato", "roundup", "glifos", "touchdown", "zapp"))
 
 
+def _eh_fomesafen(item: dict) -> bool:
+    n = _norm(item["produto"])
+    return any(x in n for x in ("fomesafen", "flexstar", "reflex"))
+
+
 def _eh_24d(item: dict) -> bool:
     n = _norm(item["produto"])
     return any(x in n for x in ("2,4-d", "2,4 d", "2,4d", "2.4-d", "aminol", "dma 806", "u-46", "u46", "enlist", "tordon"))
@@ -36,6 +41,18 @@ def verificar_incompatibilidades(itens: list[dict], vazao_L_ha: float | None) ->
     mancozeb_items = [it for it in itens if _eh_mancozeb(it)]
     glif_items = [it for it in itens if _eh_glifosato(it)]
     d24_items = [it for it in itens if _eh_24d(it)]
+    fomes_items = [it for it in itens if _eh_fomesafen(it)]
+    glif_wg_items = [it for it in glif_items if (it.get("formulacao") or "").upper() == "WG"]
+
+    if fomes_items and glif_wg_items:
+        alertas.append({
+            "nivel": "medio",
+            "mensagem": (
+                f"ORDEM CRÍTICA: {fomes_items[0]['produto']} deve entrar ANTES de "
+                f"{glif_wg_items[0]['produto']} (Glifosato WG). "
+                "WG adicionado primeiro causa incompatibilidade na calda."
+            ),
+        })
 
     if not mancozeb_items or not glif_items:
         # Vazão baixa só alerta quando glifosato SL está junto com 2,4-D

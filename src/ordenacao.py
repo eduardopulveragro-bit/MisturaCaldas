@@ -207,6 +207,7 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) ->
     resultado = _prediluir_graminicida_oleo(resultado)
     resultado = _prediluir_abamectina_oleo(resultado)
     resultado = _separar_glif_24d(resultado)
+    resultado = _posicionar_fomesafen_ante_wg(resultado)
     resultado = _posicionar_foliares(resultado)
     resultado = _posicionar_actron_ativon(resultado)
     return resultado
@@ -234,6 +235,16 @@ def _eh_24d(item: dict) -> bool:
 def _eh_ally(item: dict) -> bool:
     termos = ("ally", "metsulfuron", "metsulfurom")
     return any(t in txt for txt in _textos_item(item) for t in termos)
+
+
+def _eh_fomesafen(item: dict) -> bool:
+    termos = ("fomesafen",)
+    nomes_marca = ("flexstar", "reflex")
+    textos = _textos_item(item)
+    if any(t in txt for txt in textos for t in termos):
+        return True
+    nome = _normalizar(item.get("produto", "") or "")
+    return any(n in nome for n in nomes_marca)
 
 
 def _eh_graminicida_ec(item: dict) -> bool:
@@ -538,6 +549,34 @@ def _posicionar_actron_ativon(resultado: list[dict]) -> list[dict]:
             ponto = i + 1
     for i, alvo in enumerate(alvos):
         resultado.insert(ponto + i, alvo)
+    return resultado
+
+
+def _posicionar_fomesafen_ante_wg(resultado: list[dict]) -> list[dict]:
+    """Fomesafen SL + Glifosato WG: fomesafen ANTES do WG.
+    WG primeiro → incompatibilidade; fomesafen primeiro → compatível."""
+    item_fomes = None
+    item_glif_wg = None
+    for item in resultado:
+        if _eh_fomesafen(item) and not item_fomes:
+            item_fomes = item
+        if (_eh_glifosato(item)
+                and (item.get("formulacao") or "").upper() == "WG"
+                and not item_glif_wg):
+            item_glif_wg = item
+
+    if not item_fomes or not item_glif_wg:
+        return resultado
+
+    idx_fomes = resultado.index(item_fomes)
+    idx_wg = resultado.index(item_glif_wg)
+
+    if idx_fomes < idx_wg:
+        return resultado  # já correto
+
+    resultado.remove(item_fomes)
+    idx_wg = resultado.index(item_glif_wg)
+    resultado.insert(idx_wg, item_fomes)
     return resultado
 
 
