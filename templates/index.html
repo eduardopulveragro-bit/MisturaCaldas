@@ -91,8 +91,8 @@
     }
 
     .campos-operacao { display: flex; gap: 10px; margin-bottom: 16px; }
-    .campo-num { flex: 1; }
-    .campo-num input { text-align: center !important; }
+    .campo-num { flex: 1; min-width: 0; }
+    .campo-num input { text-align: center !important; width: 100%; min-width: 0; box-sizing: border-box; }
     .campo-num .unidade { font-size: 11px; color: #9CA3AF; text-align: center; margin-top: 4px; }
 
     /* Buttons */
@@ -256,7 +256,7 @@
     .prod-sug-vazio { padding: 12px 14px; text-align: center; color: #9CA3AF; font-size: 13px; }
 
     @media (max-width: 600px) {
-      .card { padding: 16px; }
+      .card-body { padding: 16px; }
       table.ordem { font-size: 12px; }
       table.ordem th, table.ordem td { padding: 5px 4px; }
     }
