@@ -553,8 +553,9 @@ def _posicionar_actron_ativon(resultado: list[dict]) -> list[dict]:
 
 
 def _posicionar_fomesafen_ante_wg(resultado: list[dict]) -> list[dict]:
-    """Fomesafen SL + Glifosato WG: fomesafen ANTES do WG.
-    WG primeiro → incompatibilidade; fomesafen primeiro → compatível."""
+    """Fomesafen SL + Glifosato WG: fomesafen vai PRIMEIRO (logo após adjuvantes),
+    glifosato WG vai por ÚLTIMO (antes de foliares/fertilizantes).
+    WG adicionado antes do fomesafen causa incompatibilidade na calda."""
     item_fomes = None
     item_glif_wg = None
     for item in resultado:
@@ -568,15 +569,23 @@ def _posicionar_fomesafen_ante_wg(resultado: list[dict]) -> list[dict]:
     if not item_fomes or not item_glif_wg:
         return resultado
 
-    idx_fomes = resultado.index(item_fomes)
-    idx_wg = resultado.index(item_glif_wg)
-
-    if idx_fomes < idx_wg:
-        return resultado  # já correto
-
+    # Move fomesafen para logo após o último adjuvante/condicionador (pos ≤ 2)
     resultado.remove(item_fomes)
-    idx_wg = resultado.index(item_glif_wg)
-    resultado.insert(idx_wg, item_fomes)
+    ponto_inicio = 0
+    for i, item in enumerate(resultado):
+        if item["posicao"] <= 2:
+            ponto_inicio = i + 1
+    resultado.insert(ponto_inicio, item_fomes)
+
+    # Move glifosato WG para o final (antes de foliares pos ≥ 18)
+    resultado.remove(item_glif_wg)
+    ponto_final = len(resultado)
+    for i, item in enumerate(resultado):
+        if item["posicao"] >= 18:
+            ponto_final = i
+            break
+    resultado.insert(ponto_final, item_glif_wg)
+
     return resultado
 
 
