@@ -534,19 +534,31 @@ def _eh_actron_ativon(item: dict) -> bool:
 
 
 def _posicionar_actron_ativon(resultado: list[dict]) -> list[dict]:
-    """Actron e Ativon vão após o último sólido (WG/WP/SG/SP). Se não houver sólidos, mantém posição natural."""
+    """Actron / Ativon: sempre primeiros na calda.
+    Exceção: se houver sólido (WG/WP) NO INÍCIO da calda (antes dos líquidos),
+    entra logo após o último sólido do início."""
     alvos = [item for item in resultado if _eh_actron_ativon(item)]
     if not alvos:
         return resultado
-    # Verifica se há sólidos na calda
-    if not any(item.get("formulacao", "").upper() in _FORM_SOLIDA for item in resultado):
+    has_solid = any(
+        item.get("formulacao", "").upper() in _FORM_SOLIDA
+        for item in resultado if not _eh_actron_ativon(item)
+    )
+    if not has_solid:
         return resultado
     for alvo in alvos:
         resultado.remove(alvo)
-    ponto = 0
+    # Determina se o sólido está no início (antes dos líquidos) ou no fim
+    ultimo_solido_idx = -1
+    primeiro_liquido_idx = None
     for i, item in enumerate(resultado):
-        if item.get("formulacao", "").upper() in _FORM_SOLIDA:
-            ponto = i + 1
+        form = item.get("formulacao", "").upper()
+        if form in _FORM_SOLIDA:
+            ultimo_solido_idx = i
+        if primeiro_liquido_idx is None and form in _FORM_LIQUIDA:
+            primeiro_liquido_idx = i
+    solido_no_inicio = (primeiro_liquido_idx is None) or (ultimo_solido_idx < primeiro_liquido_idx)
+    ponto = (ultimo_solido_idx + 1) if solido_no_inicio else 0
     for i, alvo in enumerate(alvos):
         resultado.insert(ponto + i, alvo)
     return resultado
