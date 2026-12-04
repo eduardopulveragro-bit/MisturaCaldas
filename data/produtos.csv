@@ -19,7 +19,7 @@ Sequência Solúvel,Sequência|Condicionador pH,,ADJUVANTE,2,placeholder removid
 Óleo de laranja,oleo da laranja,,OLEO_LARANJA,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,d-limoneno
 Fox Xpro,fox x pro|Protioconazol|Trifloxistrobina|Bixafen|Fox EC|Fox Xpro EC|Fox 075 EC|Fox 075 SC,24117,SC,8,Siagro ADAPAR 2025,2026-11-24,trifloxistrobina+protioconazol+bixafen
 Adjuvante (genérico),adjuvante,,ADJUVANTE,2,condicionador genérico — confirmado pelo consultor,pendente (2026-10-08),
-Mancozeb,Dithane NT|Manzate|Mancozeb Nortox|Mancozebe|Vondozeb|Mancozeb 800 WP|Dithane 800|Dithane WP|Dithane|Dithane NT 750 WP|Manzate 800 WG|Manzate 800|Manzeb|Mancozeb 800|Manzeb 800,12319,WP,5,Siagro ADAPAR 2025,2026-11-24,mancozebe
+Mancozeb,Dithane NT|Manzate|Mancozebe|Vondozeb|Mancozeb 800 WP|Dithane 800|Dithane WP|Dithane|Dithane NT 750 WP|Manzate 800 WG|Manzeb|Mancozeb 800|Manzeb 800,12319,WP,5,Siagro ADAPAR 2025,2026-11-24,mancozebe
 "2,4-D Amina","2,4-D|2,4-D Nortox|DMA 806|DMA 806 BR|U-46|U-46 BR|U46|U46 Prime|U46 prime|Aminol|Aminol 806|2,4 D Aminol|2,4-D CHDS|2,4-D Copalliance|Atulamina|Atulamina 806|Campeon|Cortador|Dez|Dical|Grant|Herbi D-480|Herbimax|Krost|Mirant|Navajo|Troller|2,4-D Agritec|2,4-D 806 RN|Esteron|2.4D|2.4-D|2.4 D|2.4d|2.4 d|2,4-D Amine|DMA Amine",2108604,SL,16,Siagro ADAPAR 2025,2026-11-24,"2,4-D"
 Decanto,Decanto Prime,9826,SC,8,Siagro ADAPAR 2025,2026-11-24,saflufenacil
 Heat,Heat 70 WG|Saflufenacil|Kixor|DuPont Kixor|Saflufenacil WG,1013,WG,6,Siagro ADAPAR 2025,2026-11-24,saflufenacil
@@ -47,7 +47,7 @@ Belt,Belt 480 SC|Flubendiamida|Belt SC|Flubendiamida SC|Flubendiamide|Flubendiam
 Multikel Zinco,Multikel Zn|Multikel,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,
 Biocomoni,BioCoMoNi|Bio Co Mo Ni|Multi Biocomoni|Multi BioCoMoNi|Biocomini|Multi Biocomini,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,
 Terpen,Terpen Óleo de Laranja|Terpem|Terpen Agro,,OLEO_LARANJA,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,d-limoneno
-Unizeb Gold,Unizeb|Mancozeb 750 WG|Disarm|Vigold,18007,WG,6,Siagro ADAPAR 2025,2026-11-24,mancozeb
+Unizeb Gold,Unizeb|Mancozeb 750 WG,18007,WG,6,Siagro ADAPAR 2025,2026-11-24,mancozeb
 Miravis Duo,Miravis|Pidiflumetofen+Difenoconazol|Pidiflumetofen|Pydiflumetofen,14222,SC,8,Siagro ADAPAR 2025,2026-11-24,pydiflumetofen+difenoconazol
 Flasher,Flasher SC|Flasher CHDS|Etiprole 200 SC,36224,SC,8,Siagro ADAPAR 2025,2026-11-24,etiprole
 Intense,,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-26,oleo vegetal
@@ -159,7 +159,7 @@ Blavity,Blavity SC|Blavity BASF,10820,SC,8,Siagro ADAPAR 2025,2026-11-24,fluxapi
 Artea,Artea EC|Artea Syngenta,,EC,11,cadastro manual — fungicida EC Syngenta,2026-10-09,ciproconazol+propiconazol
 Guapo,Guapo SC|Guapo BASF,8509,SC,8,Siagro ADAPAR 2025,2026-11-24,epoxiconazol+cresoxim-metilico
 Stroby,Stroby WG|Cresoxim-metilico WG,,WG,6,cadastro manual — fungicida WG estrobilurina,2026-10-09,cresoxim-metilico
-Manfil,Manfil WP|Manfil 800|Troia,6313,WP,5,Siagro ADAPAR 2025,2026-11-24,mancozebe
+Manfil,Manfil WP|Manfil 800,6313,WP,5,Siagro ADAPAR 2025,2026-11-24,mancozebe
 Provado,Provado SC|Provado 200 SC|Imidacloprido SC|Imidacloprido Nortox 700 SC|Imidacloprido Nortox,6301,SC,8,Siagro ADAPAR 2025,2026-11-24,imidacloprido
 Pendimetalina,Herbadox|Herbadox EC|Pendimentalin EC|Herbadox 400 EC|Pendimethalina 400 EC|Prowl 400,,EC,11,nome generico - multiplos registros MAPA por empresa,2026-11-24,pendimetalina
 Dual Gold,Dual|S-metolacloro EC|S-metolacloro Syngenta,8499,EC,11,Siagro ADAPAR 2025,2026-11-24,s-metolacloro
@@ -274,7 +274,7 @@ Stimulate,Stimulate SL|Stimulate Stoller|Bioestimulante Stoller|Bioativo Stoller
 Ubyfol Potassio,Ubyfol K|Ubyfol Potássio|Ubyfol Potassio Uby,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,potássio foliar
 Bioamin,Bioamin SC|Bioamin fertilizante|Aminoácido foliar,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,aminoácidos
 Dithane NT,Dithane|Dithane WP|Mancozebe WP|Mancozebe Dow,2438798,WP,5,Siagro ADAPAR 2025,2026-11-24,mancozebe
-Curzate M,Curzate|Curzate WP|Cymoxanil WP|Cimoxanil WP|Cimoxanil|Cimoxanil+Mancozeb|cymoxanil mancozeb|cymoxanil+mancozeb,19507,WP,5,Siagro ADAPAR 2025,2026-11-24,cymoxanil+mancozebe
+Curzate M,Cymoxanil WP|Cimoxanil WP|Cimoxanil|Cimoxanil+Mancozeb|cymoxanil mancozeb|cymoxanil+mancozeb,19507,WP,5,Siagro ADAPAR 2025,2026-11-24,cymoxanil+mancozebe
 Ridomil Gold,Ridomil|Ridomil WG|Metalaxil WG|Ridomil Gold Syngenta|Metalaxil|Metalaxil-M|Metalaxil mancozebe,8408,WG,6,Siagro ADAPAR 2025,2026-11-24,metalaxil-M+mancozebe
 Bravonil 720 SC,Bravonil|Bravonil SC|Clorotalonil SC,6300,SC,8,Siagro ADAPAR 2025,2026-11-24,clorotalonil
 Chlorothalonil 500 SC,Chlorothalonil|Clorotalonil 500|Clorotalonil SC generico,,SC,8,nome generico - multiplos registros MAPA por empresa,2026-11-24,clorotalonil
@@ -384,7 +384,7 @@ Isofetamida SC,Isofetamida|Kenja SC|Isofetamida Nippon Soda,,SC,8,pesquisa web �
 Iprodiom SC,Rovral SC|Iprodiona 500 SC|Iprodiom Bayer,2208591,SC,8,Siagro ADAPAR 2025,2026-11-24,iprodiona
 Nativo 750 WG,Nativo WG|Nativo 750|Trifloxistrobina+Tebuconazol WG,,WG,6,pesquisa web — fungicida WG Bayer seca cereal,2026-11-11,trifloxistrobina+tebuconazol
 Sumilex 500 SC,Sumilex|Sumilex SC|Procimidona SC Sumitomo,4094,SC,8,Siagro ADAPAR 2025,2026-11-24,procimidona
-Metalaxil-M SC,Ridomil Gold MZ|Mefenoxam SC|Apron XL|Mefenoxam|Metalaxil M|Metalaxyl-M|Metalaxyl M|Metalaxyl-m SC,5021,SC,8,Siagro ADAPAR 2025,2026-11-24,metalaxil-M
+Metalaxil-M SC,Mefenoxam SC|Apron XL|Mefenoxam|Metalaxil M|Metalaxyl-M|Metalaxyl M|Metalaxyl-m SC,5021,SC,8,Siagro ADAPAR 2025,2026-11-24,metalaxil-M
 Phytus SC,Phytus|Phytus Syngenta|Mandipropamida+Clorotalonil,,SC,8,pesquisa web — fungicida SC Syngenta oídio+peronospora,2026-11-11,mandipropamida+clorotalonil
 Equation Pro WG,Equation Pro|Equation Pro Syngenta|Cymoxanil+Famoxadona WG|famoxadone|cymoxanil famoxadone,,WG,6,pesquisa web — fungicida WG Syngenta peronospora,2026-11-11,cymoxanil+famoxadona
 Folio Gold SC,Folio Gold|Folio Gold Syngenta|Metalaxil-M+Clorotalonil SC,,SC,8,pesquisa web — fungicida SC oomiceto+proteção,2026-11-11,metalaxil-M+clorotalonil
@@ -485,7 +485,7 @@ Chess WG,Chess|Chess Syngenta|Pimetrozina WG Syngenta aficida|Pimetrozina,3308,W
 Danirun EC,Danirun|Danirun Sipcam|Fenpiroximato EC acaricida,,EC,11,pesquisa web — soja/milho,2026-11-11,fenpiroximato
 Aveo EZ SC,Aveo EZ|Aveo EZ Syngenta|Flutianil nematicida SC,12320,SC,8,Siagro ADAPAR 2025,2026-11-24,flutianil
 Kung Fu 50 CS,Kung Fu|Kung Fu Nufarm|Kung Fu CS|Lambda-cialotrina CS Nufarm,,CS,7,pesquisa web — soja/milho,2026-11-11,lambda-cialotrina
-Cronnos SC,Cronnos|Cronnos Bayer|Trifloxistrobina+Protioconazol SC Bayer ferrugem,12918,SC,8,Siagro ADAPAR 2025,2026-11-24,trifloxistrobina+protioconazol
+Cronnos SC,Cronnos Bayer|Trifloxistrobina+Protioconazol SC Bayer ferrugem,12918,SC,8,Siagro ADAPAR 2025,2026-11-24,trifloxistrobina+protioconazol
 Brigadeiro SC,Brigadeiro|Brigadeiro Syngenta|Tiametoxam+Clorantraniliprole SC,,SC,8,pesquisa web — soja/milho,2026-11-11,tiametoxam+clorantraniliprole
 Methomex SC,Methomex|Methomex Nortox|Metomil SC Nortox,7895,SC,8,Siagro ADAPAR 2025,2026-11-24,metomil
 Baythroid SC,Baythroid|Baythroid Bayer|Beta-ciflutrina SC Bayer,,SC,8,pesquisa web — soja/milho,2026-11-11,beta-ciflutrina
@@ -1179,3 +1179,127 @@ Select 240 EC,,479097,EC,11,Revista Cultivar - UPL do Brasil Indústria e Comér
 Credit,Credit SL|Credit 480 SL,16712,SL,16,bula (Agrofit) via busca web - registro MAPA 16712 - confirmar titular,pendente (2026-12-04),glifosato-sal de isopropilamina
 Glyphon,Glyphon SL,3416,SL,16,bula Nortox via Revista Cultivar - registro MAPA 3416,pendente (2026-12-04),glifosato-sal de isopropilamina
 Shadow,Shadow SL|Shadow 480 SL,08506,SL,16,bula farmby via busca web - registro MAPA 08506 - confirmar,pendente (2026-12-04),glifosato-sal de isopropilamina
+Academic,Academic WP,1205,WP,5,Revista Cultivar - Oxon Brasil Defensivos Agrícolas Ltda. - registro MAPA 1205,2026-12-04,cimoxanil+mancozebe
+Acrobat MZ,Acrobat MZ WP,2605,WP,5,Revista Cultivar - Basf S.A.  São Paulo - registro MAPA 2605,2026-12-04,dimetomorfe+mancozebe
+Almada,Almada OD,01622,OD,9,Revista Cultivar - Adama Brasil S.A. - registro MAPA 01622,2026-12-04,protioconazol+fluxapiroxade+mancozebe
+Amaze MZ,Amaze MZ WG,31724,WG,6,Revista Cultivar - ISK Biosciences do Brasil Defensivos Agricolas Ltda - registro MAPA 31724,2026-12-04,cimoxanil+mancozebe
+Armero,Armero OD,12624,OD,9,Revista Cultivar - Adama Brasil S.A. - registro MAPA 12624,2026-12-04,protioconazol+mancozebe
+Armero BR,Armero BR OD,22021,OD,9,Revista Cultivar - Adama Brasil S.A. - registro MAPA 22021,2026-12-04,protioconazol+mancozebe
+Avaraan Indofil,Avaraan Indofil SC,08526,SC,8,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 08526,2026-12-04,difenoconazol+mancozebe
+Azimut Supra,Azimut Supra WG,20617,WG,6,Revista Cultivar - Adama Brasil S.A. - registro MAPA 20617,2026-12-04,azoxistrobina+mancozebe+tebuconazol
+Blindado Tov,Blindado Tov OD,15321,OD,9,Revista Cultivar - Adama Brasil S.A. - registro MAPA 15321,2026-12-04,picoxistrobina+mancozebe+tebuconazol
+Blindado Ultra,Blindado Ultra OD,15321,OD,9,Revista Cultivar - Adama Brasil S.A. - registro MAPA 15321,2026-12-04,picoxistrobina+mancozebe+tebuconazol
+Cadilac,Cadilac WP,05718,WP,5,Revista Cultivar - Rainbow Defensivos Agrícolas Ltda. - registro MAPA 05718,2026-12-04,mancozebe
+Capex,Capex OD,40524,OD,9,Revista Cultivar - Tecnomyl Brasil Distribuidora de Produtos Agrícolas Ltda - registro MAPA 40524,2026-12-04,picoxistrobina+mancozebe+tebuconazol
+Chiva WP,,30517,WP,5,Revista Cultivar - Cropchem Ltda - registro MAPA 30517,2026-12-04,cimoxanil+mancozebe
+Cimox,Cimox WP,01010,WP,5,Revista Cultivar - Helm do Brasil Mercantil - registro MAPA 01010,2026-12-04,cimoxanil+mancozebe
+Constance,Constance OD,25726,OD,9,Revista Cultivar - Oxiquímica Agrociência Ltda - registro MAPA 25726,2026-12-04,mancozebe
+Controlis,Controlis SC,34723,SC,8,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 34723,2026-12-04,picoxistrobina+protioconazol+mancozebe
+Controller NT,Controller NT WP,1914,WP,5,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 1914,2026-12-04,mancozebe
+Controller NT WG,,12709,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 12709,2026-12-04,mancozebe
+Corozeb Flow,Corozeb Flow WG,30925,WG,6,Revista Cultivar - Coromandel América S.A - registro MAPA 30925,2026-12-04,mancozebe
+Corozeb Platina,Corozeb Platina WG,31225,WG,6,Revista Cultivar - Coromandel América S.A - registro MAPA 31225,2026-12-04,mancozebe
+Cronnos,Cronnos OD,12918,OD,9,Revista Cultivar - Adama Brasil S.A. - registro MAPA 12918,2026-12-04,picoxistrobina+mancozebe+tebuconazol
+Cuprozeb,Cuprozeb WP,2108704,WP,5,Revista Cultivar - Sipcam Nichino Brasil S.A. - registro MAPA 2108704,2026-12-04,mancozebe+oxicloreto de cobre
+Curathane,Curathane WP,1902,WP,5,Revista Cultivar - CTVA Proteção de Cultivos Ltda - registro MAPA 1902,2026-12-04,cimoxanil+mancozebe
+Curathane SC,,5010,SC,8,Revista Cultivar - CTVA Proteção de Cultivos Ltda - registro MAPA 5010,2026-12-04,cimoxanil+mancozebe
+Curatis,Curatis SC,34723,SC,8,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 34723,2026-12-04,picoxistrobina+protioconazol+mancozebe
+Curzate,Curzate WP,19507,WP,5,Revista Cultivar - CTVA Proteção de Cultivos Ltda - registro MAPA 19507,2026-12-04,cimoxanil+mancozebe
+Dart PRO,Dart PRO OD,15321,OD,9,Revista Cultivar - Adama Brasil S.A. - registro MAPA 15321,2026-12-04,picoxistrobina+mancozebe+tebuconazol
+Diman 740 WP,,42625,WP,5,Revista Cultivar - Proregistros Registros de Produtos Ltda - registro MAPA 42625,2026-12-04,mancozebe+oxicloreto de cobre
+Disarm,Disarm WG,18007,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 18007,2026-12-04,mancozebe
+Dithane WG NT,Dithane WG NT WG,12609,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 12609,2026-12-04,mancozebe
+Dithiobin 780 WP,,1928708,WP,5,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 1928708,2026-12-04,mancozebe+tiofanato-metílico
+DT-CE-MPP-460-23T-BR,DT-CE-MPP-460-23T-BR SE,16326,SE,10,Revista Cultivar - Adama Brasil S.A. - registro MAPA 16326,2026-12-04,picoxistrobina+protioconazol+mancozebe
+Edegal,Edegal WG,17820,WG,6,Revista Cultivar - Rainbow Defensivos Agrícolas Ltda. - registro MAPA 17820,2026-12-04,mancozebe
+Eleve,Eleve WP,10909,WP,5,Revista Cultivar - Ouro Fino Química S.A. - registro MAPA 10909,2026-12-04,mancozebe
+Emzeb 800 WP,,5610,WP,5,Revista Cultivar - Coromandel América S.A - registro MAPA 5610,2026-12-04,mancozebe
+Emzeb Flow,Emzeb Flow WG,28625,WG,6,Revista Cultivar - Coromandel América S.A - registro MAPA 28625,2026-12-04,mancozebe
+Emzeb Platina,Emzeb Platina WG,01921,WG,6,Revista Cultivar - Coromandel América S.A - registro MAPA 01921,2026-12-04,mancozebe
+Envolv,Envolv OD,25826,OD,9,Revista Cultivar - Oxiquímica Agrociência Ltda - registro MAPA 25826,2026-12-04,mancozebe
+Evolution,Evolution WG,22121,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 22121,2026-12-04,azoxistrobina+protioconazol+mancozebe
+Fore NT,Fore NT WP,1814,WP,5,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 1814,2026-12-04,mancozebe
+Fuerza,Fuerza WG,24418,WG,6,Revista Cultivar - Proregistros Registros de Produtos Ltda - registro MAPA 24418,2026-12-04,mancozebe
+Galben-M,Galben-M WP,04601,WP,5,Revista Cultivar - FMC Química do Brasil Ltda. - registro MAPA 04601,2026-12-04,benalaxil+mancozebe
+Gift,Gift OD,08523,OD,9,Revista Cultivar - Oxiquímica Agrociência Ltda - registro MAPA 08523,2026-12-04,mancozebe
+Graster,Graster WG,19308,WG,6,Revista Cultivar - CTVA Proteção de Cultivos Ltda - registro MAPA 19308,2026-12-04,famoxadona+mancozebe
+Gruma 04 SC,,04226,SC,8,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 04226,2026-12-04,difenoconazol+mancozebe
+Gruma 05 SC,,46825,SC,8,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 46825,2026-12-04,protioconazol+difenoconazol+mancozebe
+Gruma 07 Indofil SC,,09326,SC,8,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 09326,2026-12-04,picoxistrobina+protioconazol+mancozebe
+Indozeb 750 WG,,00720,WG,6,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 00720,2026-12-04,mancozebe
+Kasan 800 WP,,10419,WP,5,Revista Cultivar - Cropchem Ltda - registro MAPA 10419,2026-12-04,mancozebe
+Kasan Max 750 WG,,01319,WG,6,Revista Cultivar - Cropchem Ltda - registro MAPA 01319,2026-12-04,mancozebe
+Kejano,Kejano OD,01622,OD,9,Revista Cultivar - Adama Brasil S.A. - registro MAPA 01622,2026-12-04,protioconazol+fluxapiroxade+mancozebe
+Kingsun,Kingsun OD,12826,OD,9,Revista Cultivar - CHDS do Brasil Comércio de Insumos Agrícolas Ltda - registro MAPA 12826,2026-12-04,picoxistrobina+ciproconazol+mancozebe
+Klinner,Klinner SE,06925,SE,10,Revista Cultivar - Adama Brasil S.A. - registro MAPA 06925,2026-12-04,picoxistrobina+protioconazol+mancozebe
+Klinner BR,Klinner BR OD,04723,OD,9,Revista Cultivar - Adama Brasil S.A. - registro MAPA 04723,2026-12-04,picoxistrobina+protioconazol+mancozebe
+KRAT,Krat WP,08821,WP,5,Revista Cultivar - Limin Biotechnology do Brasil Ltda - registro MAPA 08821,2026-12-04,mancozebe
+Linero,Linero WP,37517,WP,5,Revista Cultivar - Rainbow Defensivos Agrícolas Ltda. - registro MAPA 37517,2026-12-04,cimoxanil+mancozebe
+Linkzeb 80% WP,,08821,WP,5,Revista Cultivar - Limin Biotechnology do Brasil Ltda - registro MAPA 08821,2026-12-04,mancozebe
+Livo,Livo SC,46525,SC,8,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 46525,2026-12-04,mancozebe
+Mabras 800 WP,,13124,WP,5,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 13124,2026-12-04,mancozebe
+Mancobul 800 WP,,0310,WP,5,Revista Cultivar - Proregistros Registros de Produtos Ltda - registro MAPA 0310,2026-12-04,mancozebe
+Mancozeb 75% WG Limin,Mancozeb 75% WG Limin WG,11326,WG,6,Revista Cultivar - Limin Biotechnology do Brasil Ltda - registro MAPA 11326,2026-12-04,mancozebe
+Mancozeb 800 Sino-Agri,Mancozeb 800 Sino-Agri WP,12319,WP,5,Revista Cultivar - Inovatis Agronegocios Importação e Exportação Ltda. - registro MAPA 12319,2026-12-04,mancozebe
+Mancozeb 800 WP Perterra,Mancozeb 800 WP Perterra WP,26117,WP,5,Revista Cultivar - Coromandel América S.A - registro MAPA 26117,2026-12-04,mancozebe
+Mancozeb CCAB 750 WG,,18007,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 18007,2026-12-04,mancozebe
+Mancozeb CCAB 800 WP,,12418,WP,5,Revista Cultivar - CCAB Agro S.A.   São Paulo - registro MAPA 12418,2026-12-04,mancozebe
+Mancozeb Indofil 445 SC,,09026,SC,8,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 09026,2026-12-04,mancozebe
+Mancozeb Nortox,Mancozeb Nortox WG,21219,WG,6,Revista Cultivar - Nortox S.A. - registro MAPA 21219,2026-12-04,mancozebe
+Mancozeb Nortox 750 WG,,15824,WG,6,Revista Cultivar - Nortox S.A. - registro MAPA 15824,2026-12-04,mancozebe
+Mancozeb Nortox 800 WP,,11619,WP,5,Revista Cultivar - Nortox S.A. - registro MAPA 11619,2026-12-04,mancozebe
+Mancozeb Nortox SC,,10125,SC,8,Revista Cultivar - Nortox S.A. - registro MAPA 10125,2026-12-04,mancozebe
+Mancozebe 800 Acrom,Mancozebe 800 Acrom WP,14122,WP,5,Revista Cultivar - Acrom Agroindustrial Ltda - registro MAPA 14122,2026-12-04,mancozebe
+Mancymbul 720 WP,,37617,WP,5,Revista Cultivar - Proregistros Registros de Produtos Ltda - registro MAPA 37617,2026-12-04,cimoxanil+mancozebe
+Manfil 800 WP,,6313,WP,5,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 6313,2026-12-04,mancozebe
+Mansi,Mansi WP,13619,WP,5,Revista Cultivar - Sharda do Brasil Comércio de Produtos Químicos e Agroquímicos LTDA - registro MAPA 13619,2026-12-04,mancozebe
+Manzate 800,Manzate 800 WP,638508,WP,5,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 638508,2026-12-04,mancozebe
+Manzate WG,,109009,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 109009,2026-12-04,mancozebe
+Midas BR,Midas BR WG,02800,WG,6,Revista Cultivar - CTVA Proteção de Cultivos Ltda - registro MAPA 02800,2026-12-04,famoxadona+mancozebe
+Milcozeb 800 WP,,16519,WP,5,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 16519,2026-12-04,mancozebe
+Mitrion MZ,Mitrion MZ SC,21726,SC,8,Revista Cultivar - Syngenta Proteção de Cultivos Ltda.  São Paulo - registro MAPA 21726,2026-12-04,benzovindiflupyr+protioconazol+mancozebe
+Moximate WP,,36119,WP,5,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 36119,2026-12-04,cimoxanil+mancozebe
+Nato,Nato WP,11819,WP,5,Revista Cultivar - Agriconnection Importadora e Exportadora de Insumos Agrícolas - registro MAPA 11819,2026-12-04,mancozebe
+Nivaraan Indofil,Nivaraan Indofil SC,08626,SC,8,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 08626,2026-12-04,protioconazol+difenoconazol+mancozebe
+Penncozeb 800 WP,,18207,WP,5,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 18207,2026-12-04,mancozebe
+Penncozeb WG,,2004,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 2004,2026-12-04,mancozebe
+Pergado MZ,Pergado MZ WG,26920,WG,6,Revista Cultivar - Syngenta Proteção de Cultivos Ltda.  São Paulo - registro MAPA 26920,2026-12-04,mancozebe+mandipropamid
+Persist SC,,1168704,SC,8,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 1168704,2026-12-04,mancozebe
+Preventis,Preventis SC,28923,SC,8,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 28923,2026-12-04,mancozebe
+Pro Cure,Pro Cure WG,02124,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 02124,2026-12-04,protioconazol+mancozebe
+Prodence,Prodence SC,14625,SC,8,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 14625,2026-12-04,picoxistrobina+mancozebe+tebuconazol
+Profair,Profair SC,14625,SC,8,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 14625,2026-12-04,picoxistrobina+mancozebe+tebuconazol
+Prosoy Trio,Prosoy Trio SC,19125,SC,8,Revista Cultivar - Tecnomyl Brasil Distribuidora de Produtos Agrícolas Ltda - registro MAPA 19125,2026-12-04,picoxistrobina+protioconazol+mancozebe
+Proviso,Proviso WG,36323,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 36323,2026-12-04,protioconazol+mancozebe
+Rainzeb,Rainzeb WG,17820,WG,6,Revista Cultivar - Rainbow Defensivos Agrícolas Ltda. - registro MAPA 17820,2026-12-04,mancozebe
+Reference,Reference OD,38518,OD,9,Revista Cultivar - Oxiquímica Agrociência Ltda - registro MAPA 38518,2026-12-04,mancozebe+oxicloreto de cobre
+Regalo,Regalo WP,01822,WP,5,Revista Cultivar - CHDS do Brasil Comércio de Insumos Agrícolas Ltda - registro MAPA 01822,2026-12-04,mancozebe
+Ridomil Gold MZ,Ridomil Gold MZ WP,09599,WP,5,Revista Cultivar - Syngenta Proteção de Cultivos Ltda.  São Paulo - registro MAPA 09599,2026-12-04,mancozebe+metalaxil-m
+Ridomil Gold MZ 680 WG,,05021,WG,6,Revista Cultivar - Syngenta Proteção de Cultivos Ltda.  São Paulo - registro MAPA 05021,2026-12-04,mancozebe+metalaxil-m
+Sabizeb 800 WP,,26917,WP,5,Revista Cultivar - Coromandel América S.A - registro MAPA 26917,2026-12-04,mancozebe
+Scooter,Scooter OD,38418,OD,9,Revista Cultivar - Oxiquímica Agrociência Ltda - registro MAPA 38418,2026-12-04,mancozebe+oxicloreto de cobre
+Stimo,Stimo WP,19008,WP,5,Revista Cultivar - Gowan Produtos Agrícolas Ltda. - registro MAPA 19008,2026-12-04,mancozebe+zoxamida
+Stimo WP,,07800,WP,5,Revista Cultivar - Gowan Produtos Agrícolas Ltda. - registro MAPA 07800,2026-12-04,mancozebe+zoxamida
+Tairel M,Tairel M WP,2405,WP,5,Revista Cultivar - FMC Química do Brasil Ltda. - registro MAPA 2405,2026-12-04,benalaxil+mancozebe
+Tejo,Tejo WP,41718,WP,5,Revista Cultivar - Ascenza Brasil Ltda - registro MAPA 41718,2026-12-04,mancozebe
+Tollen,Tollen WG,21523,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 21523,2026-12-04,mancozebe
+Torero,Torero WP,43518,WP,5,Revista Cultivar - Ascenza Brasil Ltda - registro MAPA 43518,2026-12-04,cimoxanil+mancozebe
+Tridium,Tridium WG,31017,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 31017,2026-12-04,azoxistrobina+mancozebe+tebuconazol
+Trizeb,Trizeb SC,23223,SC,8,Revista Cultivar - Tecnomyl Brasil Distribuidora de Produtos Agrícolas Ltda - registro MAPA 23223,2026-12-04,mancozebe
+Triziman,Triziman WG,23517,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 23517,2026-12-04,azoxistrobina+ciproconazol+mancozebe
+Troia,Troia WP,41218,WP,5,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 41218,2026-12-04,mancozebe
+Troia 750 WG,,16824,WG,6,Revista Cultivar - Sumitomo Chemical Brasil Indústria Química S.A. - registro MAPA 16824,2026-12-04,mancozebe
+Unizeb Glory,Unizeb Glory WG,3315,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 3315,2026-12-04,azoxistrobina+mancozebe
+Unizeb Gold BR,Unizeb Gold BR WG,21623,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 21623,2026-12-04,mancozebe
+UPL 2013 FP,UPL 2013 FP WG,13423,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 13423,2026-12-04,azoxistrobina+protioconazol+mancozebe
+UPL 2112 FP,UPL 2112 FP SC,14625,SC,8,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 14625,2026-12-04,picoxistrobina+mancozebe+tebuconazol
+UPL 217 FP BR,UPL 217 FP BR WG,35421,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 35421,2026-12-04,azoxistrobina+mancozebe+tebuconazol
+Vallum,Vallum WG,36323,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 36323,2026-12-04,protioconazol+mancozebe
+Vezoris,Vezoris OD,12722,OD,9,Revista Cultivar - Adama Brasil S.A. - registro MAPA 12722,2026-12-04,protioconazol+fluxapiroxade+mancozebe
+Vigold,Vigold WG,18007,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 18007,2026-12-04,mancozebe
+Vitalium,Vitalium WP,05718,WP,5,Revista Cultivar - Rainbow Defensivos Agrícolas Ltda. - registro MAPA 05718,2026-12-04,mancozebe
+Vitalium Cruzanto,Vitalium Cruzanto WP,05718,WP,5,Revista Cultivar - Rainbow Defensivos Agrícolas Ltda. - registro MAPA 05718,2026-12-04,mancozebe
+Wanzeb,Wanzeb WP,1468210,WP,5,Revista Cultivar - Sipcam Nichino Brasil S.A. - registro MAPA 1468210,2026-12-04,mancozebe
+Wetter,Wetter OD,15321,OD,9,Revista Cultivar - Adama Brasil S.A. - registro MAPA 15321,2026-12-04,picoxistrobina+mancozebe+tebuconazol
+Xopotó 800 WP,,10519,WP,5,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 10519,2026-12-04,mancozebe
+Zipper,Zipper OD,25318,OD,9,Revista Cultivar - Oxiquímica Agrociência Ltda - registro MAPA 25318,2026-12-04,mancozebe+oxicloreto de cobre
