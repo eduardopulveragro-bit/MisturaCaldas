@@ -30,7 +30,7 @@ Cofenrin,Coferin|Bifentrina Coferin|Insectrin|Orsa|Indotrin,06922,EC,11,pesquisa
 Cletodim,Cletodin|Select 240 EC|Select|Clethodim|Poquer|Poker|Freno|Freno 240 EC|Luxor RA|Pre-Force|Alba|Clethion|Cletodim CHDS|Cletodim CCAB|Arrow|Arrow 240 EC|Verdict 240 EC|Verdict,25224,EC,11,Siagro ADAPAR 2025,2026-11-24,cletodim
 Bivack,Bivak|Bivack EC,15222,EC,11,Siagro ADAPAR 2025,2026-11-24,carfentrazona-
 Terrador,Terrador 339 SC|Tiafenacil,,SC,8,bula SC 339g/L tiafenacil — Ouro Fino/FarmHannong,pendente (2026-10-08),
-Glufosinato,Glufusinato|Glufosinato de amonio|Liberty|Trusinate|Glufour|Glufosinate|Glufosinato amonio SL|Basta SL|Finale SL|Glufosinate-ammonium|Glufosinate ammonium,40418,SL,16,Siagro ADAPAR 2025,2026-11-24,glufosinato
+Glufosinato,Glufusinato|Glufosinato de amonio|Liberty|Trusinate|Glufour|Glufosinate|Glufosinato amonio SL|Glufosinate-ammonium|Glufosinate ammonium,40418,SL,16,Siagro ADAPAR 2025,2026-11-24,glufosinato
 Glufosinato WG,Serpens|Serpens 800 WG|Audace WG|Glufosinate 850 WG,23023,WG,6,Siagro ADAPAR 2025,2026-11-24,glufosinato
 Li 700,Li700|LI 700|LI-700,,ADJUVANTE,2,adjuvante condicionador de calda,2026-10-09,
 Curbix,Curbix 200 SC|Etiprole,10806,SC,8,Siagro ADAPAR 2025,2026-11-24,etiprole
@@ -633,7 +633,7 @@ MCPA SL,MCPA|MCPA 500|MCPA amina SL|Mephanate|MCPA herbicida,,SL,16,nome generic
 Zargun WG,Zargun|Zargun WG Nortox|Flumioxazina+Imazetapir Nortox WG,,WG,6,cadastro manual — herbicida WG Nortox flumioxazina+imazetapir pre-soja,2026-11-21,flumioxazina+imazetapir
 Patrão WG,Patrao|Patrao WG|Patrao herbicida pastagem|Metsulfurom+Iodossulfurom WG|Metsulfurom,,WG,6,cadastro manual — herbicida WG metsulfurom+iodossulfurom pastagem,2026-11-21,metsulfurom-metilico+iodossulfurom
 Krismat WG,Krismat|Krismat Syngenta|Ametrina+Trifloxissulfurom WG cana|trifloxyssulfuron|trifloxissulfurom,,WG,6,cadastro manual — herbicida WG Syngenta cana ametrina+trifloxissulfurom,2026-11-21,ametrina+trifloxissulfurom
-Finale WG,Finale|Finale Bayer|Glufosinato WG Bayer|Finale 150 WG|Basta WG|Basta,691,WG,6,Siagro ADAPAR 2025,2026-11-24,glufosinato de amônio
+Finale,Finale SL|Finale Bayer|Glufosinato SL Bayer|Basta|Basta SL,691,SL,16,Siagro ADAPAR 2025,2026-11-24,glufosinato de amônio
 Enlist Duo SL,Enlist Duo|Enlist Duo Corteva|2.4-D-colina Glifosato SL|EnlistDuo,16617,SL,16,Siagro ADAPAR 2025,2026-11-24,"2,4-D-colina+glifosato"
 Atanor SL,Atanor|Atanor 50 SL|Glifosato Atanor|Atanor Nufarm SL,,SL,16,cadastro manual — herbicida SL glifosato Atanor/Nufarm,2026-11-21,glifosato
 Velpar Ultra WG,Velpar Ultra|Velpar Ultra Bayer|Hexazinona+Diuron Ultra WG|Velpar 75+25,,WG,6,cadastro manual — herbicida WG cana hexazinona+diuron formulacao ultra,2026-11-21,hexazinona+diuron
@@ -704,7 +704,7 @@ Trigard 750 WP,Trigard|Trigard WP|Cyromazine|Cirozamine|Trigard Syngenta,13289,W
 Focus Ultra,Focus|Focus Ultra BASF|Setoxidim EC|Setoxidim,,EC,11,pesquisa web — graminicida EC BASF setoxidim pós-emergente,2026-11-21,setoxidim
 Poast,Poast EC|Poast Syngenta|Setoxidim Syngenta|sethoxydim|Fervinal|Fervinal EC,,EC,11,pesquisa web — graminicida EC Syngenta setoxidim,2026-11-21,setoxidim
 Simazina 500,Simazina|Simazina SC|Primatol|Herbazina|Simazinox,,SC,8,nome generico - multiplos registros MAPA por empresa,2026-11-24,simazina
-Sulfossato 480 SL,Sulfossato|Sulfossato SL|Finale SL|Touchdown|Touchdown IQ,4201,SL,16,Siagro ADAPAR 2025,2026-11-24,sulfossato
+Sulfossato 480 SL,Sulfossato|Sulfossato SL|Touchdown|Touchdown IQ,4201,SL,16,Siagro ADAPAR 2025,2026-11-24,sulfossato
 Mitac 200 EC,Mitac|Mitac EC|Amitraz EC|Amitraz|Amitraz Nortox,,EC,11,pesquisa web — acaricida/inseticida EC amitraz,2026-11-21,amitraz
 Omite 720 EC,Omite|Omite EC|Propargito|Propargite|Omite Crompton,1868303,EC,11,Siagro ADAPAR 2025,2026-11-24,propargito
 Ethion 500 EC,Ethion|Ethion EC|Etiona|Fosfur|Fosfur EC|Suprathion,,EC,11,pesquisa web — acaricida/inseticida organofosforado EC etiona,2026-11-21,etiona

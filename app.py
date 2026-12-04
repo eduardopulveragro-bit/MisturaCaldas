@@ -772,30 +772,41 @@ def api_buscar_produtos():
             for row in _csv.DictReader(f):
                 nome = row.get("nome", "").strip()
                 aliases_raw = row.get("nomes_alternativos", "")
-                nomes = [_normalizar(n) for n in [nome] + [a for a in aliases_raw.split("|") if a.strip()]]
+                candidatos = [nome] + [a.strip() for a in aliases_raw.split("|") if a.strip()]
+                normas = [_normalizar(c) for c in candidatos]
                 pa = _normalizar(row.get("principio_ativo", "") or "")
-                palavras = {w for n in nomes for w in n.split()}
 
-                # cada termo digitado precisa aparecer no nome, apelidos ou princípio ativo
-                score = 0
-                for t in tokens:
-                    if any(n.startswith(t) for n in nomes):
-                        score += 0
-                    elif any(w.startswith(t) for w in palavras):
-                        score += 1
-                    elif any(t in n for n in nomes):
-                        score += 2
-                    elif t in pa:
-                        score += 3
-                    else:
-                        score = None
-                        break
-                if score is None:
+                # cada termo digitado precisa aparecer no candidato (nome ou apelido) ou no princípio ativo
+                def _pontuar(c):
+                    total = 0
+                    for t in tokens:
+                        if c.startswith(t):
+                            continue
+                        if any(w.startswith(t) for w in c.split()):
+                            total += 1
+                        elif t in c:
+                            total += 2
+                        elif t in pa:
+                            total += 3
+                        else:
+                            return None
+                    return total
+
+                pontos = [_pontuar(c) for c in normas]
+                validos = [p for p in pontos if p is not None]
+                if not validos:
                     continue
-                if q in nomes:
-                    score -= 1
-                resultados.append((score, nome.lower(), {
-                    "nome": nome,
+                score = min(validos) - (1 if q in normas else 0)
+
+                # mostra o nome cadastrado se ele casa; senão o nome comercial (apelido) que casou
+                if pontos[0] is not None:
+                    exibir = nome
+                else:
+                    idx = min((i for i, p in enumerate(pontos) if p is not None),
+                              key=lambda i: (pontos[i], len(candidatos[i]), i))
+                    exibir = candidatos[idx]
+                resultados.append((score, exibir.lower(), {
+                    "nome": exibir,
                     "formulacao": row.get("formulacao", ""),
                     "principio_ativo": row.get("principio_ativo", ""),
                 }))
