@@ -1492,6 +1492,9 @@
       if (fazendaSel && clienteSel && clienteSel.value) {
         fazendaSel.value = clienteSel.value;
       }
+      // repete o talhão informado na tela principal
+      const hstTalhao = document.getElementById('hst-talhao');
+      if (hstTalhao && !hstTalhao.value) hstTalhao.value = (document.getElementById('nome-aplicacao').value || '').trim();
       document.getElementById('modal-historico').classList.add('ativo');
     }
 

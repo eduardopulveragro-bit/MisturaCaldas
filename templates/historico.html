@@ -230,12 +230,19 @@
           html += '<div class="produto-linha">' +
             '<div class="produto-num">' + (i + 1) + '</div>' +
             '<span class="produto-nome">' + esc(p.produto || '') + '</span>';
-          if (p.dose && p.unidade && p.unidade !== '—') {
-            html += '<span style="color:#888">— ' + esc(p.dose + ' ' + p.unidade) + '/' + (p.base || 'ha') + '</span>';
+          const temDose = p.dose && p.unidade && p.unidade !== '—';
+          const porTanque = p.base === 'tanque';
+          let doseTxt = '', tanqueTxt = '';
+          if (temDose && porTanque) {
+            // dose informada já é o total do tanque; a dose/ha vem do cálculo, quando houver
+            if (p.dose_ha_calculada != null) doseTxt = p.dose_ha_calculada + ' ' + (p.dose_ha_unidade || p.unidade) + '/ha';
+            tanqueTxt = p.dose + ' ' + p.unidade + '/tanque';
+          } else if (temDose) {
+            doseTxt = p.dose + ' ' + p.unidade + '/' + (p.base || 'ha');
           }
-          if (p.total_tanque != null) {
-            html += '<span style="color:#10315A;font-weight:600"> (' + esc(p.total_tanque + ' ' + p.total_unidade) + '/tanque)</span>';
-          }
+          if (!tanqueTxt && p.total_tanque != null) tanqueTxt = p.total_tanque + ' ' + (p.total_unidade || '') + '/tanque';
+          if (doseTxt) html += '<span style="color:#888">— ' + esc(doseTxt) + '</span>';
+          if (tanqueTxt) html += '<span style="color:#10315A;font-weight:600"> (' + esc(tanqueTxt) + ')</span>';
           html += '</div>';
         });
         html += '</div>';

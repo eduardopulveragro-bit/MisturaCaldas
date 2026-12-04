@@ -668,6 +668,10 @@ def processar():
                     "base": it.get("base"),
                     "dose_tanque": it.get("dose_tanque"),
                     "dose_tanque_unidade": it.get("dose_tanque_unidade", ""),
+                    "dose_ha_calculada": it.get("dose_ha_calculada"),
+                    "dose_ha_unidade": it.get("dose_ha_unidade", ""),
+                    "total_tanque": it.get("total_tanque"),
+                    "total_unidade": it.get("total_unidade", ""),
                     "pendente": it.get("pendente", False),
                     "alerta": it.get("alerta_pendente", ""),
                 }
@@ -930,7 +934,9 @@ def api_historico_criar():
     try:
         registro = None
         if dados.get("historico_id"):
-            registro = historico_mod.atualizar(dados["historico_id"], current_user.id, dados)
+            # campos em branco do modal não podem apagar o que a geração automática já gravou
+            preenchidos = {k: v for k, v in dados.items() if v not in ("", None)}
+            registro = historico_mod.atualizar(dados["historico_id"], current_user.id, preenchidos)
         if registro:
             return jsonify(registro), 200
         registro = historico_mod.criar(dados)
