@@ -3,7 +3,9 @@ Motor de ordenação — SEM IA. Usa produtos.csv e regras_ordem.csv.
 A IA extrai dados (inclusive formulação); o CÓDIGO decide a ordem.
 """
 import csv
+import re
 import unicodedata
+from difflib import SequenceMatcher
 from pathlib import Path
 
 DATA_DIR = Path(__file__).parent.parent / "data"
@@ -53,47 +55,151 @@ _OLEO_GENERICO = {
     "fonte": "generico", "data_conferencia": "", "principio_ativo": "",
 }
 
-def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None) -> dict | None:
-    """Busca produto por nome ou nome alternativo (case-insensitive, parcial).
-    Quando há múltiplos matches, usa a unidade (kg/g → sólido, L/mL → líquido) para escolher."""
-    chave = _normalizar(nome)
+_SIGLAS_NOME = {"sc", "ec", "wg", "sl", "wp", "se", "cs", "gr", "ew", "od", "fs", "sp", "sg", "me", "eo"}
+
+
+def _tokens_base(texto_norm: str) -> tuple:
+    """Palavras do nome sem sigla de formulação nem concentração ('select 240 ec' -> ('select',))."""
+    return tuple(t for t in texto_norm.split() if t not in _SIGLAS_NOME and not re.fullmatch(r"[\d,.%]+", t))
+
+
+def _candidatos(produtos: list[dict]) -> list[tuple[str, dict]]:
+    out = []
+    for p in produtos:
+        for c in [p["nome"]] + str(p.get("nomes_alternativos") or "").split("|"):
+            n = _normalizar(c).strip()
+            if n:
+                out.append((n, p))
+    return out
+
+
+def _linhas_unicas(linhas: list[dict]) -> list[dict]:
+    vistos, saida = set(), []
+    for p in linhas:
+        if id(p) not in vistos:
+            vistos.add(id(p)); saida.append(p)
+    return saida
+
+
+def _conflita(p: dict, unidade: str | None, formulacao_msg: str | None) -> bool:
+    """O produto achado contradiz a sigla escrita na mensagem ou a unidade da dose?"""
+    form = (p.get("formulacao") or "").upper()
+    sigla = (formulacao_msg or "").strip().upper()
+    if sigla.lower() in _SIGLAS_NOME and form and sigla != form:
+        return True
+    u = (unidade or "").lower()
+    if u in ("kg", "g", "gr") and form in _FORM_LIQUIDA:
+        return True
+    if u in ("l", "lt", "ml") and form in _FORM_SOLIDA:
+        return True
+    return False
+
+
+def _distancia(a: str, b: str) -> int:
+    """Distância de edição (inserir, apagar ou trocar uma letra)."""
+    anterior = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        atual = [i]
+        for j, cb in enumerate(b, 1):
+            atual.append(min(anterior[j] + 1, atual[j - 1] + 1, anterior[j - 1] + (ca != cb)))
+        anterior = atual
+    return anterior[-1]
+
+
+def _aproximado(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg) -> dict | None:
+    """Erro de digitação óbvio ('Roudp' -> 'Roundup'): só aceita um candidato claramente melhor que os demais."""
+    if len(chave) < 5:
+        return None
+    ntok = len(chave.split())
+    pontuados: dict[str, tuple[float, list[dict]]] = {}
+    palavras = chave.split()
+    for n, p in cands:
+        if n[:1] != chave[:1] or abs(len(n) - len(chave)) > 3 or len(n.split()) != ntok:
+            continue
+        # palavra curta ou número diferente é outro produto (sulfato de mn x zn, 240 x 480), não erro de digitação
+        if any(a != b and (min(len(a), len(b)) < 4 or any(c.isdigit() for c in a + b) or _distancia(a, b) > 2)
+               for a, b in zip(palavras, n.split())):
+            continue
+        r = SequenceMatcher(None, chave, n).ratio()
+        if r >= 0.8:
+            pontuados.setdefault(n, (r, []))[1].append(p)
+    if not pontuados:
+        return None
+    ordem = sorted(pontuados.items(), key=lambda kv: -kv[1][0])
+    melhor_txt, (r1, linhas) = ordem[0]
+    linhas = _linhas_unicas(linhas)
+    escolhido = _melhor_match(linhas, unidade)
+    if _conflita(escolhido, unidade, formulacao_msg):
+        return None
+    for txt, (r2, outras) in ordem[1:]:
+        if r1 - r2 < 0.04 and any((o.get("formulacao") or "") != (escolhido.get("formulacao") or "") for o in outras):
+            return None
+    achado = dict(escolhido)
+    achado["_corrigido_para"] = escolhido["nome"]
+    return achado
+
+
+def _por_prefixo(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg) -> dict | None:
+    """'Premio Star' -> 'Premio': o nome cadastrado é o começo do que foi digitado (variante da mesma marca).
+    Não vale o inverso nem o meio do nome ('Now Force' não é 'Force'; 'Azimut' não é 'Azimut Supra')."""
+    q = _tokens_base(chave)
+    if len(q) < 2:
+        return None
+    achados = []
+    for n, p in cands:
+        c = _tokens_base(n)
+        if 0 < len(c) < len(q) and q[:len(c)] == c and len(" ".join(c)) >= 4:
+            achados.append((len(c), p))
+    if not achados:
+        return None
+    maior = max(t for t, _ in achados)
+    linhas = _linhas_unicas([p for t, p in achados if t == maior])
+    if len({(p.get("formulacao") or "").upper() for p in linhas}) != 1:
+        return None
+    escolhido = _melhor_match(linhas, unidade)
+    if _conflita(escolhido, unidade, formulacao_msg):
+        return None
+    achado = dict(escolhido)
+    achado["_corrigido_para"] = escolhido["nome"]
+    return achado
+
+
+def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, formulacao_msg: str | None = None) -> dict | None:
+    """Acha o produto pelo nome ou apelido cadastrado.
+    1) nome idêntico; 2) mesmo nome ignorando sigla/concentração; 3) erro de digitação óbvio.
+    Nome que apenas CONTÉM outro não vale: 'Now Force' não é 'Force' e 'Azimut' não é 'Azimut Supra'.
+    Quando há mais de um achado, a unidade da dose (kg/g → sólido, L/mL → líquido) desempata."""
+    chave = _normalizar(nome).strip()
     # Óleo genérico: "oleo" / "óleo" / "oil" sem qualificador → sempre OLEO
     if chave in ("oleo", "oil"):
         return _OLEO_GENERICO
-    visto = set()
-    matches = []
+    cands = _candidatos(produtos)
 
-    def _add(p):
-        pid = id(p)
-        if pid not in visto:
-            visto.add(pid)
-            matches.append(p)
+    exatos = _linhas_unicas([p for n, p in cands if n == chave])
+    if exatos:
+        return _melhor_match(exatos, unidade)
 
-    # 1. Busca exata
-    for p in produtos:
-        if _normalizar(p["nome"]) == chave:
-            _add(p)
-        alternativos = str(p.get("nomes_alternativos", "") or "")
-        for alt in alternativos.split("|"):
-            if _normalizar(alt) == chave:
-                _add(p)
+    base = _tokens_base(chave)
+    if base:
+        iguais = _linhas_unicas([p for n, p in cands if _tokens_base(n) == base])
+        if iguais:
+            if len({(p.get("formulacao") or "").upper() for p in iguais}) == 1:
+                return _melhor_match(iguais, unidade)
+            # linhas com formulações diferentes: vale a sigla escrita junto do nome ou na mensagem
+            dicas = {t.upper() for t in chave.split() if t in _SIGLAS_NOME}
+            if formulacao_msg:
+                dicas.add(formulacao_msg.strip().upper())
+            filtradas = [p for p in iguais if (p.get("formulacao") or "").upper() in dicas]
+            if filtradas and len({(p.get("formulacao") or "").upper() for p in filtradas}) == 1:
+                return _melhor_match(filtradas, unidade)
 
-    if matches:
-        return _melhor_match(matches, unidade)
+    # "Adjuvante <marca desconhecida>": cai no adjuvante genérico
+    if chave.startswith("adjuvante "):
+        generico = next((p for p in produtos if _normalizar(p["nome"]).startswith("adjuvante (generico")), None)
+        if generico:
+            return generico
 
-    # 2. Busca parcial: nome digitado contém o alternativo ou vice-versa
-    for p in produtos:
-        if chave in _normalizar(p["nome"]) or _normalizar(p["nome"]) in chave:
-            _add(p)
-        alternativos = str(p.get("nomes_alternativos", "") or "")
-        for alt in alternativos.split("|"):
-            alt_norm = _normalizar(alt)
-            if alt_norm and (chave in alt_norm or alt_norm in chave):
-                _add(p)
-
-    if matches:
-        return _melhor_match(matches, unidade)
-    return None
+    return _por_prefixo(chave, cands, unidade, formulacao_msg) or _aproximado(chave, cands, unidade, formulacao_msg)
 
 
 def _posicao_por_formulacao(formulacao: str | None) -> int | None:
@@ -130,7 +236,7 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) ->
     resultado = []
 
     for item in itens:
-        info = buscar_produto(item["produto"], produtos, item.get("unidade"))
+        info = buscar_produto(item["produto"], produtos, item.get("unidade"), item.get("formulacao"))
 
         if info is not None:
             # Unidade sólida (kg/g) com formulação líquida → força WG
@@ -146,9 +252,11 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) ->
                 "formulacao": info["formulacao"],
                 "registro_mapa": info["registro_mapa"],
                 "fonte": info.get("fonte", ""),
-                "pendente": "pendente" in info.get("data_conferencia", ""),
+                "pendente": "pendente" in info.get("data_conferencia", "") or bool(info.get("_corrigido_para")),
                 "_principio_ativo": _normalizar(info.get("principio_ativo", "") or ""),
                 "_nome_cadastrado": _normalizar(info.get("nome", "") or ""),
+                **({"alerta_pendente": f"nome interpretado como {info['_corrigido_para']} — confirme"}
+                   if info.get("_corrigido_para") else {}),
             })
             continue
 

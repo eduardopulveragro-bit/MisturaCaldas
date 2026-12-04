@@ -4,7 +4,7 @@ Roundup Original DI,Roundup|Glifosato|Glifosato Nufarm|Glifos|Original DI|Glypho
 Engeo Pleno S,Engeo|Engeo Pleno|Eforia|Eforia ZC|Engeo Pleno ZC|Eforia Syngenta,,SC,8,placeholder removido - aguarda registro MAPA real,2024-01-10,tiametoxam+lambda-cialotrina
 Lannate BR,Lannate|Metomil|Lannate 215|Metomil SL|Lannate 215 SL,123860,SL,16,ADAPAR PR — bula PDF 2026,2026-11-24,metomil
 Opera Ultra,Opera|Opera 183|Opera SE|Piraclostrobina+Epoxiconazol SE|Opera Ultra BASF,9310,SE,10,ADAPAR PR — bula PDF 2026,2026-11-24,piraclostrobina+epoxiconazol
-Score,Score 250 EC|Difenoconazol|Fleris|Difo 250|Agrotop|Pilardifen|Ditor|Kaori|Score Ultra|Difenoconazol EC|Difenconazol|Difenoconazole,002894,EC,11,ADAPAR PR — bula PDF 2026,2026-11-24,difenoconazol
+Score,Score 250 EC|Difenoconazol|Fleris|Difo 250|Agrotop|Pilardifen|Ditor|Kaori|Score Ultra|Difenoconazol EC|Difenconazol|Difenoconazole|Difeno,002894,EC,11,ADAPAR PR — bula PDF 2026,2026-11-24,difenoconazol
 Ally,Ally 60 WG|Metsulfuron|Metsulfuron-metilico|Ally WG|Metsulfuron-methyl|Metsulfuron methyl,,WG,6,placeholder removido - aguarda registro MAPA real,2024-01-10,metsulfuron-metilico
 Priori Xtra,Priori|Priori Extra|Priori XTRA 500 SC|Quadris Xtra|Quadris Xtra SC|Quadris,04903,SC,8,ADAPAR PR — bula PDF 2026,2026-11-24,azoxistrobina+ciproconazol
 Nomolt 150,Nomolt|Teflubenzuron|Nomolt 150 SC,,SC,8,placeholder removido - aguarda registro MAPA real,2024-01-10,teflubenzurom
@@ -663,7 +663,7 @@ YaraVita Ferratrac SC,YaraVita Ferratrac|Ferratrac SC|Ferro Yara SC|YaraVita Fer
 ProGibb SG,ProGibb|ProGibb SG Valent|Giberelina 10 SG Valent|Acido Giberelinico SG|Gibberellin|Gibberellic acid|Gibb SG,,SG,3,cadastro manual — regulador crescimento SG acido giberelinico 10% Valent,2026-11-16,acido giberelinico
 Ryzup SG,Ryzup|Ryzup SG Certis|Giberelina Certis SG|Ryz Up SG,,SG,3,cadastro manual — regulador crescimento SG acido giberelinico Certis,2026-11-16,acido giberelinico
 Stimplex SL,Stimplex|Stimplex SL Acadian|Extrato alga marinha SL|Stimplex bioestimulante|Extrato de algas|Algas marinhas SL|Algas|Algamare,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,extrato de alga marinha
-Iharol EC,Iharol|Iharol EC|Iharol Iharabras|Oleo Mineral Iharabras EC,024583,OLEO_MINERAL,12,ADAPAR PR — bula PDF 2026,2026-11-24,oleo mineral
+Iharol EC,Iharol|Iharol EC|Iharol Iharabras|Oleo Mineral Iharabras EC|Iharol Gold,024583,OLEO_MINERAL,12,ADAPAR PR — bula PDF 2026,2026-11-24,oleo mineral
 Volck SC,Volck|Volck SC|Volck Dow|Oleo Mineral Dow SC|Volck Corteva,,OLEO_MINERAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo mineral
 Adver 240 SC,Adver SC|Adver 240|Clorfenapir Tecnomyl|Clorfenapir,01522,SC,8,pesquisa web — reg MAPA 01522 Tecnomyl clorfenapir 240g/L SC inseticida/acaricida,2026-11-19,clorfenapir
 Viance,Viance 240 EC|Viance cletodim,28917,EC,11,pesquisa web — reg MAPA 28917 Tecnomyl cletodim 240g/L EC graminicida,2026-11-19,cletodim
@@ -1006,7 +1006,7 @@ MKP,fosfato monopotassico|mkp|monofosfato de potassio,,FERTILIZANTE,18,usuario,2
 Cloreto de Calcio,calcio cloreto,,FERTILIZANTE,18,usuario,2026-11-25,calcio
 Sulfato Ferroso,sulfato de ferro|ferro sulfato,,FERTILIZANTE,18,usuario,2026-11-25,ferro
 Provide,provide co+mo|provide cobalto,,FERTILIZANTE,18,usuario,2026-11-25,cobalto+molibdenio
-Stiger WG,stiger wg|stinger|roundup wg|glifosato wg,4714,WG,6,ADAPAR bula 2026-07,2026-11-26,glifosato
+Stiger WG,stiger wg|stinger|roundup wg|glifosato wg|Stinger WG Glifosato,4714,WG,6,ADAPAR bula 2026-07,2026-11-26,glifosato
 Organomineral Foliar,organomineral foliar|foliar organomineral,,FERTILIZANTE,18,usuario,2026-11-26,organomineral
 Hoestar Super WG,hoestar super|hoestar wg|hoestar,,WG,6,usuario,2026-11-26,amidossulfurom+iodossulfurom
 Sharpen,sharpen sc|saflufenacil,10967,SC,8,usuario,2026-11-26,saflufenacila
@@ -1069,7 +1069,7 @@ Preciso WG,,2913,WG,6,Revista Cultivar - Albaugh Agro Brasil Ltda. - registro MA
 Preciso XK,Preciso XK SL,09621,SL,16,Revista Cultivar - Albaugh Agro Brasil Ltda. - registro MAPA 09621,2026-12-04,glifosato-sal de potássio
 Randell 648 SL,,35221,SL,16,Revista Cultivar - Fuhua Brasil Comercio de Produtos Quimicos Ltda. - registro MAPA 35221,2026-12-04,glifosato-sal de isopropilamina
 Rayo,Rayo SL,13024,SL,16,Revista Cultivar - Monsanto do Brasil Ltda - registro MAPA 13024,2026-12-04,glifosato
-Roundup Original,Roundup Original SL,898793,SL,16,Revista Cultivar - Monsanto do Brasil Ltda - registro MAPA 898793,2026-12-04,glifosato-sal de isopropilamina
+Roundup Original,Roundup Original SL|Original,898793,SL,16,Revista Cultivar - Monsanto do Brasil Ltda - registro MAPA 898793,2026-12-04,glifosato-sal de isopropilamina
 Roundup Transorb B,Roundup Transorb B SL,52225,SL,16,Revista Cultivar - Monsanto do Brasil Ltda - registro MAPA 52225,2026-12-04,glifosato-sal de potássio
 Roundup Transorb R,Roundup Transorb R SL,9306,SL,16,Revista Cultivar - Monsanto do Brasil Ltda - registro MAPA 9306,2026-12-04,glifosato-sal de potássio
 Roundup Transorb Top,Roundup Transorb Top SL,04626,SL,16,Revista Cultivar - Monsanto do Brasil Ltda - registro MAPA 04626,2026-12-04,glifosato
@@ -1303,3 +1303,6 @@ Wanzeb,Wanzeb WP,1468210,WP,5,Revista Cultivar - Sipcam Nichino Brasil S.A. - re
 Wetter,Wetter OD,15321,OD,9,Revista Cultivar - Adama Brasil S.A. - registro MAPA 15321,2026-12-04,picoxistrobina+mancozebe+tebuconazol
 Xopotó 800 WP,,10519,WP,5,Revista Cultivar - Indofil Industries do Brasil Ltda. - registro MAPA 10519,2026-12-04,mancozebe
 Zipper,Zipper OD,25318,OD,9,Revista Cultivar - Oxiquímica Agrociência Ltda - registro MAPA 25318,2026-12-04,mancozebe+oxicloreto de cobre
+Azimut,Azimut EC,13612,SC,8,Revista Cultivar - Adama Brasil S.A. - registro MAPA 13612,2026-12-04,azoxistrobina+tebuconazol
+Glint Full,Glint Full EC,31222,EC,11,Revista Cultivar - Rainbow Defensivos Agrícolas Ltda. - registro MAPA 31222,2026-12-04,haloxifope-p-metílico
+Now Force,Now Force WG,08322,BIO_FUNGICO,21,Revista Cultivar - Solubio Tecnologias Agricolas S.A.  Jataí - registro MAPA 08322,2026-12-04,beauveria bassiana
