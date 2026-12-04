@@ -835,6 +835,10 @@
       perguntaForm.style.display = 'none';
 
       const fd = new FormData(form);
+      {% if current_user.tipo == 'consultor' %}
+      if (clienteSel && clienteSel.value) fd.set('cliente_id', clienteSel.value);
+      {% endif %}
+      fd.set('talhao', (document.getElementById('nome-aplicacao').value || '').trim());
       if (formulacoesExtra) {
         fd.set('formulacoes', JSON.stringify(formulacoesExtra));
       }

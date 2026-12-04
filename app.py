@@ -640,10 +640,19 @@ def processar():
     vazao = operacao.get("vazao_L_ha")
     alertas_incomp = verificar_incompatibilidades(itens_ordenados, vazao)
 
+    # Fazenda escolhida no formulário: só vale se pertencer ao usuário logado
+    cliente_id_form = request.form.get("cliente_id", "").strip() or None
+    if cliente_id_form:
+        cliente_form = clientes_mod.buscar(cliente_id_form)
+        if not cliente_form or (cliente_form.get("usuario_id") and cliente_form["usuario_id"] != current_user.id):
+            cliente_id_form = None
+
     # Registrar uso automaticamente a cada calda processada
     try:
         historico_mod.criar({
             "usuario_id": current_user.id,
+            "cliente_id": cliente_id_form,
+            "talhao": request.form.get("talhao", "").strip()[:120],
             "mensagem_original": mensagem,
             "cultura": (operacao.get("cultura") or "").strip(),
             "vazao_L_ha": operacao.get("vazao_L_ha"),

@@ -77,6 +77,8 @@ def criar(dados: dict) -> dict:
         )
     if not r.ok and r.status_code == 400 and "cliente_id" in r.text:
         # Coluna cliente_id ainda não migrada — salva sem ela
+        import logging as _log
+        _log.getLogger(__name__).error("historico_caldas sem coluna cliente_id: calda salva sem fazenda. Rode /migrate-db-historico")
         row.pop("cliente_id", None)
         r = requests.post(
             _url("/rest/v1/historico_caldas"),
