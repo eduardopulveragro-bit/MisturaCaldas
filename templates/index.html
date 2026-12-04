@@ -4,192 +4,290 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FieldMix</title>
-  <meta name="theme-color" content="#10315A">
+  <meta name="theme-color" content="#E87E20">
   <link rel="manifest" href="/static/manifest.json">
   <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
   <link rel="icon" href="/static/icon-192.png" type="image/png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #1a1a2e; }
-    header {
-      background: white;
-      color: #10315A; padding: 10px 28px;
-      display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-    .header-brand { display: flex; align-items: center; text-decoration: none; }
-    .header-brand img { height: 110px; display: block; }
-    header a.nav-link { color: #10315A; text-decoration: none; font-size: 13px; font-weight: 600; }
-    header a.nav-link:hover { color: #267A25; }
-    main { max-width: 900px; margin: 20px auto; padding: 0 16px; }
-    .card { background: white; border-radius: 8px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #10315A; }
-    textarea { width: 100%; border: 1px solid #ccc; border-radius: 6px; padding: 10px 12px; font-size: 14px; height: 140px; resize: vertical; font-family: monospace; }
-    textarea:focus { outline: none; border-color: #267A25; box-shadow: 0 0 0 2px rgba(38,122,37,0.15); }
-    .campos-operacao {
-      display: flex; gap: 12px; margin-bottom: 16px;
-    }
-    .campo-num {
-      flex: 1;
-    }
-    .campo-num input {
-      width: 100%; border: 1px solid #ccc; border-radius: 6px;
-      padding: 10px 12px; font-size: 15px; text-align: center;
-    }
-    .campo-num input:focus { outline: none; border-color: #267A25; box-shadow: 0 0 0 2px rgba(38,122,37,0.15); }
-    .campo-num .unidade { font-size: 11px; color: #888; text-align: center; margin-top: 3px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #10315A; color: white; border: none; border-radius: 6px;
-      padding: 12px 28px; font-size: 15px; font-weight: 600; cursor: pointer;
-      margin-top: 16px; width: 100%;
-      justify-content: center;
-    }
-    .btn:hover { background: #1a4070; }
-    .btn:disabled { background: #9e9e9e; cursor: not-allowed; }
-    #status { margin-top: 14px; font-size: 14px; min-height: 20px; }
-    .erro { color: #C62828; font-weight: 600; }
-    .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .exemplo { font-size: 12px; color: #666; margin-top: 8px; margin-bottom: 16px; background: #f8f8f8; padding: 10px; border-radius: 4px; font-family: monospace; line-height: 1.6; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #F4F5F8; color: #1A2332; }
 
+    /* Topbar */
+    .topbar {
+      background: white; border-bottom: 1px solid #EBEDF0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; height: 56px; position: sticky; top: 0; z-index: 50; gap: 12px;
+    }
+    .topbar-logo { height: 36px; flex-shrink: 0; }
+    .topbar-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; margin-left: auto; }
+    .topbar-link { color: #6B7280; font-size: 13px; font-weight: 600; text-decoration: none; padding: 7px 10px; border-radius: 8px; }
+    .topbar-link:hover { background: #F4F5F8; }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+      background: white; border-top: 1px solid #EBEDF0;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.06); display: flex; z-index: 100;
+    }
+    .nav-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-decoration: none; color: #9CA3AF;
+      gap: 3px; font-size: 10.5px; font-weight: 600; padding: 8px 0;
+    }
+    .nav-item.active { color: #E87E20; }
+    .nav-item svg { width: 22px; height: 22px; }
+
+    /* Layout */
+    main { max-width: 540px; margin: 0 auto; padding: 16px 16px 88px; }
+    .card { background: white; border-radius: 14px; padding: 0; box-shadow: 0 2px 12px rgba(13,59,110,0.1); margin-bottom: 14px; overflow: hidden; }
+    .card-header {
+      background: linear-gradient(135deg, #E87E20 0%, #CF6B10 100%);
+      padding: 14px 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .card-header-icon { font-size: 20px; }
+    .card-header-title { font-size: 13px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.8px; }
+    .card-body { padding: 20px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #374151; }
+
+    /* Hero banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #0D3B6E 0%, #1a5296 60%, #0D3B6E 100%);
+      border-radius: 18px; padding: 20px 20px 20px 22px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 6px 24px rgba(13,59,110,0.3); overflow: hidden; position: relative;
+    }
+    .hero-banner::after {
+      content: ''; position: absolute; top: -30px; right: -30px;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: rgba(232,126,32,0.2);
+    }
+    .hero-banner-left {}
+    .hero-banner-saudacao { font-size: 13px; color: rgba(255,255,255,0.65); font-weight: 500; }
+    .hero-banner-title { font-size: 22px; font-weight: 900; color: white; letter-spacing: -0.5px; margin-top: 2px; }
+    .hero-banner-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+    .hero-banner-pill {
+      background: rgba(232,126,32,0.9); color: white; border-radius: 50px;
+      padding: 7px 14px; font-size: 12px; font-weight: 700; margin-top: 12px;
+      display: inline-block; letter-spacing: 0.3px;
+    }
+    .hero-banner-icon { font-size: 56px; line-height: 1; flex-shrink: 0; position: relative; z-index: 1; }
+
+    /* Override inline styles on all form inputs */
+    form input, form select {
+      background: #F0F2F5 !important; border: none !important; border-radius: 10px !important;
+      padding: 11px 14px !important; font-size: 14px !important; color: #1A2332 !important;
+      font-family: inherit; outline: none !important; transition: box-shadow 0.15s;
+    }
+    form input:focus, form select:focus { box-shadow: 0 0 0 2px rgba(232,126,32,0.3) !important; }
+    textarea {
+      width: 100%; background: #F0F2F5; border: none; border-radius: 10px;
+      padding: 11px 14px; font-size: 14px; height: 140px; resize: vertical; font-family: monospace;
+      color: #1A2332; outline: none; transition: box-shadow 0.15s;
+    }
+    textarea:focus { box-shadow: 0 0 0 2px rgba(232,126,32,0.3); }
+    #fazenda-nome {
+      background: #F0F2F5; border-radius: 10px; padding: 11px 14px; font-size: 14px;
+      color: #374151; min-height: 42px; border: none;
+    }
+
+    .campos-operacao { display: flex; gap: 10px; margin-bottom: 16px; }
+    .campo-num { flex: 1; }
+    .campo-num input { text-align: center !important; }
+    .campo-num .unidade { font-size: 11px; color: #9CA3AF; text-align: center; margin-top: 4px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+      background: #E87E20; color: white; border: none; border-radius: 50px;
+      padding: 14px 24px; font-size: 15px; font-weight: 700; cursor: pointer;
+      margin-top: 16px; width: 100%; letter-spacing: 0.3px;
+    }
+    .btn:hover { background: #D06D12; }
+    .btn:disabled { background: #CBD5E1; cursor: not-allowed; }
+    #status { margin-top: 14px; font-size: 14px; min-height: 20px; }
+    .erro { color: #DC2626; font-weight: 600; }
+    .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.4); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .exemplo { font-size: 12px; color: #6B7280; margin-top: 8px; margin-bottom: 16px; background: #F0F2F5; padding: 10px 12px; border-radius: 8px; font-family: monospace; line-height: 1.6; }
+
+    /* Result table */
     #resultado { display: none; }
-    #resultado h2 { font-size: 16px; color: #10315A; margin-bottom: 12px; }
-    .operacao-info { font-size: 13px; color: #555; margin-bottom: 12px; font-style: italic; }
-    table.ordem { width: 100%; border-collapse: collapse; font-size: 13px; }
-    table.ordem th { background: #10315A; color: white; padding: 6px 8px; text-align: center; font-weight: 600; font-size: 12px; }
+    #resultado h2 { display: none; }
+    .operacao-info { font-size: 13px; color: #6B7280; margin-bottom: 12px; }
+    table.ordem { width: 100%; border-collapse: collapse; font-size: 13px; border-radius: 10px; overflow: hidden; }
+    table.ordem th { background: #0D3B6E; color: white; padding: 8px; text-align: center; font-weight: 600; font-size: 12px; }
     table.ordem th:nth-child(2) { text-align: left; }
-    table.ordem td { padding: 6px 8px; border-bottom: 1px solid #e0e0e0; vertical-align: top; text-align: center; }
+    table.ordem td { padding: 7px 8px; border-bottom: 1px solid #F3F4F6; vertical-align: top; text-align: center; }
     table.ordem td:nth-child(2) { text-align: left; }
-    .prediluicao { display: block; font-size: 12px; color: #267A25; font-weight: 600; text-transform: uppercase; margin-top: 4px; }
+    table.ordem tr:last-child td { border-bottom: none; }
+    .prediluicao { display: block; font-size: 11px; color: #E87E20; font-weight: 700; text-transform: uppercase; margin-top: 3px; }
     .col-num { width: 28px; }
     .col-dose { white-space: nowrap; }
 
+    /* Ambiguity form */
     #pergunta-form { display: none; }
-    #pergunta-form h2 { font-size: 15px; color: #E65100; margin-bottom: 4px; }
-    #pergunta-form p { font-size: 13px; color: #666; margin-bottom: 14px; }
     .pergunta-item { margin-bottom: 12px; }
-    .pergunta-item label { font-size: 14px; color: #1a1a2e; font-weight: 600; margin-bottom: 4px; }
+    .pergunta-item label { font-size: 14px; color: #1A2332; font-weight: 600; margin-bottom: 4px; }
     .pergunta-item select {
-      width: 100%; border: 1px solid #ccc; border-radius: 6px;
-      padding: 10px 12px; font-size: 14px; background: white;
+      width: 100%; background: #F0F2F5; border: none; border-radius: 10px;
+      padding: 11px 14px; font-size: 14px; color: #1A2332; outline: none;
     }
-    .pergunta-item select:focus { outline: none; border-color: #267A25; box-shadow: 0 0 0 2px rgba(38,122,37,0.15); }
-    .btn-secundario {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #E65100; color: white; border: none; border-radius: 6px;
-      padding: 10px 24px; font-size: 14px; font-weight: 600; cursor: pointer;
-      margin-top: 8px; width: 100%; justify-content: center;
-    }
-    .btn-secundario:hover { background: #BF360C; }
-    .btn-pdf {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #267A25; color: white; border: none; border-radius: 6px;
-      padding: 12px 28px; font-size: 15px; font-weight: 600; cursor: pointer;
-      margin-top: 16px; width: 100%; justify-content: center;
-    }
-    .btn-pdf:hover { background: #5FB038; }
-    .btn-historico {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #10315A; color: white; border: none; border-radius: 6px;
-      padding: 11px 28px; font-size: 14px; font-weight: 600; cursor: pointer;
-      margin-top: 10px; width: 100%; justify-content: center;
-    }
-    .btn-historico:hover { background: #1a4070; }
+    .pergunta-item select:focus { box-shadow: 0 0 0 2px rgba(232,126,32,0.3); }
 
-    /* Modal histórico */
+    .btn-secundario {
+      display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+      background: #E87E20; color: white; border: none; border-radius: 50px;
+      padding: 12px 24px; font-size: 14px; font-weight: 700; cursor: pointer;
+      margin-top: 8px; width: 100%;
+    }
+    .btn-secundario:hover { background: #D06D12; }
+    .btn-pdf {
+      display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+      background: #0D3B6E; color: white; border: none; border-radius: 50px;
+      padding: 14px 24px; font-size: 15px; font-weight: 700; cursor: pointer;
+      margin-top: 16px; width: 100%;
+    }
+    .btn-pdf:hover { background: #0A2F5A; }
+    .btn-historico {
+      display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+      background: #F0F2F5; color: #374151; border: none; border-radius: 50px;
+      padding: 12px 24px; font-size: 14px; font-weight: 600; cursor: pointer;
+      margin-top: 10px; width: 100%;
+    }
+    .btn-historico:hover { background: #E5E8EF; }
+
+    /* Modal */
     .modal-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
-      z-index: 999; align-items: center; justify-content: center;
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      z-index: 999; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-overlay.ativo { display: flex; }
     .modal-box {
-      background: white; border-radius: 10px; padding: 24px; width: 100%;
-      max-width: 480px; margin: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      background: white; border-radius: 16px; padding: 24px; width: 100%;
+      max-width: 480px; box-shadow: 0 16px 48px rgba(0,0,0,0.25);
       max-height: 90vh; overflow-y: auto;
     }
-    .modal-box h3 { font-size: 16px; color: #10315A; margin-bottom: 16px; }
+    .modal-box h3 { font-size: 16px; color: #0D3B6E; margin-bottom: 16px; font-weight: 700; }
     .modal-campo { margin-bottom: 12px; }
-    .modal-campo label { display: block; font-size: 12px; font-weight: 600; color: #10315A; margin-bottom: 4px; }
+    .modal-campo label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 4px; }
     .modal-campo input, .modal-campo textarea {
-      width: 100%; border: 1px solid #ccc; border-radius: 6px; padding: 9px 12px;
-      font-size: 14px; font-family: inherit;
+      width: 100%; background: #F0F2F5; border: none; border-radius: 10px;
+      padding: 10px 14px; font-size: 14px; font-family: inherit; color: #1A2332; outline: none;
     }
-    .modal-campo input:focus, .modal-campo textarea:focus { outline: none; border-color: #267A25; }
+    .modal-campo input:focus, .modal-campo textarea:focus { box-shadow: 0 0 0 2px rgba(232,126,32,0.3); }
     .modal-campo textarea { height: 70px; resize: vertical; }
     .modal-row { display: flex; gap: 10px; }
     .modal-row > .modal-campo { flex: 1; }
     .modal-acoes { display: flex; gap: 10px; margin-top: 16px; }
-    .modal-acoes button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .btn-modal-salvar { background: #267A25; color: white; }
-    .btn-modal-salvar:hover { background: #5FB038; }
-    .btn-modal-cancelar { background: #e0e0e0; color: #333; }
-    .btn-modal-cancelar:hover { background: #bdbdbd; }
+    .modal-acoes button { flex: 1; padding: 12px; border: none; border-radius: 50px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-modal-salvar { background: #E87E20; color: white; }
+    .btn-modal-salvar:hover { background: #D06D12; }
+    .btn-modal-cancelar { background: #F0F2F5; color: #374151; }
+    .btn-modal-cancelar:hover { background: #E5E8EF; }
 
-    /* Banner PWA */
+    /* PWA Banner — raised above bottom nav */
     .pwa-banner {
-      display: none; position: fixed; bottom: 16px; left: 16px; right: 16px;
-      background: white; border-radius: 12px; padding: 12px 14px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.22); z-index: 1200;
-      align-items: center; gap: 12px; max-width: 480px; margin: 0 auto;
+      display: none; position: fixed; bottom: 76px; left: 16px; right: 16px;
+      background: white; border-radius: 14px; padding: 12px 14px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18); z-index: 90;
+      align-items: center; gap: 12px; max-width: 500px;
     }
     .pwa-banner.visivel { display: flex; }
     .pwa-banner img { width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; }
     .pwa-banner-info { flex: 1; min-width: 0; }
-    .pwa-banner-info strong { display: block; font-size: 14px; color: #10315A; }
-    .pwa-banner-info span { font-size: 12px; color: #666; }
-    .btn-instalar-pwa { background: #10315A; color: white; border: none; border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .btn-instalar-pwa:hover { background: #1a4070; }
-    .btn-fechar-banner { background: none; border: none; font-size: 22px; color: #bbb; cursor: pointer; padding: 0 2px; flex-shrink: 0; line-height: 1; }
+    .pwa-banner-info strong { display: block; font-size: 14px; color: #0D3B6E; }
+    .pwa-banner-info span { font-size: 12px; color: #6B7280; }
+    .btn-instalar-pwa { background: #E87E20; color: white; border: none; border-radius: 50px; padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .btn-instalar-pwa:hover { background: #D06D12; }
+    .btn-fechar-banner { background: none; border: none; font-size: 22px; color: #9CA3AF; cursor: pointer; padding: 0 2px; flex-shrink: 0; line-height: 1; }
 
+    /* Incompatibility alerts */
     .alerta-incomp {
-      border-radius: 6px; padding: 10px 14px; margin-bottom: 10px;
+      border-radius: 10px; padding: 10px 14px; margin-bottom: 10px;
       font-size: 13px; font-weight: 600; line-height: 1.5;
       display: flex; gap: 10px; align-items: flex-start;
     }
-    .alerta-incomp-alto {
-      background: #FFF3CD; border-left: 4px solid #E65100; color: #7A3600;
-    }
-    .alerta-incomp-medio {
-      background: #FFF8E1; border-left: 4px solid #F9A825; color: #5D4000;
-    }
+    .alerta-incomp-alto { background: #FFF3CD; border-left: 4px solid #E87E20; color: #7A3600; }
+    .alerta-incomp-medio { background: #FFF8E1; border-left: 4px solid #F9A825; color: #5D4000; }
     .alerta-incomp-icone { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
     #alertas-incomp-box { margin-bottom: 14px; }
 
-    .dt-badge {
-      padding: 9px 13px; border-radius: 7px;
-      display: flex; align-items: center; gap: 9px; margin-bottom: 12px;
-      font-size: 13px; font-weight: 600;
+    .dt-badge { padding: 9px 13px; border-radius: 10px; display: flex; align-items: center; gap: 9px; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
+
+    /* Product chip autocomplete */
+    .chips-lista { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; min-height: 0; }
+    .chip-item {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #EEF2FF; border: 1px solid #C7D2FE; color: #1A2332;
+      border-radius: 50px; padding: 5px 8px 5px 12px; font-size: 13px; font-weight: 600;
+      animation: chipIn 0.15s ease;
     }
+    @keyframes chipIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .chip-form-badge {
+      font-size: 10px; background: rgba(13,59,110,0.1); color: #0D3B6E;
+      border-radius: 4px; padding: 1px 5px; font-weight: 700;
+    }
+    .chip-remove-btn {
+      background: none; border: none; cursor: pointer; color: #9CA3AF;
+      font-size: 18px; line-height: 1; padding: 0 1px; transition: color 0.1s;
+    }
+    .chip-remove-btn:hover { color: #DC2626; }
+    .chip-busca-wrapper { position: relative; }
+    .chip-busca-input {
+      width: 100%; background: #F0F2F5; border: none; border-radius: 10px;
+      padding: 11px 14px; font-size: 14px; color: #1A2332; outline: none;
+      font-family: inherit; transition: box-shadow 0.15s;
+    }
+    .chip-busca-input:focus { box-shadow: 0 0 0 2px rgba(232,126,32,0.3); }
+    .prod-sug-dropdown {
+      display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 300;
+      background: white; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+      border: 1px solid #EBEDF0; overflow: hidden; max-height: 260px; overflow-y: auto;
+    }
+    .prod-sug-item {
+      display: flex; align-items: center; padding: 10px 14px; cursor: pointer;
+      border-bottom: 1px solid #F3F4F6; gap: 10px;
+    }
+    .prod-sug-item:last-child { border-bottom: none; }
+    .prod-sug-item:hover, .prod-sug-item.sug-ativo { background: #FFF7ED; }
+    .prod-sug-nome { font-size: 14px; font-weight: 600; color: #1A2332; flex: 1; min-width: 0; }
+    .prod-sug-form { font-size: 11px; background: #F0F2F5; color: #6B7280; border-radius: 4px; padding: 2px 6px; white-space: nowrap; }
+    .prod-sug-pa { font-size: 11px; color: #9CA3AF; white-space: nowrap; max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+    .prod-sug-vazio { padding: 12px 14px; text-align: center; color: #9CA3AF; font-size: 13px; }
+
     @media (max-width: 600px) {
       .card { padding: 16px; }
       table.ordem { font-size: 12px; }
       table.ordem th, table.ordem td { padding: 5px 4px; }
-      header { padding: 8px 16px 0; flex-direction: column; align-items: flex-start; gap: 2px; }
-      .header-brand img { height: 52px; }
-      header > div { flex-wrap: nowrap !important; overflow-x: auto; gap: 0 !important; width: 100%; scrollbar-width: none; border-top: 1px solid #e8edf2; margin-top: 6px; padding: 2px 0 8px; }
-      header > div::-webkit-scrollbar { display: none; }
-      header a.nav-link { font-size: 12px; white-space: nowrap; padding: 6px 12px 6px 0; }
-      header a.nav-link:last-child { padding-right: 4px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a href="/" class="header-brand">
-      <img src="/static/logo.png" alt="FieldMix">
-    </a>
-    <div style="display:flex;gap:20px;align-items:center;">
-      <a href="/clientes" class="nav-link">{% if current_user.tipo == 'produtor' %}Minha Fazenda{% else %}Fazendas{% endif %}</a>
-      <a href="/historico" class="nav-link">{% if current_user.tipo == 'produtor' %}Histórico de Aplicação{% else %}Histórico{% endif %}</a>
-      <a href="/delta-t" class="nav-link">Delta T</a>
-      {% if current_user.admin %}<a href="/admin/usuarios" class="nav-link">Usuários</a>{% endif %}
-      <a href="/logout" class="nav-link">Sair</a>
+  <header class="topbar">
+    <img src="/static/logo.png" alt="FieldMix" class="topbar-logo">
+    <div class="topbar-actions">
+      {% if current_user.admin %}<a href="/admin/usuarios" class="topbar-link">Usuários</a>{% endif %}
+      <a href="/logout" class="topbar-link">Sair</a>
     </div>
   </header>
 
   <main>
+    <!-- Hero banner -->
+    <div class="hero-banner">
+      <div class="hero-banner-left">
+        <div class="hero-banner-saudacao">Olá, {{ (current_user.nome or current_user.email).split()[0] }} 👋</div>
+        <div class="hero-banner-title">Ordem de Mistura</div>
+        <div class="hero-banner-sub">Calcule a ordem certa para sua calda</div>
+      </div>
+      <div class="hero-banner-icon">🧪</div>
+    </div>
+
     <div class="card">
+      <div class="card-header">
+        <span class="card-header-icon">📋</span>
+        <span class="card-header-title">Nova Ordem de Mistura</span>
+      </div>
+      <div class="card-body">
       <form id="form">
         {% if current_user.tipo == 'consultor' %}
         <div style="margin-bottom: 14px;">
@@ -266,9 +364,18 @@
           </div>
         </div>
 
+        <div style="margin-bottom:8px;">
+          <label>Buscar produto</label>
+          <div id="chips-lista" class="chips-lista"></div>
+          <div class="chip-busca-wrapper">
+            <input type="text" id="prod-busca" class="chip-busca-input" placeholder="Digite para buscar... ex: Gl, Zaf, Roundup" autocomplete="off">
+            <div id="prod-sug-dropdown" class="prod-sug-dropdown"></div>
+          </div>
+        </div>
+
         <div>
-          <label for="mensagem">Produtos</label>
-          <textarea id="mensagem" name="mensagem" placeholder="Cole aqui a lista de produtos...&#10;&#10;Exemplo:&#10;Roundup 2 L/ha&#10;Engeo Pleno S 200 mL/ha&#10;Score 0,5 L/ha&#10;Nimbus 0,5 L/ha" required></textarea>
+          <label for="mensagem">ou cole a lista aqui <span style="color:#9CA3AF;font-weight:400;font-size:12px;">(dose opcional)</span></label>
+          <textarea id="mensagem" name="mensagem" placeholder="Roundup 2 L/ha&#10;Engeo Pleno S 200 mL/ha&#10;Score 0,5 L/ha&#10;Nimbus 0,5 L/ha" style="height:100px;"></textarea>
         </div>
 
         <div style="margin-top: 12px;">
@@ -283,19 +390,29 @@
 
         <div id="status"></div>
       </form>
+      </div><!-- .card-body -->
     </div>
 
     <div id="pergunta-form" class="card">
-      <h2>Produto nao encontrado</h2>
-      <p>Verifique na bula ou embalagem do produto qual a formulacao.</p>
-      <div id="perguntas-lista"></div>
-      <button type="button" class="btn-secundario" id="btn-confirmar-form">
-        Atualizar Ordem
-      </button>
+      <div class="card-header"><span class="card-header-icon">❓</span><span class="card-header-title">Produto não encontrado</span></div>
+      <div class="card-body">
+        <p style="font-size:13px;color:#6B7280;margin-bottom:12px;">Verifique na bula ou embalagem do produto qual a formulação.</p>
+        <div id="perguntas-lista"></div>
+        <button type="button" class="btn-secundario" id="btn-confirmar-form">
+          Atualizar Ordem
+        </button>
+      </div>
     </div>
 
     <div id="resultado" class="card">
-      <h2>ORDEM DE ADIÇÃO NA CALDA</h2>
+      <div class="card-header" style="background:linear-gradient(135deg,#0D3B6E 0%,#1a5296 100%);">
+        <span class="card-header-icon">✅</span>
+        <span class="card-header-title">Ordem de Adição na Calda</span>
+      </div>
+      <div class="card-body">
+      <div id="operacao-info" class="operacao-info"></div>
+      <div id="alertas-incomp-box"></div>
+      <h2 style="display:none"></h2>
       <div id="operacao-info" class="operacao-info"></div>
       <div id="alertas-incomp-box"></div>
       <table class="ordem">
@@ -336,6 +453,7 @@
       <button type="button" class="btn-historico" id="btn-historico" style="display:none;" onclick="abrirModalHistorico()">
         Salvar no Histórico
       </button>
+      </div><!-- .card-body -->
     </div>
   </main>
 
@@ -751,9 +869,20 @@
       }
     }
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      enviar(null);
+      const chipNomes = (window.chipsProdutos || []).map(c => c.nome);
+      const msgEl = document.getElementById('mensagem');
+      const original = msgEl.value;
+      if (chipNomes.length > 0) {
+        const combined = [...chipNomes, original.trim()].filter(Boolean).join('\n');
+        msgEl.value = combined;
+      }
+      try {
+        await enviar(null);
+      } finally {
+        msgEl.value = original;
+      }
     });
 
     btnConfirmar.addEventListener('click', () => {
@@ -1420,6 +1549,88 @@
       if (e.target === this) this.classList.remove('ativo');
     });
 
+    /* ── Product chip autocomplete ───────────────────────────── */
+    (function() {
+      const buscaEl = document.getElementById('prod-busca');
+      const dropEl  = document.getElementById('prod-sug-dropdown');
+      const listEl  = document.getElementById('chips-lista');
+      window.chipsProdutos = [];
+      let sugTimer = null, sugIdx = -1;
+
+      function renderChips() {
+        listEl.innerHTML = '';
+        window.chipsProdutos.forEach(function(p, i) {
+          const el = document.createElement('span');
+          el.className = 'chip-item';
+          el.innerHTML =
+            escHtml(p.nome) +
+            (p.formulacao ? ' <span class="chip-form-badge">' + escHtml(p.formulacao) + '</span>' : '') +
+            '<button class="chip-remove-btn" title="Remover" onclick="window.chipsProdutos.splice(' + i + ',1);renderChips();">×</button>';
+          listEl.appendChild(el);
+        });
+      }
+      window.renderChips = renderChips;
+
+      buscaEl.addEventListener('input', function() {
+        clearTimeout(sugTimer);
+        const q = this.value.trim();
+        if (q.length < 2) { dropEl.style.display = 'none'; return; }
+        sugTimer = setTimeout(function() { buscarSugestoes(q); }, 220);
+      });
+
+      buscaEl.addEventListener('keydown', function(e) {
+        const items = dropEl.querySelectorAll('.prod-sug-item');
+        if (e.key === 'ArrowDown') { e.preventDefault(); sugIdx = Math.min(sugIdx + 1, items.length - 1); atualizarAtivo(items); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); sugIdx = Math.max(sugIdx - 1, 0); atualizarAtivo(items); }
+        else if (e.key === 'Enter') { e.preventDefault(); if (sugIdx >= 0 && items[sugIdx]) items[sugIdx].click(); }
+        else if (e.key === 'Escape') { dropEl.style.display = 'none'; }
+      });
+
+      function atualizarAtivo(items) {
+        items.forEach(function(el, i) { el.classList.toggle('sug-ativo', i === sugIdx); });
+        if (items[sugIdx]) items[sugIdx].scrollIntoView({ block: 'nearest' });
+      }
+
+      async function buscarSugestoes(q) {
+        try {
+          const r = await fetch('/api/produtos/buscar?q=' + encodeURIComponent(q));
+          const lista = await r.json();
+          sugIdx = -1;
+          dropEl.innerHTML = '';
+          if (!lista.length) {
+            dropEl.innerHTML = '<div class="prod-sug-vazio">Nenhum produto encontrado</div>';
+            dropEl.style.display = 'block';
+            return;
+          }
+          lista.forEach(function(p) {
+            const el = document.createElement('div');
+            el.className = 'prod-sug-item';
+            el.innerHTML =
+              '<span class="prod-sug-nome">' + escHtml(p.nome) + '</span>' +
+              (p.formulacao ? '<span class="prod-sug-form">' + escHtml(p.formulacao) + '</span>' : '') +
+              (p.principio_ativo ? '<span class="prod-sug-pa">' + escHtml(p.principio_ativo) + '</span>' : '');
+            el.addEventListener('click', function() {
+              if (!window.chipsProdutos.some(function(c) { return c.nome.toLowerCase() === p.nome.toLowerCase(); })) {
+                window.chipsProdutos.push({ nome: p.nome, formulacao: p.formulacao || '' });
+                renderChips();
+              }
+              buscaEl.value = '';
+              dropEl.style.display = 'none';
+              buscaEl.focus();
+            });
+            dropEl.appendChild(el);
+          });
+          dropEl.style.display = 'block';
+        } catch(e) {}
+      }
+
+      document.addEventListener('click', function(e) {
+        if (!buscaEl.contains(e.target) && !dropEl.contains(e.target)) {
+          dropEl.style.display = 'none';
+        }
+      });
+    })();
+
     // PWA install banner
     (function() {
       const banner = document.getElementById('pwa-banner');
@@ -1472,5 +1683,35 @@
       });
     })();
   </script>
+
+  <nav class="bottom-nav">
+    <a href="/" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Início</span>
+    </a>
+    <a href="/clientes" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2"/>
+        <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+      </svg>
+      <span>Fazendas</span>
+    </a>
+    <a href="/historico" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <span>Histórico</span>
+    </a>
+    <a href="/delta-t" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/>
+      </svg>
+      <span>Delta T</span>
+    </a>
+  </nav>
 </body>
 </html>

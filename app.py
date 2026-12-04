@@ -576,6 +576,21 @@ def processar():
     alertas = dados_extraidos["alertas"]
 
     if not itens:
+        # Fallback: tratar cada linha como nome de produto (sem dose)
+        import re as _re
+        linhas = [l.strip() for l in _re.split(r'[\n,;]+', mensagem) if l.strip()]
+        for linha in linhas:
+            # ignora tokens que são só números ou muito curtos
+            if len(linha) >= 2 and not _re.fullmatch(r'[\d.,\s]+', linha):
+                itens.append({
+                    "produto": linha,
+                    "dose": None,
+                    "unidade": None,
+                    "base": None,
+                    "formulacao": None,
+                })
+
+    if not itens:
         return jsonify({"erro": "Nenhum produto encontrado na mensagem"}), 422
 
     formulacoes_raw = request.form.get("formulacoes", "").strip()
@@ -739,6 +754,45 @@ def reordenar():
 @login_required
 def delta_t():
     return render_template("delta_t.html")
+
+
+@app.route("/api/produtos/buscar", methods=["GET"])
+@login_required
+def api_buscar_produtos():
+    import csv as _csv
+    q = request.args.get("q", "").strip().lower()
+    if len(q) < 2:
+        return jsonify([])
+    caminho = Path(__file__).parent / "data" / "produtos.csv"
+    resultados = []
+    try:
+        with open(caminho, encoding="utf-8", newline="") as f:
+            for row in _csv.DictReader(f):
+                nome = row.get("nome", "").strip()
+                aliases_raw = row.get("nomes_alternativos", "")
+                todos = [nome] + [a.strip() for a in aliases_raw.split("|") if a.strip()]
+                match = next((n for n in todos if q in n.lower()), None)
+                if match:
+                    resultados.append({
+                        "nome": nome,
+                        "formulacao": row.get("formulacao", ""),
+                        "principio_ativo": row.get("principio_ativo", ""),
+                        "match": match,
+                    })
+    except OSError:
+        return jsonify([])
+
+    def _sort_key(r):
+        m = r["match"].lower()
+        n = r["nome"].lower()
+        if m == q or n == q:
+            return 0
+        if m.startswith(q) or n.startswith(q):
+            return 1
+        return 2
+
+    resultados.sort(key=_sort_key)
+    return jsonify(resultados[:10])
 
 
 @app.route("/clientes")

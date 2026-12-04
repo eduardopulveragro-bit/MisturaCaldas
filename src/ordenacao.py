@@ -47,10 +47,19 @@ def _melhor_match(matches: list[dict], unidade: str | None) -> dict:
     return matches[0]
 
 
+_OLEO_GENERICO = {
+    "nome": "Óleo", "nomes_alternativos": "Oleo|óleo|oleo",
+    "registro_mapa": "", "formulacao": "OLEO", "posicao": "12",
+    "fonte": "generico", "data_conferencia": "", "principio_ativo": "",
+}
+
 def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None) -> dict | None:
     """Busca produto por nome ou nome alternativo (case-insensitive, parcial).
     Quando há múltiplos matches, usa a unidade (kg/g → sólido, L/mL → líquido) para escolher."""
     chave = _normalizar(nome)
+    # Óleo genérico: "oleo" / "óleo" / "oil" sem qualificador → sempre OLEO
+    if chave in ("oleo", "oil"):
+        return _OLEO_GENERICO
     visto = set()
     matches = []
 

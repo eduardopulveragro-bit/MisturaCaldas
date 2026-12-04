@@ -3,37 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FieldMix — Entrar</title>
+  <title>FieldMix</title>
+  <meta name="theme-color" content="#E87E20">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
-    .card { background: white; border-radius: 10px; padding: 40px 36px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); width: 100%; max-width: 380px; }
-    .logo-wrap { text-align: center; margin-bottom: 28px; }
-    .logo-wrap img { height: 86px; }
-    h1 { font-size: 20px; color: #10315A; margin-bottom: 24px; text-align: center; font-weight: 700; }
-    label { display: block; font-size: 12px; font-weight: 600; color: #555; margin-bottom: 5px; }
-    input { width: 100%; border: 1px solid #ccc; border-radius: 6px; padding: 10px 12px; font-size: 14px; margin-bottom: 16px; }
-    input:focus { outline: none; border-color: #267A25; box-shadow: 0 0 0 2px rgba(38,122,37,0.15); }
-    .btn { width: 100%; background: #10315A; color: white; border: none; border-radius: 6px; padding: 12px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 4px; }
-    .btn:hover { background: #1a4070; }
-    .erro { background: #fce4e4; color: #C62828; border-radius: 6px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #F4F5F8; min-height: 100vh; display: flex; flex-direction: column;
+    }
+    .hero {
+      background: linear-gradient(145deg, #1a4a7a 0%, #0D3B6E 60%, #0a2d55 100%);
+      flex: 0 0 230px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 32px 24px;
+      text-align: center;
+    }
+    .hero img { height: 72px; margin-bottom: 10px; }
+    .hero-tag { color: rgba(255,255,255,0.65); font-size: 13px; font-weight: 500; letter-spacing: 0.5px; }
+    .hero-dot { display: inline-block; width: 6px; height: 6px; background: #E87E20; border-radius: 50%; margin: 0 6px; vertical-align: middle; }
+    .form-wrap {
+      flex: 1; background: white; border-radius: 24px 24px 0 0;
+      margin-top: -20px; padding: 28px 24px 40px;
+    }
+    .form-inner { max-width: 400px; margin: 0 auto; }
+    h1 { font-size: 22px; font-weight: 700; color: #1A2332; margin-bottom: 4px; }
+    .sub { font-size: 14px; color: #6B7280; margin-bottom: 26px; }
+    .campo { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+    input {
+      width: 100%; background: #F0F2F5; border: none; border-radius: 10px;
+      padding: 13px 16px; font-size: 15px; color: #1A2332; outline: none;
+      font-family: inherit; transition: box-shadow 0.15s;
+    }
+    input:focus { box-shadow: 0 0 0 2.5px rgba(232,126,32,0.4); }
+    .btn {
+      width: 100%; background: #E87E20; color: white; border: none;
+      border-radius: 50px; padding: 15px; font-size: 16px; font-weight: 700;
+      cursor: pointer; margin-top: 8px; letter-spacing: 0.3px; transition: background 0.15s;
+    }
+    .btn:hover { background: #D06D12; }
+    .erro { color: #DC2626; font-size: 13px; margin-top: 2px; margin-bottom: 12px; font-weight: 600; padding: 10px 14px; background: #FEF2F2; border-radius: 8px; }
+    .link-cadastro { text-align: center; margin-top: 22px; font-size: 14px; color: #6B7280; }
+    .link-cadastro a { color: #E87E20; font-weight: 700; text-decoration: none; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="logo-wrap">
-      <img src="/static/logo.png" alt="FieldMix">
+  <div class="hero">
+    <img src="/static/logo.png" alt="FieldMix">
+    <span class="hero-tag">Ordem de mistura<span class="hero-dot"></span>inteligente</span>
+  </div>
+
+  <div class="form-wrap">
+    <div class="form-inner">
+      <h1>Entrar</h1>
+      <p class="sub">Acesse sua conta para continuar</p>
+
+      <form method="POST">
+        {% if erro %}<div class="erro">{{ erro }}</div>{% endif %}
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="seu@email.com" required autofocus>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" name="senha" autocomplete="current-password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+
+      <div class="link-cadastro">
+        Não tem conta? <a href="{{ url_for('cadastro') }}">Criar conta</a>
+      </div>
     </div>
-    <h1>Entrar</h1>
-    {% if erro %}<div class="erro">{{ erro }}</div>{% endif %}
-    <form method="POST">
-      <label>Email</label>
-      <input type="email" name="email" autocomplete="email" required autofocus>
-      <label>Senha</label>
-      <input type="password" name="senha" autocomplete="current-password" required>
-      <button class="btn" type="submit">Entrar</button>
-    </form>
-    <div style="text-align:center;margin-top:20px;font-size:13px;color:#777;">Não tem conta? <a href="{{ url_for('cadastro') }}" style="color:#10315A;font-weight:600;text-decoration:none;">Criar conta</a></div>
   </div>
 </body>
 </html>

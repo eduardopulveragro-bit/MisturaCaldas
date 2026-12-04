@@ -79,6 +79,23 @@ def _inferir_por_nome(nome: str) -> dict | None:
                 "registro_mapa": "", "ingrediente_ativo": "",
             }
 
+    # Óleo: inferir tipo pelo qualificador; sem qualificador → genérico
+    if re.search(r'\b(oleo|óleo|oil)\b', n):
+        if any(q in n for q in ["mineral", "parafíni", "petroleo", "petróleo"]):
+            form = "OLEO_MINERAL"
+        elif any(q in n for q in ["vegetal", "soja", "girassol", "canola", "algodao", "algodão"]):
+            form = "OLEO_VEGETAL"
+        elif any(q in n for q in ["laranja", "citrus", "limoneno", "d-limoneno"]):
+            form = "OLEO_LARANJA"
+        else:
+            form = "OLEO"  # genérico — exibido como "ÓLEO" sem especificar tipo
+        return {
+            "encontrado": True, "nome_completo": nome,
+            "formulacao": form, "posicao": 12,
+            "classe": "adjuvante", "confianca": "media",
+            "registro_mapa": "", "ingrediente_ativo": "",
+        }
+
     return None
 
 

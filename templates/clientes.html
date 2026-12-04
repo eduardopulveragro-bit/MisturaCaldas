@@ -6,99 +6,102 @@
   <title>{% if current_user.tipo == 'produtor' %}Minha Fazenda{% else %}Fazendas{% endif %}</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #1a1a2e; }
-    header {
-      background: white;
-      color: #10315A; padding: 10px 28px;
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #F4F5F8; color: #1A2332; }
+
+    .topbar {
+      background: white; border-bottom: 1px solid #EBEDF0;
       display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      padding: 0 16px; height: 56px; position: sticky; top: 0; z-index: 50;
     }
-    .header-brand { display: flex; align-items: center; text-decoration: none; }
-    .header-brand img { height: 110px; display: block; }
-    header a.nav-link { color: #10315A; text-decoration: none; font-size: 13px; font-weight: 600; }
-    header a.nav-link:hover { color: #267A25; }
-    main { max-width: 900px; margin: 20px auto; padding: 0 16px; }
-    .card { background: white; border-radius: 8px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; }
-    h2 { font-size: 16px; color: #10315A; margin-bottom: 16px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #10315A; }
-    input, textarea { width: 100%; border: 1px solid #ccc; border-radius: 6px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
-    input:focus, textarea:focus { outline: none; border-color: #267A25; box-shadow: 0 0 0 2px rgba(38,122,37,0.15); }
+    .topbar-logo { height: 36px; }
+    .topbar-link { color: #6B7280; font-size: 13px; font-weight: 600; text-decoration: none; padding: 7px 10px; border-radius: 8px; }
+    .topbar-link:hover { background: #F4F5F8; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+      background: white; border-top: 1px solid #EBEDF0;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.06); display: flex; z-index: 100;
+    }
+    .nav-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-decoration: none; color: #9CA3AF;
+      gap: 3px; font-size: 10.5px; font-weight: 600; padding: 8px 0;
+    }
+    .nav-item.active { color: #E87E20; }
+    .nav-item svg { width: 22px; height: 22px; }
+
+    main { max-width: 540px; margin: 0 auto; padding: 16px 16px 88px; }
+    .card { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 14px; }
+    h2 { font-size: 16px; color: #0D3B6E; margin-bottom: 16px; font-weight: 700; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #374151; }
+    input, textarea {
+      width: 100%; background: #F0F2F5; border: none; border-radius: 10px;
+      padding: 11px 14px; font-size: 14px; font-family: inherit; color: #1A2332;
+      outline: none; transition: box-shadow 0.15s;
+    }
+    input:focus, textarea:focus { box-shadow: 0 0 0 2px rgba(232,126,32,0.35); }
     textarea { height: 60px; resize: vertical; }
     .row { display: flex; gap: 12px; margin-bottom: 12px; }
-    .row > div { flex: 1; }
+    .row > div { flex: 1; min-width: 0; }
     .campo { margin-bottom: 12px; }
-    .unidade { font-size: 11px; color: #888; margin-top: 2px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #10315A; color: white; border: none; border-radius: 6px;
-      padding: 10px 24px; font-size: 14px; font-weight: 600; cursor: pointer;
-    }
-    .btn:hover { background: #1a4070; }
-    .btn-verde { background: #267A25; }
-    .btn-verde:hover { background: #5FB038; }
-    .btn-vermelho { background: #C62828; font-size: 12px; padding: 6px 12px; }
-    .btn-vermelho:hover { background: #B71C1C; }
-    .btn-editar { background: #E65100; font-size: 12px; padding: 6px 12px; }
-    .btn-editar:hover { background: #BF360C; }
-    .lista-vazia { text-align: center; color: #999; padding: 32px 0; font-size: 14px; }
+    .unidade { font-size: 11px; color: #9CA3AF; margin-top: 3px; }
 
-    .fazenda-grupo {
-      border: 1px solid #e0e0e0; border-radius: 8px;
-      margin-bottom: 14px; background: #fafafa; overflow: hidden;
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; justify-content: center;
+      background: #E87E20; color: white; border: none; border-radius: 50px;
+      padding: 13px 24px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%;
     }
-    .fazenda-titulo {
-      background: #10315A; color: white;
-      padding: 11px 16px; font-size: 15px; font-weight: 700;
+    .btn:hover { background: #D06D12; }
+    .btn-secundario {
+      background: #F0F2F5; color: #374151; border: none; border-radius: 50px;
+      padding: 10px 20px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    .pulv-item {
-      padding: 12px 16px; border-top: 1px solid #e8edf2;
-    }
+    .btn-secundario:hover { background: #E5E8EF; }
+    .btn-vermelho { background: none; border: 1px solid #FECACA; color: #DC2626; border-radius: 50px; font-size: 12px; padding: 6px 14px; cursor: pointer; font-weight: 600; }
+    .btn-vermelho:hover { background: #FEF2F2; }
+    .btn-editar { background: none; border: 1px solid #FED7AA; color: #E87E20; border-radius: 50px; font-size: 12px; padding: 6px 14px; cursor: pointer; font-weight: 600; }
+    .btn-editar:hover { background: #FFF7ED; }
+    .lista-vazia { text-align: center; color: #9CA3AF; padding: 32px 0; font-size: 14px; }
+
+    .fazenda-grupo { border: 1px solid #EBEDF0; border-radius: 12px; margin-bottom: 12px; background: white; overflow: hidden; }
+    .fazenda-titulo { background: #0D3B6E; color: white; padding: 10px 16px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .fazenda-titulo::before { content: ''; display: block; width: 4px; height: 4px; background: #E87E20; border-radius: 50%; flex-shrink: 0; }
+    .pulv-item { padding: 12px 16px; border-top: 1px solid #F3F4F6; }
     .pulv-item:first-of-type { border-top: none; }
     .pulv-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .pulv-modelo { font-size: 14px; font-weight: 700; color: #10315A; }
-    .pulv-info { font-size: 12px; color: #555; line-height: 1.7; }
-    .pulv-info strong { color: #333; }
+    .pulv-modelo { font-size: 14px; font-weight: 700; color: #1A2332; }
+    .pulv-info { font-size: 12px; color: #6B7280; line-height: 1.7; }
+    .pulv-info strong { color: #374151; }
     .cliente-acoes { display: flex; gap: 8px; margin-top: 10px; }
     .equip-bloco { padding: 6px 0; }
-    .equip-bloco + .equip-bloco { border-top: 1px dashed #ddd; margin-top: 8px; padding-top: 8px; }
+    .equip-bloco + .equip-bloco { border-top: 1px dashed #E5E7EB; margin-top: 8px; padding-top: 8px; }
 
-    .secao-titulo { font-size: 13px; font-weight: 700; color: #10315A; margin-bottom: 8px; margin-top: 16px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #e0e0e0; padding-bottom: 4px; }
-    .config-entry { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 8px; flex-wrap: wrap; }
-    .config-entry > div { flex: 1; min-width: 120px; }
-    .config-entry > div.desc { flex: 2; min-width: 160px; }
-    .btn-remover { background: #ef4444; color: white; border: none; border-radius: 6px; padding: 9px 12px; font-size: 13px; cursor: pointer; align-self: flex-end; white-space: nowrap; }
-    .btn-remover:hover { background: #dc2626; }
-    .btn-add { background: none; border: 1.5px dashed #267A25; color: #267A25; border-radius: 6px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 2px; }
-    .btn-add:hover { background: #e8f5e9; }
-    .btn-calcular { background: none; border: none; color: #888; font-size: 11px; cursor: pointer; padding: 2px 0; text-decoration: underline; }
-    .btn-calcular:hover { color: #267A25; }
+    .secao-titulo { font-size: 11px; font-weight: 700; color: #9CA3AF; margin-bottom: 8px; margin-top: 16px; text-transform: uppercase; letter-spacing: 0.8px; }
+    .btn-add {
+      background: none; border: 1.5px dashed #E87E20; color: #E87E20;
+      border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 4px;
+    }
+    .btn-add:hover { background: #FFF7ED; }
+    .btn-remover { background: none; border: 1px solid #FECACA; color: #DC2626; border-radius: 8px; padding: 7px 12px; font-size: 12px; cursor: pointer; white-space: nowrap; font-weight: 600; }
+    .btn-remover:hover { background: #FEF2F2; }
 
-    .equip-entry { border: 1px solid #dde3ec; border-radius: 8px; padding: 14px; margin-bottom: 10px; background: #f7f9fc; }
+    .equip-entry { border: 1px solid #EBEDF0; border-radius: 10px; padding: 14px; margin-bottom: 10px; background: #FAFBFD; }
     .equip-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .equip-num { font-size: 13px; font-weight: 700; color: #10315A; }
-    .btn-remover-equip { background: none; border: 1px solid #ef4444; color: #ef4444; border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
-    .btn-remover-equip:hover { background: #fef2f2; }
+    .equip-num { font-size: 13px; font-weight: 700; color: #0D3B6E; }
+    .btn-remover-equip { background: none; border: 1px solid #FECACA; color: #DC2626; border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-weight: 600; }
+    .btn-remover-equip:hover { background: #FEF2F2; }
 
     @media (max-width: 600px) {
       .card { padding: 16px; }
       .row { flex-direction: column; gap: 0; }
-      header { padding: 8px 16px 0; flex-direction: column; align-items: flex-start; gap: 2px; }
-      .header-brand img { height: 52px; }
-      header > div { flex-wrap: nowrap !important; overflow-x: auto; gap: 0 !important; width: 100%; scrollbar-width: none; border-top: 1px solid #e8edf2; margin-top: 6px; padding: 2px 0 8px; }
-      header > div::-webkit-scrollbar { display: none; }
-      header a.nav-link { font-size: 12px; white-space: nowrap; padding: 6px 12px 6px 0; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a href="/" class="header-brand">
-      <img src="/static/logo.png" alt="FieldMix">
-    </a>
-    <div style="display:flex;gap:20px;align-items:center;">
-      <a href="/" class="nav-link">&larr; Voltar</a>
-      <a href="/logout" class="nav-link">Sair</a>
-    </div>
+  <header class="topbar">
+    <img src="/static/logo.png" alt="FieldMix" class="topbar-logo">
+    <a href="/logout" class="topbar-link">Sair</a>
   </header>
 
   <main>
@@ -121,9 +124,9 @@
         <textarea id="observacao" placeholder="Ex: Sempre colocar 200L de agua antes de adicionar produtos. Tanque de pre-mistura de 50L."></textarea>
       </div>
 
-      <div style="display: flex; gap: 8px; margin-top: 16px;">
-        <button class="btn btn-verde" onclick="salvar()">Salvar Fazenda</button>
-        <button class="btn" onclick="limparForm()" style="background: #757575;">Limpar</button>
+      <div style="display: flex; gap: 8px; margin-top: 16px; flex-direction: column;">
+        <button class="btn" onclick="salvar()">Salvar Fazenda</button>
+        <button class="btn-secundario" onclick="limparForm()" style="justify-content:center;">Limpar</button>
       </div>
       <div id="form-status" style="margin-top: 10px; font-size: 13px;"></div>
     </div>
@@ -420,5 +423,35 @@
     addEquipamento();
     carregarClientes();
   </script>
+
+  <nav class="bottom-nav">
+    <a href="/" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Início</span>
+    </a>
+    <a href="/clientes" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2"/>
+        <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+      </svg>
+      <span>Fazendas</span>
+    </a>
+    <a href="/historico" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <span>Histórico</span>
+    </a>
+    <a href="/delta-t" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/>
+      </svg>
+      <span>Delta T</span>
+    </a>
+  </nav>
 </body>
 </html>
