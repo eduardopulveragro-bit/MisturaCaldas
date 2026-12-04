@@ -31,8 +31,29 @@
     .nav-item svg { width: 22px; height: 22px; }
 
     main { max-width: 540px; margin: 0 auto; padding: 16px 16px 88px; }
-    .card { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 14px; }
-    h2 { font-size: 16px; color: #0D3B6E; margin-bottom: 16px; font-weight: 700; }
+    .card { background: white; border-radius: 14px; padding: 0; box-shadow: 0 2px 12px rgba(13,59,110,0.1); margin-bottom: 14px; overflow: hidden; }
+    .card-header {
+      background: linear-gradient(135deg, #207820 0%, #165A1A 100%);
+      padding: 14px 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .card-header-icon { font-size: 20px; }
+    .card-header-title { font-size: 13px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: 0.8px; }
+    .card-body { padding: 20px; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0D3B6E 0%, #1a5296 60%, #0D3B6E 100%);
+      border-radius: 18px; padding: 20px 20px 20px 22px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 6px 24px rgba(13,59,110,0.3); overflow: hidden; position: relative;
+    }
+    .hero-banner::after {
+      content: ''; position: absolute; top: -30px; right: -30px;
+      width: 120px; height: 120px; border-radius: 50%; background: rgba(32,120,32,0.2);
+    }
+    .hero-banner-saudacao { font-size: 13px; color: rgba(255,255,255,0.65); font-weight: 500; }
+    .hero-banner-title { font-size: 22px; font-weight: 900; color: white; letter-spacing: -0.5px; margin-top: 2px; }
+    .hero-banner-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+    .hero-banner-icon { font-size: 56px; line-height: 1; flex-shrink: 0; position: relative; z-index: 1; }
 
     .filtros { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .filtros input, .filtros select {
@@ -43,23 +64,23 @@
     .filtros input:focus, .filtros select:focus { box-shadow: 0 0 0 2px rgba(32,120,32,0.3); }
 
     .registro {
-      border: 1px solid #EBEDF0; border-radius: 12px; padding: 14px;
-      margin-bottom: 10px; background: white;
+      border: 1px solid #E3EBDF; border-left: 4px solid #207820; border-radius: 12px; padding: 14px;
+      margin-bottom: 12px; background: white; box-shadow: 0 1px 4px rgba(32,120,32,0.06);
     }
     .registro-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-    .registro-data { font-size: 12px; color: #9CA3AF; white-space: nowrap; }
-    .registro-titulo { font-size: 15px; font-weight: 700; color: #1A2332; }
+    .registro-data { font-size: 11px; font-weight: 700; color: #207820; background: #F1F8EC; border-radius: 50px; padding: 4px 10px; white-space: nowrap; }
+    .registro-titulo { font-size: 15px; font-weight: 700; color: #0D3B6E; }
     .registro-sub { font-size: 13px; color: #6B7280; margin-top: 2px; }
     .registro-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .tag {
       display: inline-block; padding: 3px 9px; border-radius: 50px;
-      font-size: 11px; font-weight: 700; background: #EEF2FF; color: #0D3B6E;
+      font-size: 11px; font-weight: 700; background: #E6F0FA; color: #0D3B6E;
     }
     .tag-verde { background: #DCFCE7; color: #166534; }
-    .tag-laranja { background: #F1F8EC; color: #C2410C; }
-    .produtos-lista { margin-top: 10px; border-top: 1px solid #F3F4F6; padding-top: 10px; }
+    .tag-laranja { background: #FFF1E0; color: #C2410C; }
+    .produtos-lista { margin-top: 10px; border-top: 1px solid #E8F0E4; padding-top: 10px; }
     .produto-linha { display: flex; gap: 8px; font-size: 12px; color: #6B7280; padding: 3px 0; align-items: center; }
-    .produto-num { width: 18px; height: 18px; background: #0D3B6E; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+    .produto-num { width: 20px; height: 20px; background: linear-gradient(135deg, #207820, #165A1A); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
     .produto-nome { font-weight: 600; color: #374151; }
     .notas-box { margin-top: 8px; font-size: 12px; color: #6B7280; background: #F9FAFB; padding: 8px 10px; border-radius: 8px; border-left: 3px solid #207820; }
     .registro-acoes { display: flex; gap: 8px; margin-top: 12px; }
@@ -76,8 +97,21 @@
   </header>
 
   <main>
+    <div class="hero-banner">
+      <div>
+        <div class="hero-banner-saudacao">Olá, {{ (current_user.nome or current_user.email).split()[0] }} 👋</div>
+        <div class="hero-banner-title">{% if current_user.tipo == 'produtor' %}Histórico de Aplicação{% else %}Histórico de Caldas{% endif %}</div>
+        <div class="hero-banner-sub">Tudo que você já misturou, por fazenda</div>
+      </div>
+      <div class="hero-banner-icon">📋</div>
+    </div>
+
     <div class="card">
-      <h2>{% if current_user.tipo == 'produtor' %}Histórico de Aplicação{% else %}Histórico de Caldas{% endif %}</h2>
+      <div class="card-header">
+        <span class="card-header-icon">🕐</span>
+        <span class="card-header-title">Caldas registradas</span>
+      </div>
+      <div class="card-body">
       <div class="filtros">
         {% if current_user.tipo == 'consultor' %}
         <select id="filtro-fazenda" style="flex:1.5;min-width:160px;">
@@ -90,6 +124,7 @@
       <div id="lista-historico">
         <div class="lista-vazia">Carregando...</div>
       </div>
+      </div><!-- .card-body -->
     </div>
   </main>
 
