@@ -761,6 +761,7 @@ def delta_t():
 def api_buscar_produtos():
     import csv as _csv
     from src.ordenacao import _normalizar
+    from src.classe_produto import classe_do_produto
     q = _normalizar(request.args.get("q", ""))
     tokens = q.split()
     if len(q) < 2:
@@ -809,6 +810,8 @@ def api_buscar_produtos():
                     "nome": exibir,
                     "formulacao": row.get("formulacao", ""),
                     "principio_ativo": row.get("principio_ativo", ""),
+                    "classe": classe_do_produto(
+                        row.get("formulacao", ""), row.get("principio_ativo", ""), row.get("fonte", "")),
                 }))
     except OSError:
         return jsonify([])

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FieldMix</title>
-  <meta name="theme-color" content="#E87E20">
+  <meta name="theme-color" content="#207820">
   <link rel="manifest" href="/static/manifest.json">
   <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
   <link rel="icon" href="/static/icon-192.png" type="image/png">
@@ -34,14 +34,14 @@
       justify-content: center; text-decoration: none; color: #9CA3AF;
       gap: 3px; font-size: 10.5px; font-weight: 600; padding: 8px 0;
     }
-    .nav-item.active { color: #E87E20; }
+    .nav-item.active { color: #207820; }
     .nav-item svg { width: 22px; height: 22px; }
 
     /* Layout */
     main { max-width: 540px; margin: 0 auto; padding: 16px 16px 88px; }
     .card { background: white; border-radius: 14px; padding: 0; box-shadow: 0 2px 12px rgba(13,59,110,0.1); margin-bottom: 14px; overflow: hidden; }
     .card-header {
-      background: linear-gradient(135deg, #E87E20 0%, #CF6B10 100%);
+      background: linear-gradient(135deg, #207820 0%, #165A1A 100%);
       padding: 14px 20px; display: flex; align-items: center; gap: 10px;
     }
     .card-header-icon { font-size: 20px; }
@@ -59,14 +59,14 @@
     .hero-banner::after {
       content: ''; position: absolute; top: -30px; right: -30px;
       width: 120px; height: 120px; border-radius: 50%;
-      background: rgba(232,126,32,0.2);
+      background: rgba(32,120,32,0.2);
     }
     .hero-banner-left {}
     .hero-banner-saudacao { font-size: 13px; color: rgba(255,255,255,0.65); font-weight: 500; }
     .hero-banner-title { font-size: 22px; font-weight: 900; color: white; letter-spacing: -0.5px; margin-top: 2px; }
     .hero-banner-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
     .hero-banner-pill {
-      background: rgba(232,126,32,0.9); color: white; border-radius: 50px;
+      background: rgba(32,120,32,0.9); color: white; border-radius: 50px;
       padding: 7px 14px; font-size: 12px; font-weight: 700; margin-top: 12px;
       display: inline-block; letter-spacing: 0.3px;
     }
@@ -78,13 +78,13 @@
       padding: 11px 14px !important; font-size: 14px !important; color: #1A2332 !important;
       font-family: inherit; outline: none !important; transition: box-shadow 0.15s;
     }
-    form input:focus, form select:focus { box-shadow: 0 0 0 2px rgba(232,126,32,0.3) !important; }
+    form input:focus, form select:focus { box-shadow: 0 0 0 2px rgba(32,120,32,0.3) !important; }
     textarea {
       width: 100%; background: #F0F2F5; border: none; border-radius: 10px;
       padding: 11px 14px; font-size: 14px; height: 140px; resize: vertical; font-family: monospace;
       color: #1A2332; outline: none; transition: box-shadow 0.15s;
     }
-    textarea:focus { box-shadow: 0 0 0 2px rgba(232,126,32,0.3); }
+    textarea:focus { box-shadow: 0 0 0 2px rgba(32,120,32,0.3); }
     #fazenda-nome {
       background: #F0F2F5; border-radius: 10px; padding: 11px 14px; font-size: 14px;
       color: #374151; min-height: 42px; border: none;
@@ -98,7 +98,7 @@
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; gap: 8px; justify-content: center;
-      background: #E87E20; color: white; border: none; border-radius: 50px;
+      background: #207820; color: white; border: none; border-radius: 50px;
       padding: 14px 24px; font-size: 15px; font-weight: 700; cursor: pointer;
       margin-top: 16px; width: 100%; letter-spacing: 0.3px;
     }
@@ -132,11 +132,11 @@
       width: 100%; background: #F0F2F5; border: none; border-radius: 10px;
       padding: 11px 14px; font-size: 14px; color: #1A2332; outline: none;
     }
-    .pergunta-item select:focus { box-shadow: 0 0 0 2px rgba(232,126,32,0.3); }
+    .pergunta-item select:focus { box-shadow: 0 0 0 2px rgba(32,120,32,0.3); }
 
     .btn-secundario {
       display: inline-flex; align-items: center; gap: 8px; justify-content: center;
-      background: #E87E20; color: white; border: none; border-radius: 50px;
+      background: #207820; color: white; border: none; border-radius: 50px;
       padding: 12px 24px; font-size: 14px; font-weight: 700; cursor: pointer;
       margin-top: 8px; width: 100%;
     }
@@ -174,13 +174,13 @@
       width: 100%; background: #F0F2F5; border: none; border-radius: 10px;
       padding: 10px 14px; font-size: 14px; font-family: inherit; color: #1A2332; outline: none;
     }
-    .modal-campo input:focus, .modal-campo textarea:focus { box-shadow: 0 0 0 2px rgba(232,126,32,0.3); }
+    .modal-campo input:focus, .modal-campo textarea:focus { box-shadow: 0 0 0 2px rgba(32,120,32,0.3); }
     .modal-campo textarea { height: 70px; resize: vertical; }
     .modal-row { display: flex; gap: 10px; }
     .modal-row > .modal-campo { flex: 1; }
     .modal-acoes { display: flex; gap: 10px; margin-top: 16px; }
     .modal-acoes button { flex: 1; padding: 12px; border: none; border-radius: 50px; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .btn-modal-salvar { background: #E87E20; color: white; }
+    .btn-modal-salvar { background: #207820; color: white; }
     .btn-modal-salvar:hover { background: #D06D12; }
     .btn-modal-cancelar { background: #F0F2F5; color: #374151; }
     .btn-modal-cancelar:hover { background: #E5E8EF; }
@@ -197,7 +197,7 @@
     .pwa-banner-info { flex: 1; min-width: 0; }
     .pwa-banner-info strong { display: block; font-size: 14px; color: #0D3B6E; }
     .pwa-banner-info span { font-size: 12px; color: #6B7280; }
-    .btn-instalar-pwa { background: #E87E20; color: white; border: none; border-radius: 50px; padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .btn-instalar-pwa { background: #207820; color: white; border: none; border-radius: 50px; padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .btn-instalar-pwa:hover { background: #D06D12; }
     .btn-fechar-banner { background: none; border: none; font-size: 22px; color: #9CA3AF; cursor: pointer; padding: 0 2px; flex-shrink: 0; line-height: 1; }
 
@@ -238,21 +238,29 @@
       padding: 11px 14px; font-size: 14px; color: #1A2332; outline: none;
       font-family: inherit; transition: box-shadow 0.15s;
     }
-    .chip-busca-input:focus { box-shadow: 0 0 0 2px rgba(232,126,32,0.3); }
+    .chip-busca-input:focus { box-shadow: 0 0 0 2px rgba(32,120,32,0.3); }
     .prod-sug-dropdown {
       display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 300;
       background: white; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.14);
       border: 1px solid #EBEDF0; overflow: hidden; max-height: 260px; overflow-y: auto;
     }
-    .prod-sug-item {
-      display: flex; flex-wrap: wrap; align-items: center; padding: 10px 14px; cursor: pointer;
-      border-bottom: 1px solid #F3F4F6; gap: 2px 10px;
-    }
+    .prod-sug-item { padding: 10px 14px; cursor: pointer; border-bottom: 1px solid #F3F4F6; }
     .prod-sug-item:last-child { border-bottom: none; }
-    .prod-sug-item:hover, .prod-sug-item.sug-ativo { background: #FFF7ED; }
-    .prod-sug-nome { font-size: 14px; font-weight: 600; color: #1A2332; flex: 1; min-width: 0; }
-    .prod-sug-form { font-size: 11px; background: #F0F2F5; color: #6B7280; border-radius: 4px; padding: 2px 6px; white-space: nowrap; }
-    .prod-sug-pa { font-size: 12px; color: #6B7280; flex-basis: 100%; line-height: 1.3; }
+    .prod-sug-item:hover, .prod-sug-item.sug-ativo { background: #F1F8EC; }
+    .prod-sug-nome { font-size: 15px; font-weight: 700; color: #1A2332; }
+    .prod-sug-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .tag { font-size: 11px; font-weight: 600; line-height: 1; border-radius: 6px; padding: 4px 7px; background: #F0F2F5; color: #4B5563; }
+    .tag-form { background: #0D3B6E; color: #fff; letter-spacing: 0.3px; }
+    .tag-pa { background: #EEF3FA; color: #0D3B6E; font-weight: 500; }
+    .tag-herbicida { background: #FFF1E0; color: #B45309; }
+    .tag-fungicida { background: #E6F0FA; color: #1D4F91; }
+    .tag-inseticida { background: #FDECEC; color: #B42318; }
+    .tag-acaricida { background: #F3E8FF; color: #6B21A8; }
+    .tag-nematicida { background: #FEF3C7; color: #92400E; }
+    .tag-adjuvante { background: #E8F5E9; color: #2E7D32; }
+    .tag-fertilizante { background: #ECFDF3; color: #067647; }
+    .tag-biologico { background: #E0F7F4; color: #0F766E; }
+    .tag-regulador { background: #F3F4F6; color: #4B5563; }
     .prod-sug-vazio { padding: 12px 14px; text-align: center; color: #9CA3AF; font-size: 13px; }
 
     @media (max-width: 600px) {
@@ -1556,6 +1564,8 @@
       const listEl  = document.getElementById('chips-lista');
       window.chipsProdutos = [];
       let sugTimer = null, sugIdx = -1;
+      const FORM_ROTULO = {'OLEO': 'ÓLEO', 'OLEO_MINERAL': 'ÓL.MINERAL', 'OLEO_VEGETAL': 'ÓL.VEGETAL', 'OLEO_LARANJA': 'ÓL.LARANJA',
+        'BIO_BACTERIANO': 'BIO', 'BIO_FUNGICO': 'BIO', 'BIO_VIRAL': 'BIO'};
 
       function renderChips() {
         listEl.innerHTML = '';
@@ -1605,10 +1615,15 @@
           lista.forEach(function(p) {
             const el = document.createElement('div');
             el.className = 'prod-sug-item';
+            const slug = (p.classe || '').split('/')[0].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+            const pa = (p.principio_ativo || '').replace(/\s*\+\s*/g, ' + ');
             el.innerHTML =
-              '<span class="prod-sug-nome">' + escHtml(p.nome) + '</span>' +
-              (p.formulacao ? '<span class="prod-sug-form">' + escHtml(p.formulacao) + '</span>' : '') +
-              (p.principio_ativo ? '<span class="prod-sug-pa">' + escHtml(p.principio_ativo) + '</span>' : '');
+              '<div class="prod-sug-nome">' + escHtml(p.nome) + '</div>' +
+              '<div class="prod-sug-tags">' +
+                (p.formulacao ? '<span class="tag tag-form">' + escHtml(FORM_ROTULO[p.formulacao] || p.formulacao) + '</span>' : '') +
+                (p.classe ? '<span class="tag tag-' + escHtml(slug) + '">' + escHtml(p.classe) + '</span>' : '') +
+                (pa ? '<span class="tag tag-pa">' + escHtml(pa.charAt(0).toUpperCase() + pa.slice(1)) + '</span>' : '') +
+              '</div>';
             el.addEventListener('click', function() {
               if (!window.chipsProdutos.some(function(c) { return c.nome.toLowerCase() === p.nome.toLowerCase(); })) {
                 window.chipsProdutos.push({ nome: p.nome, formulacao: p.formulacao || '' });
