@@ -1,6 +1,6 @@
 nome,nomes_alternativos,registro_mapa,formulacao,posicao,fonte,data_conferencia,principio_ativo
 Roundup Original Mais,Roundup Original Mais CI|Original Mais|Roundup Mais,1119,SL,16,"consulta web - Monsanto/Bayer glifosato sal de diamonio 577 g/L - confirmar registro na bula",pendente (2026-12-04),glifosato (sal de diamônio)
-Roundup Original DI,Roundup|Glifosato|Glifosato Nufarm|Glifos|Original DI|Xeque Mate|Trop|Trop Max|Crucial|Glyphosate|Glyphosate SL|Glyphosate isopropyl,,SL,16,placeholder removido - aguarda registro MAPA real,2024-01-10,glifosato
+Roundup Original DI,Roundup|Glifosato|Glifosato Nufarm|Glifos|Original DI|Glyphosate|Glyphosate SL|Glyphosate isopropyl,,SL,16,placeholder removido - aguarda registro MAPA real,2024-01-10,glifosato
 Engeo Pleno S,Engeo|Engeo Pleno|Eforia|Eforia ZC|Engeo Pleno ZC|Eforia Syngenta,,SC,8,placeholder removido - aguarda registro MAPA real,2024-01-10,tiametoxam+lambda-cialotrina
 Lannate BR,Lannate|Metomil|Lannate 215|Metomil SL|Lannate 215 SL,123860,SL,16,ADAPAR PR — bula PDF 2026,2026-11-24,metomil
 Opera Ultra,Opera|Opera 183|Opera SE|Piraclostrobina+Epoxiconazol SE|Opera Ultra BASF,9310,SE,10,ADAPAR PR — bula PDF 2026,2026-11-24,piraclostrobina+epoxiconazol
@@ -28,7 +28,7 @@ Bulldock,Buldock|Bulldock 25 EC|Beta-ciflutrina|Bulldock 125 SC|Bulldock 125|Bet
 Dessek,,,ADJUVANTE,2,adjuvante condicionador de calda,2026-10-09,
 Triclon,Triclopyr|Triclon EC,17208,EC,11,Siagro ADAPAR 2025,2026-11-24,triclopir-butotilico
 Cofenrin,Coferin|Bifentrina Coferin|Insectrin|Orsa|Indotrin,06922,EC,11,pesquisa web — registro MAPA 06922 bifentrina 400g/L,2026-10-13,bifentrina
-Cletodim,Cletodin|Select 240 EC|Select|Clethodim|Poquer|Poker|Freno|Freno 240 EC|Luxor RA|Pre-Force|Alba|Clethion|Cletodim CHDS|Cletodim CCAB|Arrow|Arrow 240 EC|Verdict 240 EC|Verdict,25224,EC,11,Siagro ADAPAR 2025,2026-11-24,cletodim
+Cletodim,Cletodin|Select|Clethodim|Poker|Freno|Cletodim CHDS|Cletodim CCAB|Arrow|Arrow 240 EC|Verdict 240 EC|Verdict,25224,EC,11,Siagro ADAPAR 2025,2026-11-24,cletodim
 Bivack,Bivak|Bivack EC,15222,EC,11,Siagro ADAPAR 2025,2026-11-24,carfentrazona-
 Terrador,Terrador 339 SC|Tiafenacil,,SC,8,bula SC 339g/L tiafenacil — Ouro Fino/FarmHannong,pendente (2026-10-08),
 Glufosinato,Glufusinato|Glufosinato de amonio|Liberty|Trusinate|Glufour|Glufosinate|Glufosinato amonio SL|Glufosinate-ammonium|Glufosinate ammonium,40418,SL,16,Siagro ADAPAR 2025,2026-11-24,glufosinato
@@ -67,8 +67,8 @@ Adengo,Adengo SC|Isoxaflutol+Tiencarbazona,,SC,8,herbicida SC Bayer — bula con
 Elevore,Elevore SC|Halauxifeno,,SC,8,herbicida SC Corteva — bula confirmada,2026-11-21,
 Ampligo,Ampligo 150 ZC|Clorantraniliprole+Lambda|Coragen|Coragen 200 SC|Prevathon|Rynaxypyr+Lambda,610,SC,8,Siagro ADAPAR 2025,2026-11-24,lambda cialotrina +
 Kellus Zinc,Kellus Zn|Kellus Zinco,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,
-Roundup WG,Roundup Transorb WG|Glifosato WG|Xeque Mate WG|Stinger WG|Zapp WG|Glifa 720 WG|Glifosato 72 WG|Glifosato CHDS 720 WG|Fortop Glifosato 720 WG|Roundup Transorb,2094,WG,6,Siagro ADAPAR 2025,2026-11-24,glifosato
-Xeque Mate SG,Glifumax|Glifosato SG,10023,SG,3,Siagro ADAPAR 2025,2026-11-24,glifosato
+Roundup WG,Roundup Transorb WG|Glifosato WG|Glifa 720 WG|Glifosato 72 WG|Fortop Glifosato 720 WG|Roundup Transorb,2094,WG,6,Siagro ADAPAR 2025,2026-11-24,glifosato
+Xeque Mate SG,Glifosato SG,10023,SG,3,Siagro ADAPAR 2025,2026-11-24,glifosato
 Atrazina WG,Atranex WG|Coyote WG|Proof|Herbitrin|Atrazina Nortox WG|Bloqueio|Atranex,2999,WG,6,Siagro ADAPAR 2025,2026-11-24,atrazina
 Haloxifop,Haloxifope|Haloxyfop|Verdict|Verdict Ultra|Verdict NF|Gallant|Gallant R|Gallant Max|Gallant Ultra|Missil Ultra|Viggie Force|Halox|Verdão,29217,EC,11,Siagro ADAPAR 2025,2026-11-24,haloxifop
 Paxeo,Paxeo WG,28021,WG,6,ADAPAR PR — bula PDF 2026,2026-11-24,halauxifeno-metil+diclosulam
@@ -337,9 +337,9 @@ Sulfato de Niquel,Sulfato de Niquel|Sulfato de Níquel|NiSO4 foliar|Niquel Sulfa
 Afiado,Afiado SC|Proud|Afiado inseticida,13323,SC,8,inseticida SC - acetamipride+bifentrina - Albaugh - confirmado Agrolink,2026-10-30,acetamipride+bifentrina
 Mitrion,Mitrion EC|Mitrion Syngenta,7621,EC,11,Siagro ADAPAR 2025,2026-11-24,benzovindiflupyr+prothioconazol
 Boro MEA,Boro MEA foliar|BorMEA|Boro Mea,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,boro
-Glimor,Glimor WG|Glimor Nufarm,46519,WG,6,Siagro ADAPAR 2025,2026-11-24,glifosato
-Touchdown IQ,Touchdown|Touchdown IQ 500|Touchdown Total|Touchdown Syngenta|Glifosato IPA SL,4201,SL,16,Siagro ADAPAR 2025,2026-11-24,glifosato
-Roundup Power Max,Roundup PowerMAX|Roundup Power Max|PowerMax Glifosato|Roundup 648|Roundup Power|Powermax|Powermax 3 TF|Powermax 2|Roundup Powermax 3|Roundup Ultra Max|Roundup WCR|Nufosate|Glizmax|Glifosato Ultra,9106,SL,16,Siagro ADAPAR 2025,2026-11-24,glifosato
+Glimor,Glimor Nufarm,46519,WG,6,Siagro ADAPAR 2025,2026-11-24,glifosato
+Touchdown IQ,Touchdown IQ 500|Touchdown Total|Touchdown Syngenta|Glifosato IPA SL,4201,SL,16,Siagro ADAPAR 2025,2026-11-24,glifosato
+Roundup Power Max,Roundup PowerMAX|Roundup Power Max|PowerMax Glifosato|Roundup 648|Roundup Power|Powermax|Powermax 3 TF|Powermax 2|Roundup Powermax 3|Roundup Ultra Max|Roundup WCR|Glifosato Ultra,9106,SL,16,Siagro ADAPAR 2025,2026-11-24,glifosato
 Zapp 480 SL,Zapp 480|Zapp Nortox 480|Glifosato Zapp,,SL,16,pesquisa web — cadastro manual,2026-11-11,glifosato
 Roundup Xtend,Roundup Xtend SL|Roundup Xtend Monsanto,33125,SL,16,Revista Cultivar/Agrolink - Monsanto registro 33125 (dicamba+glifosato),2026-12-04,glifosato+dicamba
 Enlist One,Enlist|Enlist One EC|Enlist Corteva,8923,EC,11,pesquisa web — cadastro manual,2026-11-11,"2,4-D-colina"
@@ -699,7 +699,7 @@ Trigard 750 WP,Trigard|Trigard WP|Cyromazine|Cirozamine|Trigard Syngenta,13289,W
 Focus Ultra,Focus|Focus Ultra BASF|Setoxidim EC|Setoxidim,,EC,11,pesquisa web — graminicida EC BASF setoxidim pós-emergente,2026-11-21,setoxidim
 Poast,Poast EC|Poast Syngenta|Setoxidim Syngenta|sethoxydim|Fervinal|Fervinal EC,,EC,11,pesquisa web — graminicida EC Syngenta setoxidim,2026-11-21,setoxidim
 Simazina 500,Simazina|Simazina SC|Primatol|Herbazina|Simazinox,,SC,8,nome generico - multiplos registros MAPA por empresa,2026-11-24,simazina
-Sulfossato 480 SL,Sulfossato|Sulfossato SL|Touchdown|Touchdown IQ,4201,SL,16,Siagro ADAPAR 2025,2026-11-24,sulfossato
+Sulfossato 480 SL,Sulfossato|Sulfossato SL|Touchdown IQ,4201,SL,16,Siagro ADAPAR 2025,2026-11-24,sulfossato
 Mitac 200 EC,Mitac|Mitac EC|Amitraz EC|Amitraz|Amitraz Nortox,,EC,11,pesquisa web — acaricida/inseticida EC amitraz,2026-11-21,amitraz
 Omite 720 EC,Omite|Omite EC|Propargito|Propargite|Omite Crompton,1868303,EC,11,Siagro ADAPAR 2025,2026-11-24,propargito
 Ethion 500 EC,Ethion|Ethion EC|Etiona|Fosfur|Fosfur EC|Suprathion,,EC,11,pesquisa web — acaricida/inseticida organofosforado EC etiona,2026-11-21,etiona
@@ -1006,7 +1006,7 @@ MKP,fosfato monopotassico|mkp|monofosfato de potassio,,FERTILIZANTE,18,usuario,2
 Cloreto de Calcio,calcio cloreto,,FERTILIZANTE,18,usuario,2026-11-25,calcio
 Sulfato Ferroso,sulfato de ferro|ferro sulfato,,FERTILIZANTE,18,usuario,2026-11-25,ferro
 Provide,provide co+mo|provide cobalto,,FERTILIZANTE,18,usuario,2026-11-25,cobalto+molibdenio
-Stiger WG,stiger wg|stinger wg|stinger|roundup wg|glifosato wg,4714,WG,6,ADAPAR bula 2026-07,2026-11-26,glifosato
+Stiger WG,stiger wg|stinger|roundup wg|glifosato wg,4714,WG,6,ADAPAR bula 2026-07,2026-11-26,glifosato
 Organomineral Foliar,organomineral foliar|foliar organomineral,,FERTILIZANTE,18,usuario,2026-11-26,organomineral
 Hoestar Super WG,hoestar super|hoestar wg|hoestar,,WG,6,usuario,2026-11-26,amidossulfurom+iodossulfurom
 Sharpen,sharpen sc|saflufenacil,10967,SC,8,usuario,2026-11-26,saflufenacila
@@ -1151,3 +1151,31 @@ Simodin,Simodin EC,22221,EC,11,Revista Cultivar - Rainbow Defensivos Agrícolas 
 Traspect,Traspect EC,02721,EC,11,Revista Cultivar - Proventis Lifescience Defensivos Agrícolas Ltda - registro MAPA 02721,2026-12-04,cletodim
 Traspect Ultra,Traspect Ultra EC,43625,EC,11,Revista Cultivar - Longwind Cropscience Brazil Ltda - registro MAPA 43625,2026-12-04,cletodim
 MourãoBR,Mourão BR SL,36418,SL,16,Revista Cultivar - Ouro Fino Química S.A. - registro MAPA 36418,2026-12-04,glifosato-sal de isopropilamina+glifosato-sal de potássio
+Crucial,Crucial SL,8912,SL,16,Revista Cultivar - Sumitomo Chemical Brasil Indústria Química S.A. - registro MAPA 8912,2026-12-04,glifosato-sal de isopropilamina+glifosato-sal de potássio
+Glifosato Alta 480 SL,,00318,SL,16,Revista Cultivar - ALTA - registro MAPA 00318,2026-12-04,glifosato-sal de isopropilamina
+Glifosato CHDS 720 WG,,00324,WG,6,Revista Cultivar - CHDS do Brasil Comércio de Insumos Agrícolas Ltda - registro MAPA 00324,2026-12-04,glifosato
+Glifumax,Glifumax SG,10023,SG,3,Revista Cultivar - Fuhua Brasil Comercio de Produtos Quimicos Ltda. - registro MAPA 10023,2026-12-04,glifosato-sal de amônio
+Glimor WG,,23623,WG,6,Revista Cultivar - Agriconnection Importadora e Exportadora de Insumos Agrícolas - registro MAPA 23623,2026-12-04,glifosato-sal de amônio
+Glizmax,Glizmax SL,13508,SL,16,Revista Cultivar - Albaugh Agro Brasil Ltda. - registro MAPA 13508,2026-12-04,glifosato-sal de isopropilamina
+Nufosate,Nufosate SL,11013,SL,16,Revista Cultivar - Sumitomo Chemical Brasil Indústria Química S.A. - registro MAPA 11013,2026-12-04,glifosato-sal de isopropilamina
+Stinger WG,,4714,WG,6,Revista Cultivar - Monsanto do Brasil Ltda - registro MAPA 4714,2026-12-04,glifosato-sal de amônio
+Touchdown,Touchdown SL,04201,SL,16,Revista Cultivar - Syngenta Proteção de Cultivos Ltda.  São Paulo - registro MAPA 04201,2026-12-04,glifosato-sal de potássio
+Trop,Trop SL,3495,SL,16,Revista Cultivar - Adama Brasil S.A. - registro MAPA 3495,2026-12-04,glifosato-sal de isopropilamina
+Trop Max,Trop Max SL,20820,SL,16,Revista Cultivar - Adama Brasil S.A. - registro MAPA 20820,2026-12-04,glifosato-sal de potássio
+Xeque Mate,Xeque Mate SL,10317,SL,16,Revista Cultivar - Iharabras S.A. Indústria Químicas - registro MAPA 10317,2026-12-04,glifosato-sal de potássio
+Xeque Mate WG,,16123,WG,6,Revista Cultivar - Iharabras S.A. Indústria Químicas - registro MAPA 16123,2026-12-04,glifosato-sal de amônio
+Zapp SG,,16823,SG,3,Revista Cultivar - Fuhua Brasil Comercio de Produtos Quimicos Ltda. - registro MAPA 16823,2026-12-04,glifosato-sal de amônio
+Zapp WG,,13225,WG,6,Revista Cultivar - Sinochem Agro do Brasil Ltda. - registro MAPA 13225,2026-12-04,glifosato-sal de amônio
+Zapp WG 720,Zapp WG 720 WG,9315,WG,6,Revista Cultivar - Cropchem Ltda - registro MAPA 9315,2026-12-04,glifosato-sal de amônio
+Alba,Alba EC,28523,EC,11,Revista Cultivar - Oxon Brasil Defensivos Agrícolas Ltda. - registro MAPA 28523,2026-12-04,cletodim
+Clethion,Clethion EC,23026,EC,11,Revista Cultivar - Sharda do Brasil Comércio de Produtos Químicos e Agroquímicos LTDA - registro MAPA 23026,2026-12-04,cletodim
+Cletodim CCAB 240 EC,,11117,EC,11,Revista Cultivar - CCAB Agro S.A.   São Paulo - registro MAPA 11117,2026-12-04,cletodim
+Cletodim CHDS 240 EC,,50425,EC,11,Revista Cultivar - CHDS do Brasil Comércio de Insumos Agrícolas Ltda - registro MAPA 50425,2026-12-04,cletodim
+Freno 240 EC,,13419,EC,11,Revista Cultivar - Albaugh Agro Brasil Ltda. - registro MAPA 13419,2026-12-04,cletodim
+Luxor RA,Luxor RA EC,13419,EC,11,Revista Cultivar - Albaugh Agro Brasil Ltda. - registro MAPA 13419,2026-12-04,cletodim
+Poquer,Poquer EC,8510,EC,11,Revista Cultivar - Adama Brasil S.A. - registro MAPA 8510,2026-12-04,cletodim
+Pre-Force,Pre-Force EC,32521,EC,11,Revista Cultivar - Jubailireg Brasil Ltda - registro MAPA 32521,2026-12-04,cletodim
+Select 240 EC,,479097,EC,11,Revista Cultivar - UPL do Brasil Indústria e Comércio de Insumos Agropecuários S.A. - registro MAPA 479097,2026-12-04,cletodim
+Credit,Credit SL|Credit 480 SL,16712,SL,16,bula (Agrofit) via busca web - registro MAPA 16712 - confirmar titular,pendente (2026-12-04),glifosato-sal de isopropilamina
+Glyphon,Glyphon SL,3416,SL,16,bula Nortox via Revista Cultivar - registro MAPA 3416,pendente (2026-12-04),glifosato-sal de isopropilamina
+Shadow,Shadow SL|Shadow 480 SL,08506,SL,16,bula farmby via busca web - registro MAPA 08506 - confirmar,pendente (2026-12-04),glifosato-sal de isopropilamina
