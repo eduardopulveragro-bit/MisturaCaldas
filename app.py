@@ -615,16 +615,15 @@ def processar():
 
     form_vazao = request.form.get("vazao", "").strip()
     form_area = request.form.get("area", "").strip()
-    if form_vazao:
-        try:
-            operacao["vazao_L_ha"] = float(form_vazao.replace(",", "."))
-        except ValueError:
-            pass
-    if form_area:
-        try:
-            operacao["area_tanque_ha"] = float(form_area.replace(",", "."))
-        except ValueError:
-            pass
+    # só valores reais e positivos: -5, nan, inf ou 1e9 gerariam totais absurdos ou JSON inválido
+    for campo, texto, limite in (("vazao_L_ha", form_vazao, 5000), ("area_tanque_ha", form_area, 10000)):
+        if texto:
+            try:
+                valor = float(texto.replace(",", "."))
+            except ValueError:
+                continue
+            if 0 < valor <= limite:
+                operacao[campo] = valor
 
     doses_por_tanque = request.form.get("doses_por_tanque") == "on"
     for item in itens_ordenados:
@@ -829,7 +828,7 @@ def api_buscar_produtos():
                     idx = min((i for i, p in enumerate(pontos) if p is not None),
                               key=lambda i: (pontos[i], len(candidatos[i]), i))
                     exibir = candidatos[idx]
-                resultados.append((score, exibir.lower(), {
+                resultados.append((score, exibir.lower(), exibir == nome, {
                     "nome": exibir,
                     "formulacao": row.get("formulacao", ""),
                     "principio_ativo": row.get("principio_ativo", ""),
@@ -839,8 +838,18 @@ def api_buscar_produtos():
     except OSError:
         return jsonify([])
 
-    resultados.sort(key=lambda r: (r[0], r[1]))
-    return jsonify([r[2] for r in resultados[:10]])
+    # a linha dona do nome vem antes de quem só o tem como apelido; nome igual com a mesma formulação aparece uma vez
+    resultados.sort(key=lambda r: (r[0], r[1], not r[2]))
+    vistos, lista = set(), []
+    for _, _, _, item in resultados:
+        chave = (item["nome"].lower(), (item["formulacao"] or "").upper())
+        if chave in vistos:
+            continue
+        vistos.add(chave)
+        lista.append(item)
+        if len(lista) == 10:
+            break
+    return jsonify(lista)
 
 
 @app.route("/clientes")
