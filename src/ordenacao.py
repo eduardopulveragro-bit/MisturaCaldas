@@ -6,6 +6,7 @@ import csv
 import re
 import unicodedata
 from difflib import SequenceMatcher
+from functools import lru_cache
 from pathlib import Path
 
 DATA_DIR = Path(__file__).parent.parent / "data"
@@ -18,9 +19,24 @@ _FORMULACAO_PARA_POSICAO = {
 }
 
 
+_CSV_CACHE: dict = {}
+
+
 def _carregar_csv(caminho: Path) -> list[dict]:
+    """Lê o CSV; reaproveita a leitura enquanto o arquivo não mudar (o catálogo tem milhares de linhas)."""
+    chave = str(caminho)
+    try:
+        mtime = Path(caminho).stat().st_mtime_ns
+    except OSError:
+        mtime = None
+    guardado = _CSV_CACHE.get(chave)
+    if guardado and mtime is not None and guardado[0] == mtime:
+        return guardado[1]
     with open(caminho, encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+        linhas = list(csv.DictReader(f))
+    if mtime is not None:
+        _CSV_CACHE[chave] = (mtime, linhas)
+    return linhas
 
 
 def _normalizar(texto: str) -> str:
@@ -58,18 +74,25 @@ _OLEO_GENERICO = {
 _SIGLAS_NOME = {"sc", "ec", "wg", "sl", "wp", "se", "cs", "gr", "ew", "od", "fs", "sp", "sg", "me", "eo", "eg", "zc"}
 
 
+@lru_cache(maxsize=None)
 def _tokens_base(texto_norm: str) -> tuple:
     """Palavras do nome sem sigla de formulação nem concentração ('select 240 ec' -> ('select',))."""
     return tuple(t for t in texto_norm.split() if t not in _SIGLAS_NOME and not re.fullmatch(r"[\d,.%]+", t))
 
 
+_CAND_CACHE: dict = {"ref": None, "val": None}
+
+
 def _candidatos(produtos: list[dict]) -> list[tuple[str, dict]]:
+    if _CAND_CACHE["ref"] is produtos:
+        return _CAND_CACHE["val"]
     out = []
     for p in produtos:
         for c in [p["nome"]] + str(p.get("nomes_alternativos") or "").split("|"):
             n = " ".join(_normalizar(c).split())
             if n:
                 out.append((n, p))
+    _CAND_CACHE["ref"], _CAND_CACHE["val"] = produtos, out
     return out
 
 

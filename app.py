@@ -791,65 +791,78 @@ def delta_t():
     return render_template("delta_t.html")
 
 
+_BUSCA_CACHE: dict = {"mtime": None, "dados": []}
+
+
+def _dados_busca() -> list:
+    """Linhas do catálogo já normalizadas para a busca; refeito só quando o produtos.csv muda."""
+    import csv as _csv
+    from src.ordenacao import _normalizar
+    caminho = Path(__file__).parent / "data" / "produtos.csv"
+    mtime = caminho.stat().st_mtime_ns
+    if _BUSCA_CACHE["mtime"] == mtime:
+        return _BUSCA_CACHE["dados"]
+    dados = []
+    with open(caminho, encoding="utf-8", newline="") as f:
+        for row in _csv.DictReader(f):
+            nome = row.get("nome", "").strip()
+            candidatos = [nome] + [x.strip() for x in (row.get("nomes_alternativos", "") or "").split("|") if x.strip()]
+            dados.append((row, nome, candidatos, [_normalizar(c) for c in candidatos], _normalizar(row.get("principio_ativo", "") or "")))
+    _BUSCA_CACHE["mtime"], _BUSCA_CACHE["dados"] = mtime, dados
+    return dados
+
+
 @app.route("/api/produtos/buscar", methods=["GET"])
 @login_required
 def api_buscar_produtos():
-    import csv as _csv
     from src.ordenacao import _normalizar
     from src.classe_produto import classe_do_produto
     q = _normalizar(request.args.get("q", ""))
     tokens = q.split()
     if len(q) < 2:
         return jsonify([])
-    caminho = Path(__file__).parent / "data" / "produtos.csv"
-    resultados = []
     try:
-        with open(caminho, encoding="utf-8", newline="") as f:
-            for row in _csv.DictReader(f):
-                nome = row.get("nome", "").strip()
-                aliases_raw = row.get("nomes_alternativos", "")
-                candidatos = [nome] + [a.strip() for a in aliases_raw.split("|") if a.strip()]
-                normas = [_normalizar(c) for c in candidatos]
-                pa = _normalizar(row.get("principio_ativo", "") or "")
-
-                # cada termo digitado precisa aparecer no candidato (nome ou apelido) ou no princípio ativo
-                def _pontuar(c):
-                    total = 0
-                    for t in tokens:
-                        if c.startswith(t):
-                            continue
-                        if any(w.startswith(t) for w in c.split()):
-                            total += 1
-                        elif t in c:
-                            total += 2
-                        elif t in pa:
-                            total += 3
-                        else:
-                            return None
-                    return total
-
-                pontos = [_pontuar(c) for c in normas]
-                validos = [p for p in pontos if p is not None]
-                if not validos:
-                    continue
-                score = min(validos) - (1 if q in normas else 0)
-
-                # mostra o nome cadastrado se ele casa; senão o nome comercial (apelido) que casou
-                if pontos[0] is not None:
-                    exibir = nome
-                else:
-                    idx = min((i for i, p in enumerate(pontos) if p is not None),
-                              key=lambda i: (pontos[i], len(candidatos[i]), i))
-                    exibir = candidatos[idx]
-                resultados.append((score, exibir.lower(), exibir == nome, {
-                    "nome": exibir,
-                    "formulacao": row.get("formulacao", ""),
-                    "principio_ativo": row.get("principio_ativo", ""),
-                    "classe": classe_do_produto(
-                        row.get("formulacao", ""), row.get("principio_ativo", ""), row.get("fonte", "")),
-                }))
+        dados = _dados_busca()
     except OSError:
         return jsonify([])
+    resultados = []
+    for row, nome, candidatos, normas, pa in dados:
+        # cada termo digitado precisa aparecer no candidato (nome ou apelido) ou no princípio ativo
+        def _pontuar(c):
+            total = 0
+            for t in tokens:
+                if c.startswith(t):
+                    continue
+                if any(w.startswith(t) for w in c.split()):
+                    total += 1
+                elif t in c:
+                    total += 2
+                elif t in pa:
+                    total += 3
+                else:
+                    return None
+            return total
+
+        pontos = [_pontuar(c) for c in normas]
+        validos = [p for p in pontos if p is not None]
+        if not validos:
+            continue
+        score = min(validos) - (1 if q in normas else 0)
+
+        # mostra o nome cadastrado se ele casa; senão o nome comercial (apelido) que casou
+        if pontos[0] is not None:
+            exibir = nome
+        else:
+            idx = min((i for i, p in enumerate(pontos) if p is not None),
+                      key=lambda i: (pontos[i], len(candidatos[i]), i))
+            exibir = candidatos[idx]
+        resultados.append((score, exibir.lower(), exibir == nome, {
+            "nome": exibir,
+            "formulacao": row.get("formulacao", ""),
+            "principio_ativo": row.get("principio_ativo", ""),
+            "classe": classe_do_produto(
+                row.get("formulacao", ""), row.get("principio_ativo", ""), row.get("fonte", "")),
+        }))
 
     # a linha dona do nome vem antes de quem só o tem como apelido; nome igual com a mesma formulação aparece uma vez
     resultados.sort(key=lambda r: (r[0], r[1], not r[2]))
