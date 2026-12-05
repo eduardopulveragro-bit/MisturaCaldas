@@ -374,7 +374,7 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) ->
                 "alerta_pendente": "produto e formulação não identificados",
             })
 
-    resultado.sort(key=lambda x: (x["posicao"], 0 if x["posicao"] == 2 else -_dose_em_ml(x)))
+    resultado.sort(key=lambda x: (x["posicao"], 0 if x["posicao"] == 2 else -_dose_em_ml(x), _normalizar(x["produto"])))
     resultado = _posicionar_sl(resultado)
     resultado = _priorizar_heat(resultado)
     resultado = _alertar_ally(resultado)
