@@ -12,8 +12,8 @@ DATA_DIR = Path(__file__).parent.parent / "data"
 
 # Mapa formulação → posição (extraído de regras_ordem.csv)
 _FORMULACAO_PARA_POSICAO = {
-    "SG": 3, "SP": 4, "WP": 5, "WG": 6,
-    "CS": 7, "SC": 8, "OD": 9, "SE": 10,
+    "SG": 3, "SP": 4, "WP": 5, "WG": 6, "EG": 6,
+    "CS": 7, "ZC": 7, "SC": 8, "OD": 9, "SE": 10,
     "EC": 11, "EO": 13, "EW": 14, "ME": 15, "SL": 16,
 }
 
@@ -29,8 +29,8 @@ def _normalizar(texto: str) -> str:
     return ''.join(c for c in nfkd if not unicodedata.category(c).startswith('M'))
 
 
-_FORM_SOLIDA = {"WG", "WP", "SG", "SP"}
-_FORM_LIQUIDA = {"SL", "SC", "EC", "EW", "ME", "SE", "OD", "CS", "EO"}
+_FORM_SOLIDA = {"WG", "WP", "SG", "SP", "EG"}
+_FORM_LIQUIDA = {"SL", "SC", "EC", "EW", "ME", "SE", "OD", "CS", "EO", "ZC"}
 _FORM_OLEO = {"OLEO", "OLEO_MINERAL", "OLEO_VEGETAL", "OLEO_LARANJA"}
 
 
@@ -55,7 +55,7 @@ _OLEO_GENERICO = {
     "fonte": "generico", "data_conferencia": "", "principio_ativo": "",
 }
 
-_SIGLAS_NOME = {"sc", "ec", "wg", "sl", "wp", "se", "cs", "gr", "ew", "od", "fs", "sp", "sg", "me", "eo"}
+_SIGLAS_NOME = {"sc", "ec", "wg", "sl", "wp", "se", "cs", "gr", "ew", "od", "fs", "sp", "sg", "me", "eo", "eg", "zc"}
 
 
 def _tokens_base(texto_norm: str) -> tuple:
@@ -406,6 +406,19 @@ def _eh_24d(item: dict) -> bool:
     return any(t in txt for txt in _textos_item(item) for t in termos)
 
 
+def _eh_combo_glif_24d(item: dict) -> bool:
+    """Um único produto com glifosato e 2,4-D juntos (ex.: EnlistDuo): não há dois produtos para separar."""
+    return _eh_glifosato(item) and _eh_24d(item)
+
+
+def _glif_isolado(item: dict) -> bool:
+    return _eh_glifosato(item) and not _eh_24d(item)
+
+
+def _24d_isolado(item: dict) -> bool:
+    return _eh_24d(item) and not _eh_glifosato(item)
+
+
 def _eh_ally(item: dict) -> bool:
     termos = ("ally", "metsulfuron", "metsulfurom")
     return any(t in txt for txt in _textos_item(item) for t in termos)
@@ -480,20 +493,20 @@ def _posicionar_sl(resultado: list[dict]) -> list[dict]:
     if not sls:
         return resultado
 
-    tem_glif_sl = any(_eh_glifosato(s) for s in sls)
-    tem_24d_sl = any(_eh_24d(s) for s in sls)
-    tem_glif_wg = any(_eh_glifosato(item) and item["posicao"] == 6 for item in resultado)
+    tem_glif_sl = any(_glif_isolado(s) for s in sls)
+    tem_24d_sl = any(_24d_isolado(s) for s in sls)
+    tem_glif_wg = any(_glif_isolado(item) and item["posicao"] == 6 for item in resultado)
     tem_po_suspensao = any(item["posicao"] in (5, 6) and not _eh_heat(item) for item in resultado)
 
     if tem_glif_sl and tem_24d_sl:
         # Ambos SL: move 2,4-D logo após pós/adjuvantes; glif vai antes do foliar via _separar_glif_24d
-        primeiro_sl = next(s for s in sls if _eh_24d(s))
+        primeiro_sl = next(s for s in sls if _24d_isolado(s))
     elif tem_glif_sl:
         # Glifosato + outros SLs: mover glifosato para região EC (separar dos outros SLs)
-        primeiro_sl = next(s for s in sls if _eh_glifosato(s))
+        primeiro_sl = next(s for s in sls if _glif_isolado(s))
     elif tem_24d_sl and tem_glif_wg and len(sls) >= 2:
         # 2,4-D SL com glifosato WG: mover o outro SL (nao-24D) para EC region
-        outros = [s for s in sls if not _eh_24d(s)]
+        outros = [s for s in sls if not _24d_isolado(s)]
         primeiro_sl = outros[0] if outros else sls[0]
     else:
         # Sem glif/24D: seleciona o de MAIOR DOSE (independente da ordem do input)
@@ -526,7 +539,7 @@ def _posicionar_sl(resultado: list[dict]) -> list[dict]:
 
     # 2,4-D com glif SL: logo após pós/adjuvantes (antes dos ECs)
     # Outros casos (glif sozinho, etc.): após últimos ECs
-    if tem_glif_sl and tem_24d_sl and _eh_24d(primeiro_sl):
+    if tem_glif_sl and tem_24d_sl and _24d_isolado(primeiro_sl):
         ponto = 0
         for i, item in enumerate(resultado):
             if item["posicao"] <= 6:
@@ -664,9 +677,9 @@ def _separar_glif_24d(resultado: list[dict]) -> list[dict]:
     item_24d = None
     item_glif = None
     for item in resultado:
-        if _eh_24d(item) and not item_24d:
+        if _24d_isolado(item) and not item_24d:
             item_24d = item
-        if _eh_glifosato(item) and not item_glif:
+        if _glif_isolado(item) and not item_glif:
             item_glif = item
 
     if not item_24d or not item_glif:
