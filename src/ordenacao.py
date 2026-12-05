@@ -174,7 +174,9 @@ def _por_prefixo(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_
     achados = []
     for n, p in cands:
         c = _tokens_base(n)
-        if 0 < len(c) < len(q) and q[:len(c)] == c and len(" ".join(c)) >= 4:
+        # nome com concentração ("Platinum 600 FS") já é uma variante específica, não vale como a marca "Platinum"
+        if (0 < len(c) < len(q) and q[:len(c)] == c and len(" ".join(c)) >= 4
+                and not any(re.fullmatch(r"[\d,.%]+", t) for t in n.split())):
             achados.append((len(c), p))
     if not achados:
         return None

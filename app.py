@@ -15,7 +15,7 @@ load_dotenv(_ENV_PATH, override=True)
 
 from src.parser import extrair_itens
 from src.ordenacao import ordenar_itens
-from src.operacao import extrair_operacao, calcular_totais_tanque
+from src.operacao import extrair_operacao, calcular_totais_tanque, soma_doses_sem_base
 from src.alertas_incompatibilidade import verificar_incompatibilidades
 from src import clientes as clientes_mod
 from src import usuarios as usuarios_mod
@@ -626,11 +626,16 @@ def processar():
                 operacao[campo] = valor
 
     doses_por_tanque = request.form.get("doses_por_tanque") == "on"
+    # Sem base informada, dose que por hectare passaria da taxa de aplicação só pode ser dose por tanque
+    soma_por_ha = None if doses_por_tanque else soma_doses_sem_base(itens_ordenados)
+    inferido_por_tanque = bool(
+        soma_por_ha and operacao.get("vazao_L_ha") and soma_por_ha > operacao["vazao_L_ha"]
+    )
     for item in itens_ordenados:
         if doses_por_tanque:
             item["base"] = "tanque"
         elif not item.get("base"):
-            item["base"] = "ha"
+            item["base"] = "tanque" if inferido_por_tanque else "ha"
 
     area = operacao.get("area_tanque_ha")
     if area:
@@ -638,6 +643,14 @@ def processar():
 
     vazao = operacao.get("vazao_L_ha")
     alertas_incomp = verificar_incompatibilidades(itens_ordenados, vazao)
+    if inferido_por_tanque:
+        alertas_incomp.insert(0, {
+            "nivel": "medio",
+            "mensagem": (
+                f"Doses lidas como POR TANQUE: por hectare a soma seria {soma_por_ha:g} L/ha, "
+                f"acima da taxa de aplicação ({vazao:g} L/ha). Se na verdade são por hectare, confira a taxa."
+            ),
+        })
 
     # Fazenda escolhida no formulário: só vale se pertencer ao usuário logado
     cliente_id_form = request.form.get("cliente_id", "").strip() or None

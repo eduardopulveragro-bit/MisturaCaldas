@@ -56,6 +56,20 @@ def extrair_operacao(texto: str) -> dict:
     return resultado
 
 
+def soma_doses_sem_base(itens: list[dict]) -> float:
+    """Soma, em litros (kg e g tratados como litros), das doses cuja base (ha/tanque) não foi informada."""
+    total = 0.0
+    for it in itens:
+        if it.get("base"):
+            continue
+        dose = it.get("dose")
+        if not isinstance(dose, (int, float)) or isinstance(dose, bool) or dose <= 0:
+            continue
+        unidade = (it.get("unidade") or "").lower()
+        total += dose / 1000 if unidade in ("ml", "g", "gr") else dose
+    return total
+
+
 def calcular_totais_tanque(itens: list[dict], area_ha: float) -> list[dict]:
     """Adiciona 'total_tanque' e 'total_formatado' a cada item.
     Quando base='tanque': dose já é o total; calcula dose/ha de volta.
