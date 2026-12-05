@@ -104,14 +104,26 @@ def _conflita(p: dict, unidade: str | None, formulacao_msg: str | None) -> bool:
 
 
 def _distancia(a: str, b: str) -> int:
-    """Distância de edição (inserir, apagar ou trocar uma letra)."""
-    anterior = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        atual = [i]
-        for j, cb in enumerate(b, 1):
-            atual.append(min(anterior[j] + 1, atual[j - 1] + 1, anterior[j - 1] + (ca != cb)))
-        anterior = atual
-    return anterior[-1]
+    """Distância de edição (inserir, apagar, trocar uma letra ou trocar duas letras vizinhas de lugar)."""
+    d = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(len(a) + 1):
+        d[i][0] = i
+    for j in range(len(b) + 1):
+        d[0][j] = j
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] != b[j - 1]))
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+    return d[-1][-1]
+
+
+def _sigla_dica(chave: str, formulacao_msg: str | None) -> str | None:
+    """Sigla de formulação que o usuário indicou: a da mensagem ou a escrita junto do nome."""
+    sig = (formulacao_msg or "").strip().lower()
+    if sig in _SIGLAS_NOME:
+        return sig.upper()
+    return next((t.upper() for t in chave.split() if t in _SIGLAS_NOME), None)
 
 
 def _aproximado(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg) -> dict | None:
@@ -119,7 +131,7 @@ def _aproximado(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_m
     if len(chave) < 5:
         return None
     ntok = len(chave.split())
-    pontuados: dict[str, tuple[float, list[dict]]] = {}
+    pontuados: dict[str, tuple[int, float, list[dict]]] = {}
     palavras = chave.split()
     for n, p in cands:
         if n[:1] != chave[:1] or abs(len(n) - len(chave)) > 3 or len(n.split()) != ntok:
@@ -128,19 +140,25 @@ def _aproximado(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_m
         if any(a != b and (min(len(a), len(b)) < 4 or any(c.isdigit() for c in a + b) or _distancia(a, b) > 2)
                for a, b in zip(palavras, n.split())):
             continue
+        dist = _distancia(chave, n)
         r = SequenceMatcher(None, chave, n).ratio()
-        if r >= 0.8:
-            pontuados.setdefault(n, (r, []))[1].append(p)
+        if r >= 0.8 or dist <= 1:
+            atual = pontuados.setdefault(n, (dist, r, []))
+            atual[2].append(p)
     if not pontuados:
         return None
-    ordem = sorted(pontuados.items(), key=lambda kv: -kv[1][0])
-    melhor_txt, (r1, linhas) = ordem[0]
+    ordem = sorted(pontuados.items(), key=lambda kv: (kv[1][0], -kv[1][1]))
+    melhor_txt, (d1, r1, linhas) = ordem[0]
     linhas = _linhas_unicas(linhas)
+    hint = _sigla_dica(chave, formulacao_msg)
+    if hint and len({(p.get("formulacao") or "").upper() for p in linhas}) > 1:
+        filtradas = [p for p in linhas if (p.get("formulacao") or "").upper() == hint]
+        linhas = filtradas or linhas
     escolhido = _melhor_match(linhas, unidade)
-    if _conflita(escolhido, unidade, formulacao_msg):
+    if _conflita(escolhido, unidade, hint):
         return None
-    for txt, (r2, outras) in ordem[1:]:
-        if r1 - r2 < 0.04 and any((o.get("formulacao") or "") != (escolhido.get("formulacao") or "") for o in outras):
+    for txt, (d2, r2, outras) in ordem[1:]:
+        if (d2 <= d1 or r1 - r2 < 0.04) and any((o.get("formulacao") or "") != (escolhido.get("formulacao") or "") for o in outras):
             return None
     achado = dict(escolhido)
     achado["_corrigido_para"] = escolhido["nome"]
@@ -165,14 +183,15 @@ def _por_prefixo(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_
     if len({(p.get("formulacao") or "").upper() for p in linhas}) != 1:
         return None
     escolhido = _melhor_match(linhas, unidade)
-    if _conflita(escolhido, unidade, formulacao_msg):
+    if _conflita(escolhido, unidade, _sigla_dica(chave, formulacao_msg)):
         return None
     achado = dict(escolhido)
     achado["_corrigido_para"] = escolhido["nome"]
     return achado
 
 
-def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, formulacao_msg: str | None = None) -> dict | None:
+def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, formulacao_msg: str | None = None,
+                   _colada: bool = True) -> dict | None:
     """Acha o produto pelo nome ou apelido cadastrado.
     1) nome idêntico; 2) mesmo nome ignorando sigla/concentração; 3) erro de digitação óbvio.
     Nome que apenas CONTÉM outro não vale: 'Now Force' não é 'Force' e 'Azimut' não é 'Azimut Supra'.
@@ -185,6 +204,10 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
 
     exatos = _linhas_unicas([p for n, p in cands if n == chave])
     if exatos:
+        # quem digita o nome exato de um produto cai na linha dele, não na que só o tem como apelido
+        donos_do_nome = [p for p in exatos if " ".join(_normalizar(p["nome"]).split()) == chave]
+        if donos_do_nome:
+            exatos = donos_do_nome
         sig = (formulacao_msg or "").strip().lower()
         if sig in _SIGLAS_NOME:
             mesmos = [p for p in exatos if (p.get("formulacao") or "").lower() == sig]
@@ -220,6 +243,16 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
         generico = next((p for p in produtos if _normalizar(p["nome"]).startswith("adjuvante (generico")), None)
         if generico:
             return generico
+
+    # sigla colada no nome ("NimitzEC"): separa e procura de novo, só aceita se a formulação bater
+    if _colada:
+        palavras = chave.split()
+        m = re.fullmatch(r"(.{4,}?)(sc|ec|wg|sl|wp|se|cs|od|sg|sp|ew|me|eo)", palavras[-1]) if palavras else None
+        if m:
+            sep = " ".join(palavras[:-1] + [m.group(1)])
+            r = buscar_produto(sep, produtos, unidade, m.group(2).upper(), _colada=False)
+            if r and (r.get("formulacao") or "").upper() == m.group(2).upper():
+                return r
 
     return _por_prefixo(chave, cands, unidade, formulacao_msg) or _aproximado(chave, cands, unidade, formulacao_msg)
 
