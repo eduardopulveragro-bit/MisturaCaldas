@@ -67,7 +67,7 @@ def _candidatos(produtos: list[dict]) -> list[tuple[str, dict]]:
     out = []
     for p in produtos:
         for c in [p["nome"]] + str(p.get("nomes_alternativos") or "").split("|"):
-            n = _normalizar(c).strip()
+            n = " ".join(_normalizar(c).split())
             if n:
                 out.append((n, p))
     return out
@@ -79,6 +79,14 @@ def _linhas_unicas(linhas: list[dict]) -> list[dict]:
         if id(p) not in vistos:
             vistos.add(id(p)); saida.append(p)
     return saida
+
+
+def _eh_generico(p: dict, chave: str) -> bool:
+    """O nome digitado é só o ingrediente ativo ('glifosato', 'mancozeb'), não uma marca?"""
+    if "generico" in _normalizar(p.get("fonte") or ""):
+        return True
+    ativos = {_normalizar(a).strip() for a in re.split(r"[+/]", p.get("principio_ativo") or "")}
+    return chave in ativos or any(chave == a.split(" ")[0] or (len(chave) >= 5 and a.startswith(chave)) for a in ativos if a)
 
 
 def _conflita(p: dict, unidade: str | None, formulacao_msg: str | None) -> bool:
@@ -169,7 +177,7 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
     1) nome idêntico; 2) mesmo nome ignorando sigla/concentração; 3) erro de digitação óbvio.
     Nome que apenas CONTÉM outro não vale: 'Now Force' não é 'Force' e 'Azimut' não é 'Azimut Supra'.
     Quando há mais de um achado, a unidade da dose (kg/g → sólido, L/mL → líquido) desempata."""
-    chave = _normalizar(nome).strip()
+    chave = " ".join(_normalizar(nome).split())
     # Óleo genérico: "oleo" / "óleo" / "oil" sem qualificador → sempre OLEO
     if chave in ("oleo", "oil"):
         return _OLEO_GENERICO
@@ -177,6 +185,20 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
 
     exatos = _linhas_unicas([p for n, p in cands if n == chave])
     if exatos:
+        sig = (formulacao_msg or "").strip().lower()
+        if sig in _SIGLAS_NOME:
+            mesmos = [p for p in exatos if (p.get("formulacao") or "").lower() == sig]
+            if mesmos:
+                return _melhor_match(mesmos, unidade)
+            # "Glifosato" + "wg" na mensagem: procura o cadastro "glifosato wg"
+            com_sigla = _linhas_unicas([p for n, p in cands if n == f"{chave} {sig}"])
+            if com_sigla:
+                return _melhor_match(com_sigla, unidade)
+            # nome genérico (ingrediente ativo) com outra formulação escrita: vale a formulação da mensagem
+            if all(_eh_generico(p, chave) for p in exatos):
+                achado = dict(exatos[0])
+                achado.update(formulacao=sig.upper(), posicao=str(_FORMULACAO_PARA_POSICAO[sig.upper()]), _forma_msg=True)
+                return achado
         return _melhor_match(exatos, unidade)
 
     base = _tokens_base(chave)
@@ -252,11 +274,13 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) ->
                 "formulacao": info["formulacao"],
                 "registro_mapa": info["registro_mapa"],
                 "fonte": info.get("fonte", ""),
-                "pendente": "pendente" in info.get("data_conferencia", "") or bool(info.get("_corrigido_para")),
+                "pendente": "pendente" in info.get("data_conferencia", "") or bool(info.get("_corrigido_para") or info.get("_forma_msg")),
                 "_principio_ativo": _normalizar(info.get("principio_ativo", "") or ""),
                 "_nome_cadastrado": _normalizar(info.get("nome", "") or ""),
                 **({"alerta_pendente": f"nome interpretado como {info['_corrigido_para']} — confirme"}
                    if info.get("_corrigido_para") else {}),
+                **({"alerta_pendente": f"nome genérico — formulação {info['formulacao']} informada na mensagem"}
+                   if info.get("_forma_msg") else {}),
             })
             continue
 
