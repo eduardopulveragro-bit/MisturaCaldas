@@ -142,3 +142,22 @@ def test_24d_de_varias_marcas_e_escritas_vai_antes_do_glifosato_sl():
 def test_hifen_vale_como_espaco_na_busca():
     from src.ordenacao import _chave_busca
     assert _chave_busca("Herbi D-480") == _chave_busca("herbi d 480")
+
+
+def test_erros_de_escrita_comuns_acham_o_produto_certo():
+    """Quem escreve errado (de ouvido, letra a menos, letra trocada, espaço) ainda cai no produto certo, pedindo confirmação."""
+    import src.busca_produto as B
+    from src.ordenacao import _carregar_csv, buscar_produto, DATA_DIR
+    produtos = _carregar_csv(DATA_DIR / "produtos.csv")
+    casos = [("cletodin", "L", "Cletodim"), ("Vertimek", "L", "Vertimec"), ("zafera", "kg", "Zafera"), ("afera", "kg", "Zafera"),
+             ("select frce", "L", "Select Force"), ("torban puls", "L", "Torban Plus"), ("sphere mx", "L", "Sphere Max"),
+             ("Stiger WG", "kg", "Stinger WG"), ("actrom", "L", "Actron"), ("azimute", "L", "Azimut")]
+    for digitado, unidade, esperado in casos:
+        achado = buscar_produto(digitado, produtos, unidade, None)
+        assert achado is not None and achado["nome"] == esperado, (digitado, achado and achado["nome"])
+
+
+def test_nome_ambiguo_nao_chuta():
+    from src.ordenacao import _carregar_csv, buscar_produto, DATA_DIR
+    produtos = _carregar_csv(DATA_DIR / "produtos.csv")
+    assert buscar_produto("xyzabc", produtos, "L", None) is None

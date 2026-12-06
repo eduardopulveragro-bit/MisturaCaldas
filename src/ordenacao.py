@@ -193,6 +193,131 @@ def _aproximado(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_m
     return achado
 
 
+@lru_cache(maxsize=None)
+def _fon(palavra: str) -> str:
+    """Como o nome SOA (c=k=qu, s=z=ss, x=ch, y=i, ph=f, h mudo, lh/nh, o~u, e~i): para casar erro de escrita de ouvido."""
+    t = palavra
+    for a, b in (("ph", "f"), ("th", "t"), ("ck", "k"), ("qu", "k"), ("ch", "x"), ("sh", "x"), ("lh", "li"), ("nh", "ni"),
+                 ("gu", "g"), ("ss", "s"), ("sc", "s")):
+        t = t.replace(a, b)
+    t = re.sub(r"c(?=[ei])", "s", t)
+    t = re.sub(r"g(?=[ei])", "j", t)
+    t = t.replace("c", "k").replace("z", "s").replace("y", "i").replace("w", "v").replace("h", "")
+    t = t.replace("o", "u").replace("e", "i")
+    return re.sub(r"(.)+", r"", t)
+
+
+_FON_CACHE: dict = {"ref": None, "val": None}
+
+
+def _bigramas(t: str) -> frozenset:
+    return frozenset(t[i:i + 2] for i in range(len(t) - 1))
+
+
+def _chaves_fonicas(cands: list[tuple[str, dict]]) -> list[tuple[str, frozenset, tuple, dict, str, bool]]:
+    if _FON_CACHE["ref"] is cands:
+        return _FON_CACHE["val"]
+    out = []
+    for n, p in cands:
+        base = _tokens_base(n)
+        if not base:
+            continue
+        k = "".join(_fon(t) for t in base)
+        nums = tuple(t for t in n.split() if re.fullmatch(r"[\d,.%]+", t))
+        out.append((k, _bigramas(k), nums, p, " ".join(base), n == _chave_busca(p["nome"])))
+    _FON_CACHE["ref"], _FON_CACHE["val"] = cands, out
+    return out
+
+
+_AMBIGUO = {"_ambiguo": True}
+
+
+def _fonetico(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg, produtos=None, recursivo=True) -> dict | None:
+    """Erro de escrita de ouvido ('Roundape', 'Zafera' -> 'Zaphyra', 'Kolisio'): compara pelo som, ignorando espaço,
+    sigla e concentração. Só aceita se UM nome ficar claramente mais perto (no som e, no empate, nas letras).
+    Devolve None se nada parece; _AMBIGUO se há dois nomes igualmente parecidos (não chuta)."""
+    chave = re.sub(r"(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])", " ", chave)  # 'zura806sl' -> 'zura 806 sl'
+    base = _tokens_base(chave)
+    nums = tuple(t for t in chave.split() if re.fullmatch(r"[\d,.%]+", t))
+    if not base:
+        return None
+    qk = "".join(_fon(t) for t in base)
+    variantes = [(qk, "".join(base))]
+    base_sem_soltas = [t for t in base if len(t) > 2]  # sigla errada ('700 g', 'glifosato wj', 'coh w albaugh')
+    if base_sem_soltas and len(base_sem_soltas) != len(base):
+        variantes.append(("".join(_fon(t) for t in base_sem_soltas), "".join(base_sem_soltas)))
+    for v, cru in list(variantes):
+        sufixo = next((sg for sg in _SIGLAS_NOME if v.endswith(_fon(sg)) and len(v) - len(_fon(sg)) >= 5), None)
+        if sufixo:
+            variantes.append((v[: -len(_fon(sufixo))], cru[: -len(sufixo)]))  # sigla colada no fim ('elatusarcsc')
+    perto: list[tuple[int, dict, str, str, bool]] = []  # (distancia no som, linha, letras do cadastro, letras digitadas, é o nome e não apelido)
+    for q, cru_q in variantes:
+        L = len(q)
+        if L < 4:
+            continue
+        tol = 1 if L <= 8 else 2 if L <= 14 else 3
+        bq = _bigramas(q)
+        for k, bk, cn, p, base_c, eh_nome in _chaves_fonicas(cands):
+            cru_c = base_c.replace(" ", "")
+            if abs(len(k) - L) > tol or (L == 4 and k[:1] != q[:1]):
+                continue
+            if nums and cn and not set(nums) <= set(cn):
+                continue  # número diferente = outro produto (240 x 480)
+            if len(bq & bk) < min(L, len(k)) - 1 - 3 * tol:
+                continue
+            d = 0 if k == q else _distancia(q, k)
+            if d <= tol:
+                perto.append((d, p, base_c, cru_q, eh_nome))
+    if not perto:
+        return None
+    melhor = min(d for d, *_ in perto)
+    bases_perto: set[str] = set()
+    por_linha: dict[int, tuple[float, dict]] = {}  # uma entrada por produto, com a melhor semelhança de letras
+    for d, p, base_c, cru_q, eh_nome in perto:
+        if d == melhor:
+            r = SequenceMatcher(None, cru_q, base_c.replace(" ", "")).ratio() + (0.08 if eh_nome else 0.0)  # nome pesa mais que apelido
+            if id(p) not in por_linha or r > por_linha[id(p)][0]:
+                por_linha[id(p)] = (r, p)
+            bases_perto.add(base_c)
+    candidatos = sorted(por_linha.values(), key=lambda v: -v[0])
+    nomes = {_normalizar(p["nome"]) for _, p in candidatos}
+    hint = _sigla_dica(chave, formulacao_msg)
+    if len(bases_perto) == 1 and len(nomes) > 1 and recursivo and produtos:
+        # mesma marca em versões diferentes ('Vertimec' x 'Vertimec 18 EC'): resolve como se o nome estivesse certo
+        r = buscar_produto(next(iter(bases_perto)), produtos, unidade, formulacao_msg, _colada=False)
+        if r:
+            r = dict(r)
+            r["_corrigido_para"] = r["nome"]
+            return r
+    if len(nomes) > 1:
+        sem_conflito = [v for v in candidatos if not _conflita(v[1], unidade, None)]  # kg/g descarta líquido, L/mL descarta sólido
+        candidatos = sem_conflito or candidatos
+        nomes = {_normalizar(p["nome"]) for _, p in candidatos}
+    if len(nomes) > 1:
+        formas = {(p.get("formulacao") or "").upper() for _, p in candidatos}
+        if len(formas) > 1:
+            # a sigla escrita junto ('Stiger WG') tira o empate se só um nome tem essa formulação
+            com_sigla = [v for v in candidatos if hint and (v[1].get("formulacao") or "").upper() == hint]
+            if len({_normalizar(p["nome"]) for _, p in com_sigla}) == 1:
+                candidatos = com_sigla
+            elif len(candidatos) > 1 and candidatos[0][0] - candidatos[1][0] < 0.06:
+                return _AMBIGUO  # nomes igualmente parecidos e formulações diferentes: melhor perguntar do que chutar
+            else:
+                candidatos = candidatos[:1]
+        else:
+            candidatos = candidatos[:1]  # mesma formulação: a ordem da calda não muda; vale o mais parecido (com confirmação)
+    linhas = _linhas_unicas([p for _, p in candidatos])
+    hint = _sigla_dica(chave, formulacao_msg)
+    if hint and len({(p.get("formulacao") or "").upper() for p in linhas}) > 1:
+        linhas = [p for p in linhas if (p.get("formulacao") or "").upper() == hint] or linhas
+    escolhido = _melhor_match(linhas, unidade)
+    if _conflita(escolhido, unidade, hint):
+        return None
+    achado = dict(escolhido)
+    achado["_corrigido_para"] = escolhido["nome"]
+    return achado
+
+
 def _por_prefixo(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg) -> dict | None:
     """'Premio Star' -> 'Premio': o nome cadastrado é o começo do que foi digitado (variante da mesma marca).
     Não vale o inverso nem o meio do nome ('Now Force' não é 'Force'; 'Azimut' não é 'Azimut Supra')."""
@@ -228,8 +353,8 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
     Quando há mais de um achado, a unidade da dose (kg/g → sólido, L/mL → líquido) desempata."""
     chave = _chave_busca(nome)
     # Óleo genérico: "oleo" / "óleo" / "oil" sem qualificador → sempre OLEO
-    if chave in ("oleo", "oil"):
-        return _OLEO_GENERICO
+    if chave in ("oleo", "oil") or (4 <= len(chave) <= 5 and " " not in chave and _distancia(chave, "oleo") <= 1):
+        return _OLEO_GENERICO  # inclui "olio", "oleu", "oelo"
     cands = _candidatos(produtos)
 
     exatos = _linhas_unicas([p for n, p in cands if n == chave])
@@ -256,7 +381,12 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
 
     base = _tokens_base(chave)
     if base:
-        iguais = _linhas_unicas([p for n, p in cands if _tokens_base(n) == base])
+        pares = [(n, p) for n, p in cands if _tokens_base(n) == base]
+        digitados = {t for t in chave.split() if re.fullmatch(r"[\d,.%]+", t)}
+        if digitados:  # "aldicarb 15" prefere a linha que tem o 15, não a do 150
+            com_numero = [(n, p) for n, p in pares if digitados <= set(n.split())]
+            pares = com_numero or pares
+        iguais = _linhas_unicas([p for _, p in pares])
         if iguais:
             if len({(p.get("formulacao") or "").upper() for p in iguais}) == 1:
                 return _melhor_match(iguais, unidade)
@@ -284,7 +414,14 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
             if r and (r.get("formulacao") or "").upper() == m.group(2).upper():
                 return r
 
-    return _por_prefixo(chave, cands, unidade, formulacao_msg) or _aproximado(chave, cands, unidade, formulacao_msg)
+    por_prefixo = _por_prefixo(chave, cands, unidade, formulacao_msg)
+    por_som = _fonetico(chave, cands, unidade, formulacao_msg, produtos, _colada)
+    if por_som is _AMBIGUO:
+        return None  # dois nomes igualmente parecidos: melhor perguntar do que chutar
+    if por_som:
+        # "Torban Puls" começa com "Torban", mas o nome inteiro é parecido com "Torban Plus": vale o mais completo
+        return por_som
+    return por_prefixo or _aproximado(chave, cands, unidade, formulacao_msg)
 
 
 def _posicao_por_formulacao(formulacao: str | None) -> int | None:
