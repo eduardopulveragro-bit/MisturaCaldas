@@ -161,3 +161,12 @@ def test_nome_ambiguo_nao_chuta():
     from src.ordenacao import _carregar_csv, buscar_produto, DATA_DIR
     produtos = _carregar_csv(DATA_DIR / "produtos.csv")
     assert buscar_produto("xyzabc", produtos, "L", None) is None
+
+
+def test_caixa_de_busca_sugere_por_som_e_entende_a_categoria():
+    """'mes oleo' (Mess, escrito errado com o tipo junto) e erros de escrita aparecem nas sugestões."""
+    from src.ordenacao import _carregar_csv, sugerir_aproximados, DATA_DIR
+    produtos = _carregar_csv(DATA_DIR / "produtos.csv")
+    nomes = [p["nome"] for p, _ in sugerir_aproximados(["mes"], produtos, aceita=lambda p: p["formulacao"].startswith("OLEO"))]
+    assert nomes[:1] == ["Mess"], nomes
+    assert "Zafera" in [p["nome"] for p, _ in sugerir_aproximados(["zafra"], produtos)]

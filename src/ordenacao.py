@@ -204,7 +204,7 @@ def _fon(palavra: str) -> str:
     t = re.sub(r"g(?=[ei])", "j", t)
     t = t.replace("c", "k").replace("z", "s").replace("y", "i").replace("w", "v").replace("h", "")
     t = t.replace("o", "u").replace("e", "i")
-    return re.sub(r"(.)+", r"", t)
+    return re.sub(r"(.)\1+", r"\1", t)
 
 
 _FON_CACHE: dict = {"ref": None, "val": None}
@@ -301,7 +301,9 @@ def _fonetico(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg
             if len({_normalizar(p["nome"]) for _, p in com_sigla}) == 1:
                 candidatos = com_sigla
             elif len(candidatos) > 1 and candidatos[0][0] - candidatos[1][0] < 0.06:
-                return _AMBIGUO  # nomes igualmente parecidos e formulações diferentes: melhor perguntar do que chutar
+                # nomes igualmente parecidos e formulações diferentes: melhor perguntar do que chutar
+                # (se a semelhança é fraca, 2+ letras de diferença, deixa a regra do prefixo decidir)
+                return _AMBIGUO if melhor <= 1 else None
             else:
                 candidatos = candidatos[:1]
         else:
@@ -316,6 +318,33 @@ def _fonetico(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg
     achado = dict(escolhido)
     achado["_corrigido_para"] = escolhido["nome"]
     return achado
+
+
+def sugerir_aproximados(tokens: list[str], produtos: list[dict], aceita=None, limite: int = 8) -> list[tuple[dict, str]]:
+    """Lista de sugestões para a caixa de busca quando nada casa 'ao pé da letra': compara pelo som, aceita erro de
+    escrita e prefixo ('mes' -> Mess, 'kolisio' -> Colisio). Devolve [(linha, nome_que_casou)], mais parecidos primeiro."""
+    base = _tokens_base(" ".join(tokens))
+    q = "".join(_fon(t) for t in base)
+    L = len(q)
+    if L < 3:
+        return []
+    tol = 0 if L == 3 else 1 if L <= 8 else 2 if L <= 14 else 3
+    melhores: dict[int, tuple[tuple, dict, str]] = {}
+    for k, bk, cn, p, base_c, eh_nome in _chaves_fonicas(_candidatos(produtos)):
+        if aceita and not aceita(p):
+            continue
+        if k == q:
+            d = 0.0
+        elif L >= 4 and k.startswith(q):
+            d = 0.5  # ainda digitando
+        elif L > 3 and abs(len(k) - L) <= tol and _distancia(q, k) <= tol:
+            d = float(_distancia(q, k))
+        else:
+            continue
+        pontos = (d, 0 if eh_nome else 1, len(k))
+        if id(p) not in melhores or pontos < melhores[id(p)][0]:
+            melhores[id(p)] = (pontos, p, base_c)
+    return [(p, b) for _, p, b in sorted(melhores.values(), key=lambda v: v[0])[:limite]]
 
 
 def _por_prefixo(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg) -> dict | None:

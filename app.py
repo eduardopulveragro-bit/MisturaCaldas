@@ -812,6 +812,46 @@ def _dados_busca() -> list:
     return dados
 
 
+_TIPOS_NA_BUSCA = {
+    "oleo": lambda r, c: (r.get("formulacao") or "").upper().startswith("OLEO"),
+    "oleos": lambda r, c: (r.get("formulacao") or "").upper().startswith("OLEO"),
+    "adjuvante": lambda r, c: (r.get("formulacao") or "").upper() == "ADJUVANTE",
+    "fertilizante": lambda r, c: (r.get("formulacao") or "").upper() == "FERTILIZANTE",
+    "foliar": lambda r, c: (r.get("formulacao") or "").upper() == "FERTILIZANTE",
+    "biologico": lambda r, c: (r.get("formulacao") or "").upper().startswith("BIO_"),
+    "vegetal": lambda r, c: (r.get("formulacao") or "").upper() == "OLEO_VEGETAL",
+    "mineral": lambda r, c: (r.get("formulacao") or "").upper() == "OLEO_MINERAL",
+}
+for _cl in ("herbicida", "fungicida", "inseticida", "acaricida", "nematicida"):
+    _TIPOS_NA_BUSCA[_cl] = (lambda cl: lambda r, c: c.lower().startswith(cl))(_cl)
+
+
+def _sugestoes_aproximadas(tokens: list) -> list:
+    """Nada casou 'ao pé da letra' (nome escrito errado, ou com a categoria junto: 'mes oleo'): sugere pelo som.
+    Palavras como óleo/adjuvante/herbicida dizem o que é o produto: filtram as sugestões e saem do nome."""
+    from src.ordenacao import _carregar_csv, sugerir_aproximados, DATA_DIR
+    from src.classe_produto import classe_do_produto
+    tipos = [_TIPOS_NA_BUSCA[t] for t in tokens if t in _TIPOS_NA_BUSCA]
+    nome_tokens = [t for t in tokens if t not in _TIPOS_NA_BUSCA] or list(tokens)
+    produtos = _carregar_csv(DATA_DIR / "produtos.csv")
+
+    def classe(p):
+        return classe_do_produto(p.get("formulacao", ""), p.get("principio_ativo", ""), p.get("fonte", "")) or ""
+
+    achados = []
+    if tipos:
+        achados = sugerir_aproximados(nome_tokens, produtos, aceita=lambda p: all(t(p, classe(p)) for t in tipos))
+    if not achados:
+        achados = sugerir_aproximados(nome_tokens, produtos)
+    saida = []
+    for i, (p, _) in enumerate(achados):
+        saida.append((i, p["nome"].lower(), True, {
+            "nome": p["nome"], "formulacao": p.get("formulacao", ""),
+            "principio_ativo": p.get("principio_ativo", ""), "classe": classe(p),
+        }))
+    return saida
+
+
 @app.route("/api/produtos/buscar", methods=["GET"])
 @login_required
 def api_buscar_produtos():
@@ -863,6 +903,9 @@ def api_buscar_produtos():
             "classe": classe_do_produto(
                 row.get("formulacao", ""), row.get("principio_ativo", ""), row.get("fonte", "")),
         }))
+
+    if not resultados:
+        resultados = _sugestoes_aproximadas(tokens)
 
     # a linha dona do nome vem antes de quem só o tem como apelido; nome igual com a mesma formulação aparece uma vez
     resultados.sort(key=lambda r: (r[0], r[1], not r[2]))
