@@ -426,9 +426,13 @@ def _eh_glifosato(item: dict) -> bool:
     return any(t in txt for txt in _textos_item(item) for t in termos)
 
 
+_RE_24D = re.compile(r"(?<![\d,.])2[,.]?4[\s-]?d(?![a-z0-9])|diclorofenoxi")
+
+
 def _eh_24d(item: dict) -> bool:
-    termos = ("2,4-d", "2,4 d", "2,4d", "2.4-d", "2.4 d", "2.4d", "aminol", "dma 806", "u-46", "u46", "enlist", "tordon")
-    return any(t in txt for txt in _textos_item(item) for t in termos)
+    # o cadastro grava o principio ativo como "24-d", "24-d-dimetilamina", "2,4-d"...
+    termos = ("aminol", "dma 806", "u-46", "u46", "enlist", "tordon")
+    return any(_RE_24D.search(txt) or any(t in txt for t in termos) for txt in _textos_item(item))
 
 
 def _eh_combo_glif_24d(item: dict) -> bool:

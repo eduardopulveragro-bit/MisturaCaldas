@@ -76,7 +76,7 @@ def test_todos_os_pares():
 # Testes unitários individuais para regressão
 @pytest.mark.parametrize("entrada,esperado", [
     (["Score", "Engeo Pleno S"], ["Engeo Pleno S", "Score"]),  # EC(11) antes de SC(8) → errado
-    (["Roundup Original DI", "Lannate BR"], ["Lannate BR", "Roundup Original DI"]),  # SL(16) antes de SP(4)
+    (["Roundup Original DI", "Lannate 25 WP"], ["Lannate 25 WP", "Roundup Original DI"]),  # SL(16) depois de WP(5)
     (["Opera Ultra", "Engeo Pleno S", "Ally"], ["Ally", "Engeo Pleno S", "Opera Ultra"]),
 ])
 def test_ordem_parametrizado(entrada, esperado):
@@ -120,3 +120,14 @@ def test_calculos_totais():
     resultado, ha_por_carga = calcular_totais_por_carga(itens, taxa_L_ha=2.0, volume_tanque_L=2000)
     assert ha_por_carga == 1000.0
     assert resultado[0]["qtd_por_carga"] == 2000.0
+
+
+def test_24d_vai_antes_do_glifosato_sl():
+    """Glifosato SL + 2,4-D (cadastrado como "24-d-dimetilamina"): 2,4-D primeiro, glifosato depois do óleo."""
+    assert _nomes_ordenados(["Adjuvante", "Roundup Transorb R", "Óleo Vegetal", "Decorum"]) == [
+        "Adjuvante", "Decorum", "Óleo Vegetal", "Roundup Transorb R"]
+    assert _nomes_ordenados(["Roundup Transorb R", "24-D 806 SL Crotect"]) == ["24-D 806 SL Crotect", "Roundup Transorb R"]
+
+
+def test_glifosato_wg_com_24d_mantem_wg_primeiro():
+    assert _nomes_ordenados(["Decorum", "Glifosato WG"]) == ["Glifosato WG", "Decorum"]
