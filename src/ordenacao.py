@@ -353,9 +353,10 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
     Quando há mais de um achado, a unidade da dose (kg/g → sólido, L/mL → líquido) desempata."""
     chave = _chave_busca(nome)
     # Óleo genérico: "oleo" / "óleo" / "oil" sem qualificador → sempre OLEO
-    if chave in ("oleo", "oil") or (4 <= len(chave) <= 5 and " " not in chave and _distancia(chave, "oleo") <= 1):
-        return _OLEO_GENERICO  # inclui "olio", "oleu", "oelo"
     cands = _candidatos(produtos)
+    if chave in ("oleo", "oil") or (4 <= len(chave) <= 5 and " " not in chave and _distancia(chave, "oleo") <= 1
+                                    and not any(n == chave for n, _ in cands)):
+        return _OLEO_GENERICO  # inclui "olio", "oleu", "oelo" (mas não o produto "Olea")
 
     exatos = _linhas_unicas([p for n, p in cands if n == chave])
     if exatos:
