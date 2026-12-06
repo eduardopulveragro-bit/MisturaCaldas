@@ -80,6 +80,11 @@ def _tokens_base(texto_norm: str) -> tuple:
     return tuple(t for t in texto_norm.split() if t not in _SIGLAS_NOME and not re.fullmatch(r"[\d,.%]+", t))
 
 
+def _chave_busca(texto: str) -> str:
+    """Nome normalizado para comparar: sem acento/maiúscula, espaço duplicado ou hífen ('U-46' = 'U 46', 'Herbi D-480' = 'Herbi D 480')."""
+    return " ".join(_normalizar(texto).replace("-", " ").split())
+
+
 _CAND_CACHE: dict = {"ref": None, "val": None}
 
 
@@ -89,7 +94,7 @@ def _candidatos(produtos: list[dict]) -> list[tuple[str, dict]]:
     out = []
     for p in produtos:
         for c in [p["nome"]] + str(p.get("nomes_alternativos") or "").split("|"):
-            n = " ".join(_normalizar(c).split())
+            n = _chave_busca(c)
             if n:
                 out.append((n, p))
     _CAND_CACHE["ref"], _CAND_CACHE["val"] = produtos, out
@@ -221,7 +226,7 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
     1) nome idêntico; 2) mesmo nome ignorando sigla/concentração; 3) erro de digitação óbvio.
     Nome que apenas CONTÉM outro não vale: 'Now Force' não é 'Force' e 'Azimut' não é 'Azimut Supra'.
     Quando há mais de um achado, a unidade da dose (kg/g → sólido, L/mL → líquido) desempata."""
-    chave = " ".join(_normalizar(nome).split())
+    chave = _chave_busca(nome)
     # Óleo genérico: "oleo" / "óleo" / "oil" sem qualificador → sempre OLEO
     if chave in ("oleo", "oil"):
         return _OLEO_GENERICO
@@ -230,7 +235,7 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
     exatos = _linhas_unicas([p for n, p in cands if n == chave])
     if exatos:
         # quem digita o nome exato de um produto cai na linha dele, não na que só o tem como apelido
-        donos_do_nome = [p for p in exatos if " ".join(_normalizar(p["nome"]).split()) == chave]
+        donos_do_nome = [p for p in exatos if _chave_busca(p["nome"]) == chave]
         if donos_do_nome:
             exatos = donos_do_nome
         sig = (formulacao_msg or "").strip().lower()

@@ -131,3 +131,14 @@ def test_24d_vai_antes_do_glifosato_sl():
 
 def test_glifosato_wg_com_24d_mantem_wg_primeiro():
     assert _nomes_ordenados(["Decorum", "Glifosato WG"]) == ["Glifosato WG", "Decorum"]
+
+
+def test_24d_de_varias_marcas_e_escritas_vai_antes_do_glifosato_sl():
+    for d in ["24D", "2,4-D", "U 46", "Herbi D 480", "DMA 806 BR", "Aminol 806", "Decorum"]:
+        o = _nomes_ordenados(["Roundup Original Mais", d, "Óleo mineral"])
+        assert o.index(d) < o.index("Roundup Original Mais"), (d, o)
+
+
+def test_hifen_vale_como_espaco_na_busca():
+    from src.ordenacao import _chave_busca
+    assert _chave_busca("Herbi D-480") == _chave_busca("herbi d 480")
