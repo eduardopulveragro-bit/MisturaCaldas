@@ -20,7 +20,7 @@ Sequência Solúvel,Sequência|Condicionador pH,,ADJUVANTE,2,placeholder removid
 Fox Xpro,fox x pro|Protioconazol|Trifloxistrobina|Bixafen|Fox EC|Fox Xpro EC|Fox 075 EC|Fox 075 SC,24117,SC,8,Siagro ADAPAR 2025,2026-11-24,trifloxistrobina+protioconazol+bixafen
 Adjuvante (genérico),adjuvante,,ADJUVANTE,2,condicionador genérico — confirmado pelo consultor,pendente (2026-10-08),
 Mancozeb,Manzate|Mancozebe|Vondozeb|Mancozeb 800 WP|Dithane 800|Dithane WP|Dithane|Dithane NT 750 WP|Manzate 800 WG|Manzeb|Mancozeb 800|Manzeb 800,12319,WP,5,Siagro ADAPAR 2025,2026-11-24,mancozebe
-"2,4-D Amina","2,4-D|2,4-D Nortox|DMA 806|DMA 806 BR|U-46|U-46 BR|U46|U46 Prime|U46 prime|2,4-D CHDS|2,4-D Copalliance|Atulamina|Atulamina 806|Campeon|Cortador|Dez|Dical|Grant|Herbi D-480|Herbimax|Krost|Mirant|Navajo|Troller|2,4-D Agritec|2,4-D 806 RN|Esteron|2.4D|2.4-D|2.4 D|2.4d|2.4 d|2,4-D Amine|DMA Amine|24D|24 D|24-D",2108604,SL,16,Siagro ADAPAR 2025,2026-11-24,"2,4-D"
+"2,4-D Amina","2,4-D|DMA 806|2.4D|2.4-D|2.4 D|2.4d|2.4 d|2,4-D Amine|DMA Amine|24D|24 D|24-D",,SL,16,"nome generico - 2,4-D amina (varias marcas); marcas comerciais tem linha propria",2026-12-06,"2,4-D"
 Decanto,Decanto Prime,09826,WG,6,Revista Cultivar - Rainbow Defensivos Agrícolas Ltd - registro MAPA 09826 (herbicida),2026-12-04,saflufenacil
 Heat,Heat 70 WG|Kixor|DuPont Kixor,1013,WG,6,Siagro ADAPAR 2025,2026-11-24,saflufenacil
 Áureo,Aureo|Áureo Nufarm|Áureo Óleo|Aureo Oleo,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo vegetal soja
@@ -3664,7 +3664,7 @@ Atrazina Nortox SC,,10425,SC,8,Revista Cultivar - Nortox S.A. - registro MAPA 10
 Atrazina SD 500 SC,,31818,SC,8,Revista Cultivar - Sharda do Brasil Comércio de Pro - registro MAPA 31818 (herbicida),2026-12-04,atrazina
 Atrazine 500 Sino-Agri,,20325,SC,8,Revista Cultivar - Inovatis Agronegocios Importação - registro MAPA 20325 (herbicida),2026-12-04,atrazina
 Atrivo,,09426,SL,16,Revista Cultivar - Tecnomyl Brasil Distribuidora de - registro MAPA 09426 (herbicida),2026-12-04,dibrometo de diquate
-Atulamina 806 SL,,21216,SL,16,Revista Cultivar - AllierBrasil Agro Ltda. - registro MAPA 21216 (herbicida),2026-12-04,24-d
+Atulamina 806 SL,Atulamina|Atulamina 806,21216,SL,16,Revista Cultivar - AllierBrasil Agro Ltda. - registro MAPA 21216 (herbicida),2026-12-04,24-d
 Audace,,15523,SL,16,Revista Cultivar - ALTA - registro MAPA 15523 (herbicida),2026-12-04,glufosinato - sal de amônio
 AUG 103,,34818,WG,6,Revista Cultivar - Avgust Crop Protection Importaçã - registro MAPA 34818 (herbicida),2026-12-04,clorimurom-etílico+imazetapir
 AUG 122,,15816,SC,8,Revista Cultivar - Avgust Crop Protection Importaçã - registro MAPA 15816 (herbicida),2026-12-04,nicossulfurom
@@ -3822,7 +3822,7 @@ Cookie,,12218,SC,8,Revista Cultivar - Ascenza Brasil Ltda - registro MAPA 12218 
 Coral,,25320,SC,8,Revista Cultivar - Proquimur Agro do Brasil Ltda.  - registro MAPA 25320 (herbicida),2026-12-04,sulfentrazona
 CoriscoBR,,00320,SC,8,Revista Cultivar - Ouro Fino Química S.A. - registro MAPA 00320 (herbicida),2026-12-04,sulfentrazona
 CoronelBR,,7913,SC,8,Revista Cultivar - Ouro Fino Química S.A. - registro MAPA 7913 (herbicida),2026-12-04,metribuzim
-Cortador 806 SL,,16817,SL,16,Revista Cultivar - AllierBrasil Agro Ltda. - registro MAPA 16817 (herbicida),2026-12-04,24-d
+Cortador 806 SL,Cortador,16817,SL,16,Revista Cultivar - AllierBrasil Agro Ltda. - registro MAPA 16817 (herbicida),2026-12-04,24-d
 Crater,,13108,SL,16,Revista Cultivar - UPL do Brasil Indústria e Comérc - registro MAPA 13108 (herbicida),2026-12-04,24-d+picloram
 Crescendo,,2009,EC,11,Revista Cultivar - UPL do Brasil Indústria e Comérc - registro MAPA 2009 (herbicida),2026-12-04,triclopir-butotílico
 Creta,,12618,ME,15,Revista Cultivar - Sumitomo Chemical Brasil Indústr - registro MAPA 12618 (herbicida),2026-12-04,fluroxipir-meptílico+picloram
@@ -4226,7 +4226,7 @@ Heda WG,,25223,WG,6,Revista Cultivar - Sharda do Brasil Comércio de Pro - regis
 Helmoquat,,02818,SL,16,Revista Cultivar - Helm do Brasil Mercantil - registro MAPA 02818 (herbicida),2026-12-04,dibrometo de diquate
 Freyr,,02818,SL,16,Revista Cultivar - Helm do Brasil Mercantil - registro MAPA 02818 (herbicida),2026-12-04,dibrometo de diquate
 Helva,,04023,EC,11,Revista Cultivar - Helm do Brasil Mercantil - registro MAPA 04023 (herbicida),2026-12-04,s-metolacloro+sulfentrazona
-Herbimax 806 SL,,00821,SL,16,Revista Cultivar - Agroallianz S.A - registro MAPA 00821 (herbicida),2026-12-04,24-d
+Herbimax 806 SL,Herbimax,00821,SL,16,Revista Cultivar - Agroallianz S.A - registro MAPA 00821 (herbicida),2026-12-04,24-d
 Herbimix SC,,828705,SC,8,Revista Cultivar - Adama Brasil S.A - registro MAPA 828705 (herbicida),2026-12-04,atrazina+simazina
 Herbimix WG,,10607,WG,6,Revista Cultivar - Adama Brasil S.A - registro MAPA 10607 (herbicida),2026-12-04,atrazina+simazina
 Herbipak 500 BR,,1258405,SC,8,Revista Cultivar - Adama Brasil S.A - registro MAPA 1258405 (herbicida),2026-12-04,ametrina
@@ -4317,7 +4317,7 @@ Kelion 50 WG,,2511,WG,6,Revista Cultivar - Nichino do Brasil Agroquimicos L - re
 Kenzo 700 WG,,57025,WG,6,Revista Cultivar - Cropchem Ltda - registro MAPA 57025 (herbicida),2026-12-04,metribuzim
 Kicker,,11217,SC,8,Revista Cultivar - Sipcam Nichino Brasil S.A. - registro MAPA 11217 (herbicida),2026-12-04,sulfentrazona
 Kicker Sup,,11017,SC,8,Revista Cultivar - Sipcam Nichino Brasil S.A. - registro MAPA 11017 (herbicida),2026-12-04,sulfentrazona
-Krost 806 SL,,30417,SL,16,Revista Cultivar - Cropchem Ltda - registro MAPA 30417 (herbicida),2026-12-04,24-d
+Krost 806 SL,Krost,30417,SL,16,Revista Cultivar - Cropchem Ltda - registro MAPA 30417 (herbicida),2026-12-04,24-d
 Krugar 250 SL,,06220,SL,16,Revista Cultivar - Albaugh Agro Brasil Ltda - registro MAPA 06220 (herbicida),2026-12-04,fomesafem
 Kyojin,,15420,SC,8,Revista Cultivar - Iharabras S.A. Indústria Química - registro MAPA 15420 (herbicida),2026-12-04,piroxassulfona+flumioxazina
 Kyron 40 SC,,10013,SC,8,Revista Cultivar - Cropchem Ltda - registro MAPA 10013 (herbicida),2026-12-04,nicossulfurom
@@ -4868,8 +4868,8 @@ Verlon SL,,18707,SL,16,Revista Cultivar - Sumitomo Chemical Brasil Indústr - re
 Territory,,18707,SL,16,Revista Cultivar - Sumitomo Chemical Brasil Indústr - registro MAPA 18707 (herbicida),2026-12-04,24-d-trietanolamina+picloram
 Tundra,,13426,SC,8,Revista Cultivar - Ascenza Brasil Ltda - registro MAPA 13426 (herbicida),2026-12-04,flumioxazina
 Turuna,,14207,SL,16,Revista Cultivar - Globachem Proteção de Cultivos d - registro MAPA 14207 (herbicida),2026-12-04,24-d+picloram
-U 46 BR,,01803,SL,16,Revista Cultivar - Sumitomo Chemical Brasil Indústr - registro MAPA 01803 (herbicida),2026-12-04,24-d-dimetilamina
-U 46 Prime,,02704,SL,16,Revista Cultivar - Sumitomo Chemical Brasil Indústr - registro MAPA 02704 (herbicida),2026-12-04,24-d-dimetilamina
+U 46 BR,U46|U-46|U 46,01803,SL,16,Revista Cultivar - Sumitomo Chemical Brasil Indústr - registro MAPA 01803 (herbicida),2026-12-04,24-d-dimetilamina
+U 46 Prime,U46 Prime|U-46 Prime,02704,SL,16,Revista Cultivar - Sumitomo Chemical Brasil Indústr - registro MAPA 02704 (herbicida),2026-12-04,24-d-dimetilamina
 Ultimato SC,,602,SC,8,Revista Cultivar - Albaugh Agro Brasil Ltda - registro MAPA 602 (herbicida),2026-12-04,atrazina
 Unimark 480 SC,,37717,SC,8,Revista Cultivar - UPL do Brasil Indústria e Comérc - registro MAPA 37717 (herbicida),2026-12-04,metribuzim
 Unimark 700 WG,,9711,WG,6,Revista Cultivar - UPL do Brasil Indústria e Comérc - registro MAPA 9711 (herbicida),2026-12-04,metribuzim
@@ -5651,3 +5651,14 @@ X-Pand,,03924,SL,16,Revista Cultivar - Stoller do Brasil Ltda. - registro MAPA 0
 Cera Trap,,07426,SL,16,Revista Cultivar - Bio Controle - registro MAPA 07426 (semioquímico),2026-12-04,proteína hidrolisada de mucosa intestina de suínos
 Opera,,08601,SE,10,Revista Cultivar - BASF - registro MAPA 08601 (fungicida),2026-12-05,epoxiconazol+piraclostrobina
 "2,4 D Aminol 806","Aminol|Aminol 806|2,4 D Aminol|2,4-D Aminol|2,4-D Aminol 806|24D Aminol",195,SL,16,"Revista Cultivar/MAPA - Adama Brasil S.A. - Aminol 806, registro MAPA 195 (herbicida)",2026-12-06,24-d-dimetilamina
+"2,4-D Nortox",,03009,SL,16,Revista Cultivar/MAPA - Nortox S.A. - registro MAPA 03009 (herbicida),2026-12-06,24-d
+DMA 806 BR,,2108604,SL,16,Revista Cultivar/MAPA - CTVA Proteção de Cultivos Ltda - registro MAPA 2108604 (herbicida),2026-12-06,24-d-dimetilamina
+"2,4-D Copalliance",,1228803,SL,16,Revista Cultivar/MAPA - Copalliance S.A. - registro MAPA 1228803 (herbicida),2026-12-06,24-d-dimetilamina
+Campeon,,16607,SL,16,Revista Cultivar/MAPA - Globachem Proteção de Cultivos do Brasil Ltda - registro MAPA 16607 (herbicida),2026-12-06,24-d-dimetilamina
+Dez,,5009,SL,16,Revista Cultivar/MAPA - UPL do Brasil Indústria e Comércio de Insumos - registro MAPA 5009 (herbicida),2026-12-06,24-d
+Grant,,0315,SL,16,Revista Cultivar/MAPA - Agriconnection Importadora e Exportadora de I - registro MAPA 0315 (herbicida),2026-12-06,24-d
+Herbi D-480,Herbi D 480,1358490,SL,16,Revista Cultivar/MAPA - Adama Brasil S.A.- Londrina/PR - registro MAPA 1358490 (herbicida),2026-12-06,24-d-dimetilamina
+Mirant,,6908,SL,16,Revista Cultivar/MAPA - Iharabras S.A. Indústria Químicas - registro MAPA 6908 (herbicida),2026-12-06,24-d
+Troller,,24218,SL,16,Revista Cultivar/MAPA - Yonon Brasil Defensivos Agricolas Ltda - registro MAPA 24218 (herbicida),2026-12-06,24-d
+"2,4-D 806 RN",,1215,SL,16,Revista Cultivar/MAPA - Rainbow Defensivos Agrícolas Ltda.- Porto Ale - registro MAPA 1215 (herbicida),2026-12-06,24-d-dimetilamina
+"2,4-D CHD'S","2,4-D CHDS",11708,SL,16,Revista Cultivar/MAPA - CHDS do Brasil Comércio de Insumos Agrícolas  - registro MAPA 11708 (herbicida),2026-12-06,24-d

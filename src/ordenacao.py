@@ -247,7 +247,7 @@ def _fonetico(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg
     if base_sem_soltas and len(base_sem_soltas) != len(base):
         variantes.append(("".join(_fon(t) for t in base_sem_soltas), "".join(base_sem_soltas)))
     for v, cru in list(variantes):
-        sufixo = next((sg for sg in _SIGLAS_NOME if v.endswith(_fon(sg)) and len(v) - len(_fon(sg)) >= 5), None)
+        sufixo = next((sg for sg in _SIGLAS_NOME if v.endswith(_fon(sg)) and len(v) - len(_fon(sg)) >= 6), None)
         if sufixo:
             variantes.append((v[: -len(_fon(sufixo))], cru[: -len(sufixo)]))  # sigla colada no fim ('elatusarcsc')
     perto: list[tuple[int, dict, str, str, bool]] = []  # (distancia no som, linha, letras do cadastro, letras digitadas, é o nome e não apelido)
