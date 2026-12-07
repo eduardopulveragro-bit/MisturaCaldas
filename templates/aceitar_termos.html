@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FieldMix — Termos de Uso</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; min-height: 100vh; padding: 24px 14px; }
+    .card { background: white; border-radius: 10px; padding: 36px 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); width: 100%; max-width: 560px; margin: 0 auto; }
+    .logo-wrap { text-align: center; margin-bottom: 18px; } .logo-wrap img { height: 78px; }
+    h1 { font-size: 21px; color: #10315A; margin-bottom: 6px; text-align: center; font-weight: 700; }
+    p.sub { font-size: 13px; color: #777; text-align: center; margin-bottom: 22px; }
+    .btn { display: block; width: 100%; background: #267A25; color: white; border: none; border-radius: 6px; padding: 12px; font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; }
+    .btn:hover { background: #1e6020; }
+    .erro { background: #fce4e4; color: #C62828; border-radius: 6px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
+    .aviso { background: #FFF8E1; color: #5D4000; border-left: 4px solid #F9A825; border-radius: 6px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
+    a { color: #10315A; }
+    label.aceite { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: #444; line-height: 1.45; margin: 4px 0 18px; }
+    label.aceite input { margin-top: 3px; flex-shrink: 0; }
+</style></head><body><div class="card">
+  <div class="logo-wrap"><img src="/static/logo.png" alt="FieldMix"></div>
+  <h1>Antes de continuar</h1>
+  <p class="sub">Atualizamos os Termos de Uso e a Política de Privacidade. Leia e confirme para seguir usando o FieldMix.</p>
+  {% if erro %}<div class="erro">{{ erro }}</div>{% endif %}
+  <form method="POST">
+    <label class="aceite"><input type="checkbox" name="aceito_termos" required> Li e aceito os <a href="{{ url_for('termos') }}" target="_blank">Termos de Uso</a> e a <a href="{{ url_for('privacidade') }}" target="_blank">Política de Privacidade</a>.</label>
+    <button class="btn" type="submit">Aceitar e continuar</button>
+  </form>
+</div></body></html>

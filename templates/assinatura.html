@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FieldMix — Assinatura</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; min-height: 100vh; padding: 24px 14px; }
+    .card { background: white; border-radius: 10px; padding: 36px 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); width: 100%; max-width: 560px; margin: 0 auto; }
+    .logo-wrap { text-align: center; margin-bottom: 18px; } .logo-wrap img { height: 78px; }
+    h1 { font-size: 21px; color: #10315A; margin-bottom: 6px; text-align: center; font-weight: 700; }
+    p.sub { font-size: 13px; color: #777; text-align: center; margin-bottom: 22px; }
+    .btn { display: block; width: 100%; background: #267A25; color: white; border: none; border-radius: 6px; padding: 12px; font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; }
+    .btn:hover { background: #1e6020; }
+    .erro { background: #fce4e4; color: #C62828; border-radius: 6px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
+    .aviso { background: #FFF8E1; color: #5D4000; border-left: 4px solid #F9A825; border-radius: 6px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
+    a { color: #10315A; }
+    .planos { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+    .plano { flex: 1 1 200px; border: 2px solid #dfe7ef; border-radius: 10px; padding: 20px 16px; text-align: center; }
+    .plano h2 { font-size: 16px; color: #10315A; margin-bottom: 8px; }
+    .plano .preco { font-size: 22px; font-weight: 700; color: #267A25; }
+    .plano .periodo { font-size: 12px; color: #888; margin: 2px 0 14px; }
+    .lista { font-size: 13px; color: #555; line-height: 1.7; margin: 0 0 20px 18px; }
+    .rodape { font-size: 12px; color: #888; text-align: center; margin-top: 18px; line-height: 1.6; }
+</style></head><body><div class="card">
+  <div class="logo-wrap"><img src="/static/logo.png" alt="FieldMix"></div>
+  <h1>Escolha seu plano</h1>
+  <p class="sub">Para usar o FieldMix é preciso uma assinatura ativa.</p>
+  {% if ativa %}<div class="aviso" style="background:#E8F5E9;border-color:#267A25;color:#1B5E20">Sua assinatura está ativa. <a href="{{ url_for('index') }}">Ir para o app</a></div>{% endif %}
+  {% if aviso == 'em_breve' %}<div class="aviso">O pagamento online ainda está sendo liberado.{% if empresa.whatsapp %} Para ativar seu acesso agora, fale com a gente: {{ empresa.whatsapp }}.{% else %} Para ativar seu acesso agora, fale com o suporte.{% endif %}</div>{% endif %}
+  <ul class="lista">
+    <li>Ordem de mistura na calda com alertas de incompatibilidade</li>
+    <li>Histórico por fazenda e talhão, PDF para o operador</li>
+    <li>Busca em milhares de produtos registrados</li>
+  </ul>
+  <form method="POST" action="{{ url_for('assinatura_iniciar') }}">
+    <div class="planos">
+      {% for p in planos %}
+      <div class="plano">
+        <h2>{{ p.nome }}</h2>
+        <div class="preco">{% if p.preco == 'a definir' %}—{% else %}R$ {{ p.preco }}{% endif %}</div>
+        <div class="periodo">{{ p.periodo }}</div>
+        <button class="btn" type="submit" name="plano" value="{{ p.id }}">Assinar {{ p.nome|lower }}</button>
+      </div>
+      {% endfor %}
+    </div>
+  </form>
+  <p class="rodape">Ao assinar você concorda com os <a href="{{ url_for('termos') }}" target="_blank">Termos de Uso</a> e a <a href="{{ url_for('privacidade') }}" target="_blank">Política de Privacidade</a>.<br><a href="{{ url_for('logout') }}">Sair</a></p>
+</div></body></html>

@@ -1,4 +1,5 @@
 """Flask app — interface web na porta 3002."""
+from datetime import datetime, timezone
 import json as _json
 import logging
 import os
@@ -17,6 +18,7 @@ from src.parser import extrair_itens
 from src.ordenacao import ordenar_itens
 from src.operacao import extrair_operacao, calcular_totais_tanque, soma_doses_sem_base
 from src.alertas_incompatibilidade import verificar_incompatibilidades
+from src import assinatura as assinatura_mod
 from src import clientes as clientes_mod
 from src import usuarios as usuarios_mod
 from src import historico as historico_mod
@@ -67,6 +69,9 @@ class User(UserMixin):
         self.admin = data.get("admin", False)
         self.tipo = data.get("tipo", "produtor")
         self.onboarding_completo = data.get("onboarding_completo", False)
+        self.termos_versao = data.get("termos_versao")
+        self.assinatura_status = data.get("assinatura_status")
+        self.assinatura_expira_em = data.get("assinatura_expira_em")
 
 
 @login_manager.user_loader
@@ -99,6 +104,33 @@ _SKIP_ONBOARDING = {
     "admin_usuarios", "admin_criar_usuario", "admin_toggle_usuario", "admin_excluir_usuario", "admin_historico",
     "admin_sugestoes", "admin_sugestoes_aprovar", "admin_sugestoes_rejeitar", "init_db_sugestoes",
 }
+
+
+_LIVRES_SEM_ASSINATURA = {
+    "login", "logout", "cadastro", "setup", "static", "favicon", "webhook", "webhook_pagamento",
+    "termos", "privacidade", "assinatura", "assinatura_iniciar", "aceitar_termos",
+    "init_db", "migrate_db", "migrate_db_historico", "init_db_historico", "init_db_sugestoes",
+}
+
+
+@app.before_request
+def verificar_assinatura():
+    """Com PAGAMENTO_ATIVO ligado: termos em dia e assinatura vigente, senão vai para a tela certa. Desligado, não faz nada."""
+    if not assinatura_mod.pagamento_ativo() or not request.endpoint:
+        return None
+    ep = request.endpoint
+    if ep in _LIVRES_SEM_ASSINATURA or ep.startswith("static") or not current_user.is_authenticated:
+        return None
+    usuario = vars(current_user)
+    if current_user.admin:
+        return None
+    if not assinatura_mod.termos_em_dia(usuario):
+        return redirect(url_for("aceitar_termos"))
+    if not assinatura_mod.tem_acesso(usuario):
+        if request.is_json or request.headers.get("X-Requested-With") == "XMLHttpRequest" or request.path.startswith("/api/"):
+            return jsonify({"erro": "Assinatura necessária.", "redirect": "/assinatura"}), 402
+        return redirect(url_for("assinatura"))
+    return None
 
 
 @app.before_request
@@ -134,6 +166,11 @@ def login():
         usuario = usuarios_mod.verificar_senha(email, senha)
         if usuario:
             login_user(User(usuario), remember=True)
+            if assinatura_mod.pagamento_ativo() and not usuario.get("admin"):
+                if not assinatura_mod.termos_em_dia(usuario):
+                    return redirect(url_for("aceitar_termos"))
+                if not assinatura_mod.tem_acesso(usuario):
+                    return redirect(url_for("assinatura"))
             return redirect(url_for("index"))
         erro = "Email ou senha incorretos."
     return render_template("login.html", erro=erro)
@@ -210,10 +247,19 @@ def cadastro():
             erro = "Preencha todos os campos."
         elif len(senha) < 6:
             erro = "Senha deve ter no mínimo 6 caracteres."
+        elif request.form.get("aceito_termos") != "on":
+            erro = "Para criar a conta é preciso aceitar os Termos de Uso e a Política de Privacidade."
         else:
             try:
-                u = usuarios_mod.criar(email, nome, senha, admin=False, telefone=telefone)
+                extras = {
+                    "termos_versao": assinatura_mod.TERMOS_VERSAO,
+                    "termos_aceitos_em": datetime.now(timezone.utc).isoformat(),
+                    **assinatura_mod.estado_inicial_cadastro(),
+                }
+                u = usuarios_mod.criar(email, nome, senha, admin=False, telefone=telefone, extras=extras)
                 login_user(User(u), remember=True)
+                if assinatura_mod.pagamento_ativo():
+                    return redirect(url_for("assinatura"))
                 return redirect(url_for("onboarding"))
             except Exception as e:
                 logger.exception("Erro ao criar usuário: %s", e)
@@ -246,6 +292,64 @@ def setup():
                 logger.exception("Erro ao criar primeiro admin: %s", e)
                 erro = "Erro ao criar usuário. Verifique as configurações do Supabase."
     return render_template("setup.html", erro=erro)
+
+
+# ── Termos, assinatura e pagamento (desligado por padrão: PAGAMENTO_ATIVO) ───
+
+@app.route("/termos")
+def termos():
+    return render_template("legal.html", titulo="Termos de Uso", conteudo="legal/termos.html",
+                           versao=assinatura_mod.TERMOS_VERSAO, empresa=assinatura_mod.dados_empresa())
+
+
+@app.route("/privacidade")
+def privacidade():
+    return render_template("legal.html", titulo="Política de Privacidade", conteudo="legal/privacidade.html",
+                           versao=assinatura_mod.TERMOS_VERSAO, empresa=assinatura_mod.dados_empresa())
+
+
+@app.route("/aceitar-termos", methods=["GET", "POST"])
+@login_required
+def aceitar_termos():
+    """Quem já tem conta e ainda não aceitou a versão atual dos termos (ou conta antiga)."""
+    erro = None
+    if request.method == "POST":
+        if request.form.get("aceito_termos") == "on":
+            usuarios_mod.atualizar(current_user.id, {
+                "termos_versao": assinatura_mod.TERMOS_VERSAO,
+                "termos_aceitos_em": datetime.now(timezone.utc).isoformat(),
+            })
+            current_user.termos_versao = assinatura_mod.TERMOS_VERSAO
+            return redirect(url_for("index"))
+        erro = "Para continuar é preciso aceitar os Termos de Uso e a Política de Privacidade."
+    return render_template("aceitar_termos.html", erro=erro)
+
+
+@app.route("/assinatura")
+@login_required
+def assinatura():
+    return render_template("assinatura.html", planos=assinatura_mod.PLANOS, empresa=assinatura_mod.dados_empresa(),
+                           status=getattr(current_user, "assinatura_status", None),
+                           ativa=assinatura_mod.tem_acesso(vars(current_user)),
+                           aviso=request.args.get("aviso"))
+
+
+@app.route("/assinatura/iniciar", methods=["POST"])
+@login_required
+def assinatura_iniciar():
+    plano = request.form.get("plano", "")
+    if plano not in {p["id"] for p in assinatura_mod.PLANOS}:
+        return redirect(url_for("assinatura"))
+    link = assinatura_mod.criar_checkout(vars(current_user), plano)
+    if link:
+        return redirect(link)
+    return redirect(url_for("assinatura", aviso="em_breve"))
+
+
+@app.route("/webhook/pagamento", methods=["POST"])
+def webhook_pagamento():
+    """Receberá o aviso do provedor de pagamento (assinatura paga, cancelada, atrasada). Ainda sem provedor."""
+    return jsonify({"erro": "Pagamento ainda não configurado."}), 501
 
 
 # ── Onboarding ───────────────────────────────────────────────────────────────

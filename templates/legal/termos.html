@@ -1,0 +1,41 @@
+<h2>1. Aceitação</h2>
+<p>Estes Termos regulam o uso do FieldMix, assistente de ordem de mistura na calda oferecido por {{ empresa.nome }}{% if empresa.cnpj %} (CNPJ {{ empresa.cnpj }}){% endif %}. Ao criar a conta e usar o serviço, você declara que leu e concorda com estes Termos e com a <a href="{{ url_for('privacidade') }}">Política de Privacidade</a>.</p>
+
+<h2>2. O que o FieldMix faz</h2>
+<p>O FieldMix sugere a ordem de adição de produtos no tanque de pulverização com base na formulação de cada produto e em regras de boas práticas, calcula doses por hectare e por tanque e gera um resumo em PDF. Os dados dos produtos vêm de fontes públicas (como o sistema Agrofit do MAPA, bulas e cadastros de órgãos estaduais) e podem conter erros, omissões ou ficar desatualizados.</p>
+
+<h2>3. Ferramenta de apoio, não substitui a bula nem o agrônomo</h2>
+<ul>
+  <li>As sugestões do FieldMix são <strong>informativas</strong>. Elas não substituem a bula, o rótulo, a receita agronômica nem a orientação de um engenheiro agrônomo.</li>
+  <li>Antes de misturar produtos, confira a bula de cada um, a compatibilidade entre eles e, quando houver dúvida, faça o teste de jarra.</li>
+  <li>A decisão final sobre o que aplicar, em que dose e em que ordem é sempre de quem realiza ou responde pela aplicação.</li>
+  <li>Quando um nome de produto é interpretado pelo sistema (por exemplo, por erro de digitação), confira se o produto indicado é mesmo o que você pretendia usar.</li>
+</ul>
+
+<h2>4. Cadastro e conta</h2>
+<p>Você deve informar dados verdadeiros e mantê-los atualizados. A conta é pessoal: guarde sua senha e não a compartilhe. Você é responsável pelas atividades feitas na sua conta. Podemos suspender contas usadas de forma indevida ou que violem estes Termos.</p>
+
+<h2>5. Planos, pagamento e cancelamento</h2>
+<ul>
+  <li>O acesso ao FieldMix pode depender de assinatura paga. Os planos, valores e a periodicidade são informados antes da contratação.</li>
+  <li>A assinatura é renovada automaticamente ao fim de cada período, até que seja cancelada.</li>
+  <li>Você pode cancelar a qualquer momento; o acesso continua até o fim do período já pago.</li>
+  <li>Nas contratações feitas pela internet, vale o direito de arrependimento previsto no Código de Defesa do Consumidor, no prazo de 7 dias contados da contratação.</li>
+  <li>O pagamento é processado por provedor especializado; não armazenamos dados completos de cartão.</li>
+</ul>
+
+<h2>6. Uso adequado</h2>
+<p>É proibido usar o FieldMix para fins ilegais, tentar acessar áreas ou dados de outros usuários, copiar o cadastro de produtos em massa, sobrecarregar o serviço ou inserir dados pessoais de terceiros no campo de mensagem.</p>
+
+<h2>7. Propriedade intelectual</h2>
+<p>O software, a marca, o layout e a organização do cadastro de produtos pertencem a {{ empresa.nome }}. Seus dados (fazendas, talhões e caldas) continuam sendo seus.</p>
+
+<h2>8. Limitação de responsabilidade</h2>
+<p>O FieldMix é fornecido no estado em que se encontra. Na extensão permitida pela lei, {{ empresa.nome }} não responde por perdas de lavoura, incompatibilidades na calda, aplicações em desacordo com a bula ou a legislação, nem por indisponibilidade temporária do serviço. Nada nestes Termos limita direitos que a lei garante ao consumidor.</p>
+
+<h2>9. Mudanças nos Termos</h2>
+<p>Podemos atualizar estes Termos. Quando a mudança for relevante, pediremos que você aceite a nova versão para continuar usando o serviço. A versão em vigor aparece no topo desta página.</p>
+
+<h2>10. Contato e foro</h2>
+<p>Dúvidas, pedidos de cancelamento ou reclamações:{% if empresa.email %} {{ empresa.email }}{% endif %}{% if empresa.whatsapp %} · WhatsApp {{ empresa.whatsapp }}{% endif %}{% if not empresa.email and not empresa.whatsapp %} pelos canais de suporte do aplicativo{% endif %}.
+Fica eleito o foro do domicílio do consumidor{% if empresa.cidade %}; para os demais casos, o foro da comarca de {{ empresa.cidade }}{% endif %}.</p>

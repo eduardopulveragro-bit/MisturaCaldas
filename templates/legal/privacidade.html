@@ -1,0 +1,43 @@
+<p>Esta Política explica como {{ empresa.nome }}{% if empresa.cnpj %} (CNPJ {{ empresa.cnpj }}){% endif %} trata os dados pessoais de quem usa o FieldMix, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018, LGPD).</p>
+
+<h2>1. Dados que coletamos</h2>
+<ul>
+  <li><strong>Cadastro:</strong> nome, e-mail, telefone/WhatsApp e senha (guardada apenas de forma criptografada, nunca em texto).</li>
+  <li><strong>Uso do serviço:</strong> caldas geradas, produtos e doses informados, fazendas e talhões que você cadastra, tipo de usuário e equipamentos informados no início.</li>
+  <li><strong>Assinatura:</strong> plano contratado, status e datas; os dados de pagamento ficam com o provedor de pagamento.</li>
+  <li><strong>Aceite dos termos:</strong> versão aceita e data e hora do aceite.</li>
+  <li><strong>Dados técnicos:</strong> informações de acesso e erros, usadas para segurança e para manter o serviço funcionando.</li>
+</ul>
+
+<h2>2. Para que usamos</h2>
+<ul>
+  <li>Criar e manter sua conta e prestar o serviço (execução do contrato).</li>
+  <li>Gerar a ordem de mistura, o histórico por fazenda e o PDF.</li>
+  <li>Cobrar a assinatura e emitir comprovantes.</li>
+  <li>Melhorar o cadastro de produtos e corrigir erros do sistema (legítimo interesse).</li>
+  <li>Cumprir obrigações legais e proteger o serviço contra fraude e abuso.</li>
+</ul>
+
+<h2>3. Com quem compartilhamos</h2>
+<p>Não vendemos seus dados. Usamos prestadores que tratam dados em nosso nome, como hospedagem do aplicativo e do banco de dados, o provedor de pagamento e o serviço de inteligência artificial usado para ler as mensagens com os produtos da calda. <strong>O texto que você digita no campo de mensagem é enviado a esse serviço apenas para identificar produtos e doses</strong>; por isso, não escreva nomes de pessoas, telefones ou CPF nesse campo. Também podemos compartilhar dados quando a lei ou uma ordem de autoridade exigir.</p>
+
+<h2>4. Por quanto tempo guardamos</h2>
+<p>Mantemos os dados enquanto a conta existir e pelo tempo necessário para cumprir obrigações legais, resolver disputas e prevenir fraude. Ao excluir a conta, apagamos ou anonimizamos os dados, salvo o que a lei nos obrigue a guardar.</p>
+
+<h2>5. Seus direitos</h2>
+<p>Você pode, a qualquer momento, pedir confirmação de que tratamos seus dados, acesso, correção, anonimização, portabilidade, informação sobre compartilhamento, exclusão dos dados tratados com base em consentimento e revogação do consentimento. Para exercer esses direitos, fale conosco pelos canais abaixo.</p>
+
+<h2>6. Segurança</h2>
+<p>Usamos conexão criptografada, senhas protegidas por criptografia e acesso restrito aos dados. Nenhum sistema é totalmente imune a falhas; se houver um incidente que possa afetar você, avisaremos nos termos da lei.</p>
+
+<h2>7. Cookies</h2>
+<p>Usamos apenas cookies necessários ao funcionamento, como o que mantém você conectado ("lembrar de mim"). Não usamos cookies de publicidade.</p>
+
+<h2>8. Menores de idade</h2>
+<p>O FieldMix é voltado a profissionais e produtores rurais maiores de 18 anos.</p>
+
+<h2>9. Mudanças nesta Política</h2>
+<p>Podemos atualizar esta Política; a versão em vigor aparece no topo da página, e mudanças relevantes serão comunicadas.</p>
+
+<h2>10. Contato</h2>
+<p>Para dúvidas e pedidos sobre seus dados:{% if empresa.email %} {{ empresa.email }}{% endif %}{% if empresa.whatsapp %} · WhatsApp {{ empresa.whatsapp }}{% endif %}{% if not empresa.email and not empresa.whatsapp %} pelos canais de suporte do aplicativo{% endif %}.</p>

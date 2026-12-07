@@ -18,6 +18,9 @@
     .btn { width: 100%; background: #267A25; color: white; border: none; border-radius: 6px; padding: 12px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 4px; }
     .btn:hover { background: #1e6020; }
     .erro { background: #fce4e4; color: #C62828; border-radius: 6px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
+    label.aceite { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; font-weight: 400; color: #555; line-height: 1.4; margin: 2px 0 14px; }
+    label.aceite input { width: auto; margin: 3px 0 0; flex-shrink: 0; }
+    label.aceite a { color: #10315A; font-weight: 600; }
     .link-login { text-align: center; margin-top: 20px; font-size: 13px; color: #777; }
     .link-login a { color: #10315A; font-weight: 600; text-decoration: none; }
     .link-login a:hover { text-decoration: underline; }
@@ -40,6 +43,7 @@
       <input type="tel" name="telefone" placeholder="(xx) 9xxxx-xxxx">
       <label>Senha (mínimo 6 caracteres)</label>
       <input type="password" name="senha" required minlength="6">
+      <label class="aceite"><input type="checkbox" name="aceito_termos" required> Li e aceito os <a href="{{ url_for('termos') }}" target="_blank">Termos de Uso</a> e a <a href="{{ url_for('privacidade') }}" target="_blank">Política de Privacidade</a>.</label>
       <button class="btn" type="submit">Criar conta e entrar</button>
     </form>
     <div class="link-login">Já tem conta? <a href="{{ url_for('login') }}">Entrar</a></div>

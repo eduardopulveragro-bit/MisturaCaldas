@@ -72,7 +72,7 @@ def contar() -> int:
         return len(r.json())
 
 
-def criar(email: str, nome: str, senha: str, admin: bool = False, telefone: str = "") -> dict:
+def criar(email: str, nome: str, senha: str, admin: bool = False, telefone: str = "", extras: dict | None = None) -> dict:
     row = {
         "email": email.lower().strip(),
         "nome": nome.strip(),
@@ -82,18 +82,35 @@ def criar(email: str, nome: str, senha: str, admin: bool = False, telefone: str 
         "plano": "trial",
         "telefone": telefone.strip(),
     }
+    row.update(extras or {})
     r = requests.post(
         f"{_SUPA_URL}/rest/v1/usuarios",
         headers=_headers(), json=row, timeout=10,
     )
-    if not r.ok and r.status_code == 400 and "telefone" in r.text:
-        row.pop("telefone", None)
+    # colunas que o banco ainda não tem (falta rodar /migrate-db): cria a conta mesmo assim, sem elas
+    for _ in range(8):
+        if r.ok or r.status_code != 400:
+            break
+        faltando = [c for c in list(row) if c != "email" and c in r.text]
+        if not faltando:
+            break
+        for c in faltando:
+            row.pop(c, None)
         r = requests.post(
             f"{_SUPA_URL}/rest/v1/usuarios",
             headers=_headers(), json=row, timeout=10,
         )
     r.raise_for_status()
     return r.json()[0]
+
+
+def atualizar(user_id: str, campos: dict) -> bool:
+    """PATCH de campos soltos do usuário (aceite de termos, assinatura...)."""
+    r = requests.patch(
+        f"{_SUPA_URL}/rest/v1/usuarios?id=eq.{user_id}",
+        headers={**_headers(), "Prefer": "return=minimal"}, json=campos, timeout=10,
+    )
+    return r.ok
 
 
 def verificar_senha(email: str, senha: str) -> dict | None:
@@ -155,6 +172,9 @@ def migrar_tabela() -> dict:
         json={"query": sql},
         timeout=15,
     )
+    if r.status_code in (200, 201, 204):  # colunas de termos e assinatura
+        from src.assinatura import migrar_tabela as _migrar_assinatura
+        return _migrar_assinatura(_SUPA_URL, _headers())
     return {"status": r.status_code, "body": r.text}
 
 
