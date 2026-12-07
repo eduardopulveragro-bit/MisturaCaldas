@@ -316,7 +316,31 @@ def esqueci_senha():
     if current_user.is_authenticated:
         return redirect(url_for("index"))
     erro = None
-    if request.method == "POST":
+    por_email = senha_mod.email_configurado()
+    if request.method == "POST" and por_email:
+        # caminho principal: link de uso único enviado ao e-mail da conta; a resposta é a mesma exista a conta ou não
+        email = request.form.get("email", "").strip().lower()
+        ip = request.headers.get("x-forwarded-for", request.remote_addr or "").split(",")[0].strip()
+        if not email or "@" not in email:
+            erro = "Informe o e-mail da sua conta."
+        elif not (senha_mod.pode_pedir("email:" + email) and senha_mod.pode_pedir("ip:" + ip, limite=15)):
+            erro = "Muitos pedidos seguidos. Tente de novo em alguns minutos."
+        else:
+            try:
+                usuario = usuarios_mod.buscar_por_email(email)
+                if usuario and usuario.get("ativo", True):
+                    link = url_for("redefinir_senha", token=senha_mod.gerar_token(usuario, app.secret_key), _external=True)
+                    senha_mod.enviar_email(
+                        usuario["email"], "FieldMix — criar nova senha",
+                        f"Olá, {usuario.get('nome') or ''}!\n\nPara criar uma nova senha no FieldMix, abra o link abaixo "
+                        f"(vale por 1 hora e funciona uma única vez):\n\n{link}\n\n"
+                        "Se você não pediu isso, ignore este e-mail: sua senha continua a mesma.",
+                    )
+            except Exception as e:
+                logger.exception("esqueci-senha: %s", e)
+            return render_template("esqueci_senha.html", modo="enviado", erro=None, whatsapp=None)
+    elif request.method == "POST":
+        # enquanto o envio de e-mail não estiver configurado: confirma e-mail + telefone do cadastro
         email = request.form.get("email", "").strip().lower()
         telefone = request.form.get("telefone", "").strip()
         nova = request.form.get("senha", "")
@@ -341,7 +365,8 @@ def esqueci_senha():
                 return redirect(url_for("login", senha="ok"))
             erro = ("Não conseguimos confirmar os dados. Confira o e-mail e o telefone cadastrados. "
                     "Se não tiver telefone cadastrado ou não lembrar, fale com o suporte.")
-    return render_template("esqueci_senha.html", erro=erro, whatsapp=assinatura_mod.dados_empresa().get("whatsapp"))
+    return render_template("esqueci_senha.html", modo="email" if por_email else "telefone", erro=erro,
+                           whatsapp=assinatura_mod.dados_empresa().get("whatsapp"))
 
 
 @app.route("/redefinir-senha/<token>", methods=["GET", "POST"])

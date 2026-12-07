@@ -20,24 +20,38 @@
 </style></head><body><div class="card">
   <div class="logo-wrap"><img src="/static/logo.png" alt="FieldMix"></div>
   <h1>Esqueci minha senha</h1>
-  <p class="sub">Confirme o e-mail e o telefone/WhatsApp que você usou no cadastro e escolha uma nova senha.</p>
-  {% if erro %}<div class="erro">{{ erro }}{% if whatsapp %} WhatsApp do suporte: {{ whatsapp }}.{% endif %}</div>{% endif %}
-  <form method="POST">
-    <label for="email">E-mail</label>
-    <input type="email" id="email" name="email" required autofocus autocomplete="email" placeholder="seu@email.com" value="{{ request.form.get('email', '') }}">
-    <label for="telefone">Telefone / WhatsApp do cadastro</label>
-    <input type="tel" id="telefone" name="telefone" required inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="(55) 9 9999-9999" value="{{ request.form.get('telefone', '') }}">
-    <label for="senha">Nova senha (mínimo 6 caracteres)</label>
-    <input type="password" id="senha" name="senha" required minlength="6" autocomplete="new-password">
-    <label for="confirma">Repita a nova senha</label>
-    <input type="password" id="confirma" name="confirma" required minlength="6" autocomplete="new-password">
-    <button class="btn" type="submit">Salvar nova senha</button>
-  </form>
+  {% if modo == 'enviado' %}
+    <p class="sub">Verifique seu e-mail.</p>
+    <div class="ok">Se existir uma conta com esse e-mail, enviamos um link para criar a nova senha. Ele vale por 1 hora e só pode ser usado uma vez. Confira também a caixa de spam.</div>
+  {% elif modo == 'email' %}
+    <p class="sub">Informe o e-mail da sua conta e enviaremos um link para você criar uma nova senha.</p>
+    {% if erro %}<div class="erro">{{ erro }}</div>{% endif %}
+    <form method="POST">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" required autofocus autocomplete="email" placeholder="seu@email.com" value="{{ request.form.get('email', '') }}">
+      <button class="btn" type="submit">Enviar link</button>
+    </form>
+  {% else %}
+    <p class="sub">Confirme o e-mail e o telefone/WhatsApp que você usou no cadastro e escolha uma nova senha.</p>
+    {% if erro %}<div class="erro">{{ erro }}{% if whatsapp %} WhatsApp do suporte: {{ whatsapp }}.{% endif %}</div>{% endif %}
+    <form method="POST">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" required autofocus autocomplete="email" placeholder="seu@email.com" value="{{ request.form.get('email', '') }}">
+      <label for="telefone">Telefone / WhatsApp do cadastro</label>
+      <input type="tel" id="telefone" name="telefone" required inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="(55) 9 9999-9999" value="{{ request.form.get('telefone', '') }}">
+      <label for="senha">Nova senha (mínimo 6 caracteres)</label>
+      <input type="password" id="senha" name="senha" required minlength="6" autocomplete="new-password">
+      <label for="confirma">Repita a nova senha</label>
+      <input type="password" id="confirma" name="confirma" required minlength="6" autocomplete="new-password">
+      <button class="btn" type="submit">Salvar nova senha</button>
+    </form>
+  {% endif %}
   <div class="voltar"><a href="{{ url_for('login') }}">&larr; Voltar para o login</a></div>
 </div>
 <script>
   (function () {
     var campo = document.getElementById('telefone');
+    if (!campo) return;
     function formatar(v) {
       var d = v.replace(/\D/g, '');
       if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);

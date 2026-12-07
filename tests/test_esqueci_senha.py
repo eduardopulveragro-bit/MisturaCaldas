@@ -22,7 +22,7 @@ def ctx(monkeypatch):
 
     monkeypatch.setattr(A.usuarios_mod, "atualizar_senha", atualizar_senha)
     monkeypatch.setattr(A.senha_mod, "enviar_email", lambda para, assunto, texto: enviados.append((para, texto)) or True)
-    monkeypatch.setattr(A.senha_mod, "email_configurado", lambda: True)
+    monkeypatch.setattr(A.senha_mod, "email_configurado", lambda: False)
     rs._tentativas.clear()
     c = A.app.test_client()
     c.enviados, c.estado = enviados, estado
@@ -38,6 +38,25 @@ def _token_do_email(c):
 def test_login_tem_link_esqueci_a_senha(ctx):
     html = ctx.get("/login").get_data(as_text=True)
     assert "Esqueci minha senha" in html and "/esqueci-senha" in html
+
+
+def test_com_smtp_envia_link_por_email_e_responde_igual_exista_ou_nao(ctx, monkeypatch):
+    monkeypatch.setattr(A.senha_mod, "email_configurado", lambda: True)
+    enviados = []
+    monkeypatch.setattr(A.senha_mod, "enviar_email", lambda para, assunto, texto: enviados.append((para, texto)) or True)
+    a = ctx.post("/esqueci-senha", data={"email": "ana@a.com"}).get_data(as_text=True)
+    b = ctx.post("/esqueci-senha", data={"email": "ninguem@x.com"}).get_data(as_text=True)
+    assert "Se existir uma conta" in a and "Se existir uma conta" in b
+    assert len(enviados) == 1 and enviados[0][0] == "ana@a.com"
+    token = enviados[0][1].split("/redefinir-senha/")[1].split()[0]
+    r = ctx.post(f"/redefinir-senha/{token}", data={"senha": "nova123", "confirma": "nova123"})
+    assert r.status_code == 302 and check_password_hash(ctx.estado["u"]["password_hash"], "nova123")
+    assert ctx.get(f"/redefinir-senha/{token}").status_code == 400
+
+
+def test_sem_smtp_mostra_o_formulario_de_telefone(ctx):
+    html = ctx.get("/esqueci-senha").get_data(as_text=True)
+    assert "Telefone / WhatsApp do cadastro" in html
 
 
 def test_trocar_senha_com_email_e_telefone_do_cadastro(ctx):
