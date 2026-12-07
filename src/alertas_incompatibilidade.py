@@ -47,7 +47,6 @@ def verificar_incompatibilidades(itens: list[dict], vazao_L_ha: float | None) ->
 
     mancozeb_items = [it for it in itens if _eh_mancozeb(it)]
     glif_items = [it for it in itens if _eh_glifosato(it)]
-    d24_items = [it for it in itens if _eh_24d(it)]
     fomes_items = [it for it in itens if _eh_fomesafen(it)]
     glif_wg_items = [it for it in glif_items if (it.get("formulacao") or "").upper() == "WG"]
 
@@ -62,19 +61,6 @@ def verificar_incompatibilidades(itens: list[dict], vazao_L_ha: float | None) ->
         })
 
     if not mancozeb_items or not glif_items:
-        # Vazão baixa só alerta quando glifosato SL está junto com 2,4-D
-        if glif_items and d24_items and vazao_L_ha and vazao_L_ha <= 50:
-            glif = glif_items[0]
-            form = (glif.get("formulacao") or "").upper()
-            if form == "SL":
-                alertas.append({
-                    "nivel": "medio",
-                    "mensagem": (
-                        f"VAZÃO BAIXA ({vazao_L_ha:.0f} L/ha): com Glifosato líquido (SL) "
-                        "em baixo volume aumenta o risco de precipitação. "
-                        "Confirme com o agrônomo."
-                    ),
-                })
         return alertas
 
     for mc in mancozeb_items:
@@ -99,17 +85,6 @@ def verificar_incompatibilidades(itens: list[dict], vazao_L_ha: float | None) ->
                     "mensagem": (
                         f"ATENÇÃO: {mc['produto']} + {glif['produto']} (SL líquido) — "
                         "risco de incompatibilidade. Confirme com o agrônomo."
-                    ),
-                })
-
-            # Agrava com baixa vazão
-            if vazao_L_ha and vazao_L_ha <= 50 and form_glif == "SL":
-                alertas.append({
-                    "nivel": "alto",
-                    "mensagem": (
-                        f"VAZÃO BAIXA ({vazao_L_ha:.0f} L/ha): aumenta o risco de "
-                        f"precipitação de {mc['produto']} com Glifosato líquido. "
-                        "Considere aumentar o volume de calda. Confirme com o agrônomo."
                     ),
                 })
 

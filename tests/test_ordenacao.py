@@ -183,6 +183,6 @@ def test_alertas_reconhecem_marca_comercial_pelo_principio_ativo(monkeypatch):
         return verificar_incompatibilidades(ordenar_itens(itens), vazao)
 
     assert any("Rumo" in a["mensagem"] for a in alertas(["Rumo", "Roundup Original Mais"]))
-    assert any("VAZÃO BAIXA" in a["mensagem"] for a in alertas(["Decorum", "Roundup Transorb R"], 40))
-    assert alertas(["Decorum", "Roundup Transorb R"], 100) == []
+    assert alertas(["Decorum", "Roundup Transorb R"], 40) == []  # alerta de vazão baixa foi retirado
+    assert not any("VAZÃO" in a["mensagem"] for a in alertas(["Rumo", "Roundup Original Mais"], 40))
     assert any(a["nivel"] == "alto" for a in alertas(["Unizeb Gold", "Zafera"]))
