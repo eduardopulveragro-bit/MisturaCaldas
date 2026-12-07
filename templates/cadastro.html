@@ -40,7 +40,7 @@
       <label>Email</label>
       <input type="email" name="email" required placeholder="seu@email.com">
       <label>Telefone / WhatsApp</label>
-      <input type="tel" name="telefone" placeholder="(xx) 9xxxx-xxxx">
+      <input type="tel" name="telefone" id="telefone" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="(55) 9 9999-9999">
       <label>Senha (mínimo 6 caracteres)</label>
       <input type="password" name="senha" required minlength="6">
       <label class="aceite"><input type="checkbox" name="aceito_termos" required> Li e aceito os <a href="{{ url_for('termos') }}" target="_blank">Termos de Uso</a> e a <a href="{{ url_for('privacidade') }}" target="_blank">Política de Privacidade</a>.</label>
@@ -48,5 +48,44 @@
     </form>
     <div class="link-login">Já tem conta? <a href="{{ url_for('login') }}">Entrar</a></div>
   </div>
+  <script>
+    // Máscara do telefone: (55) 9 9999-9999 (celular) ou (55) 9999-9999 (fixo)
+    (function () {
+      var campo = document.getElementById('telefone');
+      function formatar(valor) {
+        var d = valor.replace(/\D/g, '');
+        if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);   // colou com +55
+        d = d.slice(0, 11);
+        if (!d) return '';
+        var out = '(' + d.slice(0, 2);
+        if (d.length < 2) return out;
+        out += ') ';
+        var resto = d.slice(2);
+        if (resto.charAt(0) === '9') {          // celular: 9 9999-9999
+          out += resto.slice(0, 1);
+          if (resto.length > 1) out += ' ' + resto.slice(1, 5);
+          if (resto.length > 5) out += '-' + resto.slice(5, 9);
+        } else {                                // fixo: 9999-9999
+          out += resto.slice(0, 4);
+          if (resto.length > 4) out += '-' + resto.slice(4, 8);
+        }
+        return out;
+      }
+      campo.addEventListener('input', function () {
+        var apagando = campo.dataset.apagando === '1';
+        var f = formatar(campo.value);
+        // ao apagar, não deixa o "(" ou o ") " travarem o campo
+        campo.value = apagando && /[\s\-\(]$/.test(f) ? f.replace(/[\s\-\(\)]+$/, '') : f;
+        campo.dataset.apagando = '0';
+      });
+      campo.addEventListener('keydown', function (e) { campo.dataset.apagando = (e.key === 'Backspace' || e.key === 'Delete') ? '1' : '0'; });
+      campo.form.addEventListener('submit', function (e) {
+        var d = campo.value.replace(/\D/g, '');
+        if (d && d.length < 10) { e.preventDefault(); campo.setCustomValidity('Telefone incompleto'); campo.reportValidity(); }
+        else campo.setCustomValidity('');
+      });
+      campo.addEventListener('input', function () { campo.setCustomValidity(''); });
+    })();
+  </script>
 </body>
 </html>
