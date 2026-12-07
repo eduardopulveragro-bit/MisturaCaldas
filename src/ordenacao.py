@@ -121,7 +121,8 @@ def _conflita(p: dict, unidade: str | None, formulacao_msg: str | None) -> bool:
     """O produto achado contradiz a sigla escrita na mensagem ou a unidade da dose?"""
     form = (p.get("formulacao") or "").upper()
     sigla = (formulacao_msg or "").strip().upper()
-    if sigla.lower() in _SIGLAS_NOME and form and sigla != form:
+    # "Nitrato de Calcio SL": a sigla escrita não contradiz categorias (fertilizante, bio, óleo, adjuvante)
+    if sigla.lower() in _SIGLAS_NOME and form in _FORMULACAO_PARA_POSICAO and sigla != form:
         return True
     u = (unidade or "").lower()
     if u in ("kg", "g", "gr") and form in _FORM_LIQUIDA:
@@ -250,7 +251,7 @@ def _fonetico(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg
         sufixo = next((sg for sg in _SIGLAS_NOME if v.endswith(_fon(sg)) and len(v) - len(_fon(sg)) >= 6), None)
         if sufixo:
             variantes.append((v[: -len(_fon(sufixo))], cru[: -len(sufixo)]))  # sigla colada no fim ('elatusarcsc')
-    perto: list[tuple[int, dict, str, str, bool]] = []  # (distancia no som, linha, letras do cadastro, letras digitadas, é o nome e não apelido)
+    perto: list[tuple[int, dict, str, str, bool, bool]] = []  # (distancia no som, linha, letras do cadastro, letras digitadas, é o nome e não apelido)
     for q, cru_q in variantes:
         L = len(q)
         if L < 4:
@@ -267,15 +268,16 @@ def _fonetico(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg
                 continue
             d = 0 if k == q else _distancia(q, k)
             if d <= tol:
-                perto.append((d, p, base_c, cru_q, eh_nome))
+                perto.append((d, p, base_c, cru_q, eh_nome, bool(nums and cn and set(nums) <= set(cn))))
     if not perto:
         return None
     melhor = min(d for d, *_ in perto)
     bases_perto: set[str] = set()
     por_linha: dict[int, tuple[float, dict]] = {}  # uma entrada por produto, com a melhor semelhança de letras
-    for d, p, base_c, cru_q, eh_nome in perto:
+    for d, p, base_c, cru_q, eh_nome, num_ok in perto:
         if d == melhor:
-            r = SequenceMatcher(None, cru_q, base_c.replace(" ", "")).ratio() + (0.08 if eh_nome else 0.0)  # nome pesa mais que apelido
+            # nome pesa mais que apelido; o número digitado (720, 240...) pesa mais ainda
+            r = SequenceMatcher(None, cru_q, base_c.replace(" ", "")).ratio() + (0.08 if eh_nome else 0.0) + (0.12 if num_ok else 0.0)
             if id(p) not in por_linha or r > por_linha[id(p)][0]:
                 por_linha[id(p)] = (r, p)
             bases_perto.add(base_c)
@@ -284,7 +286,8 @@ def _fonetico(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg
     hint = _sigla_dica(chave, formulacao_msg)
     if len(bases_perto) == 1 and len(nomes) > 1 and recursivo and produtos:
         # mesma marca em versões diferentes ('Vertimec' x 'Vertimec 18 EC'): resolve como se o nome estivesse certo
-        r = buscar_produto(next(iter(bases_perto)), produtos, unidade, formulacao_msg, _colada=False)
+        pedido = " ".join([next(iter(bases_perto)), *nums] + ([hint.lower()] if hint else []))  # mantém número e sigla digitados
+        r = buscar_produto(pedido, produtos, unidade, formulacao_msg, _colada=False)
         if r:
             r = dict(r)
             r["_corrigido_para"] = r["nome"]
@@ -412,6 +415,8 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
     base = _tokens_base(chave)
     if base:
         pares = [(n, p) for n, p in cands if _tokens_base(n) == base]
+        so_nome = [(n, p) for n, p in pares if n == _chave_busca(p["nome"])]
+        pares = so_nome or pares  # a linha que TEM esse nome vale mais que a que só o tem como apelido
         digitados = {t for t in chave.split() if re.fullmatch(r"[\d,.%]+", t)}
         if digitados:  # "aldicarb 15" prefere a linha que tem o 15, não a do 150
             com_numero = [(n, p) for n, p in pares if digitados <= set(n.split())]
@@ -440,10 +445,17 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
         m = re.fullmatch(r"(.{4,}?)(sc|ec|wg|sl|wp|se|cs|od|sg|sp|ew|me|eo)", palavras[-1]) if palavras else None
         if m:
             sep = " ".join(palavras[:-1] + [m.group(1)])
-            r = buscar_produto(sep, produtos, unidade, m.group(2).upper(), _colada=False)
+            r = buscar_produto(sep + " " + m.group(2), produtos, unidade, m.group(2).upper(), _colada=False)  # 'cypressec' -> 'cypress ec'
+            if not (r and (r.get("formulacao") or "").upper() == m.group(2).upper()):
+                r = buscar_produto(sep, produtos, unidade, m.group(2).upper(), _colada=False)
             if r and (r.get("formulacao") or "").upper() == m.group(2).upper():
                 return r
 
+    colado = re.sub(r"(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])", " ", chave)  # 'maxapac250' -> 'maxapac 250'
+    if colado != chave and _colada:
+        r = buscar_produto(colado, produtos, unidade, formulacao_msg, _colada=False)
+        if r:
+            return r
     por_prefixo = _por_prefixo(chave, cands, unidade, formulacao_msg)
     por_som = _fonetico(chave, cands, unidade, formulacao_msg, produtos, _colada)
     if por_som is _AMBIGUO:
