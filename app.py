@@ -1,5 +1,6 @@
 """Flask app — interface web na porta 3002."""
 from datetime import datetime, timezone
+import re
 import json as _json
 import logging
 import os
@@ -298,38 +299,49 @@ def setup():
 
 # ── Esqueci a senha ──────────────────────────────────────────────────────────
 
+def _telefone_confere(guardado, digitado) -> bool:
+    """Compara só os números (ignora máscara, +55 e o 9 a mais do celular)."""
+    def norm(t):
+        d = re.sub(r"\D", "", str(t or ""))
+        return d[2:] if len(d) > 11 and d.startswith("55") else d
+    a, b = norm(guardado), norm(digitado)
+    if len(a) < 10 or len(b) < 10:
+        return False
+    return a == b or (a[:2] == b[:2] and a[-8:] == b[-8:])
+
+
 @app.route("/esqueci-senha", methods=["GET", "POST"])
 def esqueci_senha():
+    """Nova senha dentro do app: confirma e-mail + telefone/WhatsApp do cadastro e já troca a senha."""
     if current_user.is_authenticated:
         return redirect(url_for("index"))
-    enviado = False
     erro = None
-    indisponivel = not senha_mod.email_configurado()
-    if request.method == "POST" and not indisponivel:
+    if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
+        telefone = request.form.get("telefone", "").strip()
+        nova = request.form.get("senha", "")
+        confirma = request.form.get("confirma", "")
         ip = request.headers.get("x-forwarded-for", request.remote_addr or "").split(",")[0].strip()
-        if not email or "@" not in email:
-            erro = "Informe o e-mail da sua conta."
+        if not email or not telefone or not nova:
+            erro = "Preencha o e-mail, o telefone e a nova senha."
         elif not (senha_mod.pode_pedir("email:" + email) and senha_mod.pode_pedir("ip:" + ip, limite=15)):
-            erro = "Muitos pedidos seguidos. Tente de novo em alguns minutos."
+            erro = "Muitas tentativas seguidas. Tente de novo em alguns minutos."
+        elif len(nova) < 6:
+            erro = "A nova senha deve ter no mínimo 6 caracteres."
+        elif nova != confirma:
+            erro = "As senhas não são iguais."
         else:
-            # a resposta é sempre a mesma, exista o e-mail ou não (não revela quem tem conta)
+            usuario = None
             try:
                 usuario = usuarios_mod.buscar_por_email(email)
-                if usuario and usuario.get("ativo", True):
-                    token = senha_mod.gerar_token(usuario, app.secret_key)
-                    link = url_for("redefinir_senha", token=token, _external=True)
-                    senha_mod.enviar_email(
-                        usuario["email"], "FieldMix — redefinir sua senha",
-                        f"Olá, {usuario.get('nome') or ''}!\n\nPara criar uma nova senha no FieldMix, abra o link abaixo "
-                        f"(vale por 1 hora e funciona uma única vez):\n\n{link}\n\n"
-                        "Se você não pediu isso, ignore este e-mail: sua senha continua a mesma.",
-                    )
             except Exception as e:
                 logger.exception("esqueci-senha: %s", e)
-            enviado = True
-    return render_template("esqueci_senha.html", enviado=enviado, erro=erro, indisponivel=indisponivel,
-                           whatsapp=assinatura_mod.dados_empresa().get("whatsapp"))
+            if (usuario and usuario.get("ativo", True) and _telefone_confere(usuario.get("telefone"), telefone)
+                    and usuarios_mod.atualizar_senha(usuario["id"], nova)):
+                return redirect(url_for("login", senha="ok"))
+            erro = ("Não conseguimos confirmar os dados. Confira o e-mail e o telefone cadastrados. "
+                    "Se não tiver telefone cadastrado ou não lembrar, fale com o suporte.")
+    return render_template("esqueci_senha.html", erro=erro, whatsapp=assinatura_mod.dados_empresa().get("whatsapp"))
 
 
 @app.route("/redefinir-senha/<token>", methods=["GET", "POST"])

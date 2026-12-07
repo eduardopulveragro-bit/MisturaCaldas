@@ -20,18 +20,45 @@
 </style></head><body><div class="card">
   <div class="logo-wrap"><img src="/static/logo.png" alt="FieldMix"></div>
   <h1>Esqueci minha senha</h1>
-  <p class="sub">Informe o e-mail da sua conta e enviaremos um link para criar uma nova senha.</p>
-  {% if erro %}<div class="erro">{{ erro }}</div>{% endif %}
-  {% if indisponivel %}
-    <div class="aviso">O envio automático do link por e-mail ainda não está ativo.{% if whatsapp %} Para criar uma nova senha, fale com o suporte pelo WhatsApp {{ whatsapp }}.{% else %} Para criar uma nova senha, fale com o suporte.{% endif %}</div>
-  {% elif enviado %}
-    <div class="ok">Se existir uma conta com esse e-mail, enviamos o link para criar a nova senha. Ele vale por 1 hora. Confira também a caixa de spam.</div>
-  {% else %}
-    <form method="POST">
-      <label for="email">E-mail</label>
-      <input type="email" id="email" name="email" required autofocus autocomplete="email" placeholder="seu@email.com">
-      <button class="btn" type="submit">Enviar link</button>
-    </form>
-  {% endif %}
+  <p class="sub">Confirme o e-mail e o telefone/WhatsApp que você usou no cadastro e escolha uma nova senha.</p>
+  {% if erro %}<div class="erro">{{ erro }}{% if whatsapp %} WhatsApp do suporte: {{ whatsapp }}.{% endif %}</div>{% endif %}
+  <form method="POST">
+    <label for="email">E-mail</label>
+    <input type="email" id="email" name="email" required autofocus autocomplete="email" placeholder="seu@email.com" value="{{ request.form.get('email', '') }}">
+    <label for="telefone">Telefone / WhatsApp do cadastro</label>
+    <input type="tel" id="telefone" name="telefone" required inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="(55) 9 9999-9999" value="{{ request.form.get('telefone', '') }}">
+    <label for="senha">Nova senha (mínimo 6 caracteres)</label>
+    <input type="password" id="senha" name="senha" required minlength="6" autocomplete="new-password">
+    <label for="confirma">Repita a nova senha</label>
+    <input type="password" id="confirma" name="confirma" required minlength="6" autocomplete="new-password">
+    <button class="btn" type="submit">Salvar nova senha</button>
+  </form>
   <div class="voltar"><a href="{{ url_for('login') }}">&larr; Voltar para o login</a></div>
-</div></body></html>
+</div>
+<script>
+  (function () {
+    var campo = document.getElementById('telefone');
+    function formatar(v) {
+      var d = v.replace(/\D/g, '');
+      if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+      d = d.slice(0, 11);
+      if (!d) return '';
+      var out = '(' + d.slice(0, 2);
+      if (d.length < 2) return out;
+      out += ') ';
+      var r = d.slice(2);
+      if (r.charAt(0) === '9') { out += r.slice(0, 1); if (r.length > 1) out += ' ' + r.slice(1, 5); if (r.length > 5) out += '-' + r.slice(5, 9); }
+      else { out += r.slice(0, 4); if (r.length > 4) out += '-' + r.slice(4, 8); }
+      return out;
+    }
+    var apagando = false;
+    campo.addEventListener('keydown', function (e) { apagando = (e.key === 'Backspace' || e.key === 'Delete'); });
+    campo.addEventListener('input', function () {
+      var f = formatar(campo.value);
+      campo.value = apagando && /[\s\-\(]$/.test(f) ? f.replace(/[\s\-\(\)]+$/, '') : f;
+      apagando = false;
+    });
+    if (campo.value) campo.value = formatar(campo.value);
+  })();
+</script>
+</body></html>

@@ -40,16 +40,35 @@ def test_login_tem_link_esqueci_a_senha(ctx):
     assert "Esqueci minha senha" in html and "/esqueci-senha" in html
 
 
-def test_resposta_igual_para_email_existente_ou_nao(ctx):
-    a = ctx.post("/esqueci-senha", data={"email": "ana@a.com"}).get_data(as_text=True)
-    b = ctx.post("/esqueci-senha", data={"email": "ninguem@x.com"}).get_data(as_text=True)
-    assert "Se existir uma conta" in a and "Se existir uma conta" in b
-    assert len(ctx.enviados) == 1 and ctx.enviados[0][0] == "ana@a.com"
+def test_trocar_senha_com_email_e_telefone_do_cadastro(ctx):
+    ctx.estado["u"]["telefone"] = "(55) 9 9912-3456"
+    r = ctx.post("/esqueci-senha", data={"email": "ana@a.com", "telefone": "55999123456", "senha": "nova123", "confirma": "nova123"})
+    assert r.status_code == 302 and "senha=ok" in r.headers["Location"]
+    assert check_password_hash(ctx.estado["u"]["password_hash"], "nova123")
 
 
-def test_fluxo_completo_troca_a_senha_e_o_link_nao_vale_duas_vezes(ctx):
-    ctx.post("/esqueci-senha", data={"email": "ana@a.com"})
-    token = _token_do_email(ctx)
+def test_telefone_errado_ou_ausente_nao_troca(ctx):
+    ctx.estado["u"]["telefone"] = "(55) 9 9912-3456"
+    for dados in ({"email": "ana@a.com", "telefone": "(55) 9 0000-0000"}, {"email": "ninguem@x.com", "telefone": "55999123456"}):
+        r = ctx.post("/esqueci-senha", data={**dados, "senha": "nova123", "confirma": "nova123"})
+        assert r.status_code == 200 and "Não conseguimos confirmar" in r.get_data(as_text=True)
+    ctx.estado["u"]["telefone"] = ""  # conta sem telefone cadastrado
+    r = ctx.post("/esqueci-senha", data={"email": "ana@a.com", "telefone": "55999123456", "senha": "nova123", "confirma": "nova123"})
+    assert "Não conseguimos confirmar" in r.get_data(as_text=True)
+    assert check_password_hash(ctx.estado["u"]["password_hash"], "antiga1")
+
+
+def test_limite_de_tentativas_por_email(ctx):
+    ctx.estado["u"]["telefone"] = "(55) 9 9912-3456"
+    for _ in range(5):
+        ctx.post("/esqueci-senha", data={"email": "ana@a.com", "telefone": "5500000000000", "senha": "nova123", "confirma": "nova123"})
+    r = ctx.post("/esqueci-senha", data={"email": "ana@a.com", "telefone": "55999123456", "senha": "nova123", "confirma": "nova123"})
+    assert "Muitas tentativas" in r.get_data(as_text=True)
+    assert check_password_hash(ctx.estado["u"]["password_hash"], "antiga1")
+
+
+def test_link_do_admin_troca_a_senha_e_nao_vale_duas_vezes(ctx):
+    token = rs.gerar_token(ctx.estado["u"], A.app.secret_key)
     assert ctx.get(f"/redefinir-senha/{token}").status_code == 200
     r = ctx.post(f"/redefinir-senha/{token}", data={"senha": "nova123", "confirma": "nova123"})
     assert r.status_code == 302 and "senha=ok" in r.headers["Location"]
@@ -58,8 +77,7 @@ def test_fluxo_completo_troca_a_senha_e_o_link_nao_vale_duas_vezes(ctx):
 
 
 def test_senhas_diferentes_ou_curtas_nao_trocam(ctx):
-    ctx.post("/esqueci-senha", data={"email": "ana@a.com"})
-    token = _token_do_email(ctx)
+    token = rs.gerar_token(ctx.estado["u"], A.app.secret_key)
     r = ctx.post(f"/redefinir-senha/{token}", data={"senha": "nova123", "confirma": "outra"})
     assert r.status_code == 200 and "não são iguais" in r.get_data(as_text=True)
     r = ctx.post(f"/redefinir-senha/{token}", data={"senha": "123", "confirma": "123"})
@@ -69,22 +87,12 @@ def test_senhas_diferentes_ou_curtas_nao_trocam(ctx):
 
 def test_token_adulterado_ou_vencido_e_recusado(ctx, monkeypatch):
     assert ctx.get("/redefinir-senha/qualquercoisa").status_code == 400
-    ctx.post("/esqueci-senha", data={"email": "ana@a.com"})
-    token = _token_do_email(ctx)
+    token = rs.gerar_token(ctx.estado["u"], A.app.secret_key)
     monkeypatch.setattr(rs, "VALIDADE_SEGUNDOS", -1)
     assert ctx.get(f"/redefinir-senha/{token}").status_code == 400
 
 
-def test_limite_de_pedidos_por_email(ctx):
-    for _ in range(5):
-        ctx.post("/esqueci-senha", data={"email": "ana@a.com"})
-    r = ctx.post("/esqueci-senha", data={"email": "ana@a.com"})
-    assert "Muitos pedidos" in r.get_data(as_text=True)
-    assert len(ctx.enviados) == 5
-
-
 def test_admin_gera_link_e_comum_nao(ctx):
-    A.app.config["TESTING"] = True
     with ctx.session_transaction() as s:
         s["_user_id"] = "adm"
     admin = {**ctx.estado["u"], "id": "adm", "admin": True}
@@ -95,10 +103,3 @@ def test_admin_gera_link_e_comum_nao(ctx):
         assert r.status_code == 200 and "/redefinir-senha/" in r.get_json()["link"]
     finally:
         A.usuarios_mod.buscar_por_id = original
-
-
-def test_sem_smtp_avisa_que_o_envio_nao_esta_ativo(ctx, monkeypatch):
-    monkeypatch.setattr(A.senha_mod, "email_configurado", lambda: False)
-    html = ctx.post("/esqueci-senha", data={"email": "ana@a.com"}).get_data(as_text=True)
-    assert "ainda não está ativo" in html and "Se existir uma conta" not in html
-    assert ctx.enviados == []
