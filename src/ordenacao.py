@@ -117,6 +117,25 @@ def _eh_generico(p: dict, chave: str) -> bool:
     return chave in ativos or any(chave == a.split(" ")[0] or (len(chave) >= 5 and a.startswith(chave)) for a in ativos if a)
 
 
+def _generico_pela_unidade(p: dict, unidade: str | None, produtos: list[dict]) -> dict | None:
+    """Nome só do ingrediente ativo ('fipronil') com dose em mL/L ou kg/g, mas o cadastro só tem a formulação oposta
+    na linha achada: usa a formulação mais comum, entre os produtos com esse ingrediente, que combina com a unidade."""
+    alvo = _normalizar(p.get("principio_ativo") or "")
+    if not alvo:
+        return None
+    contagem: dict[str, int] = {}
+    for r in produtos:
+        f = (r.get("formulacao") or "").upper()
+        if f in _FORMULACAO_PARA_POSICAO and _normalizar(r.get("principio_ativo") or "") == alvo and not _conflita(r, unidade, None):
+            contagem[f] = contagem.get(f, 0) + 1
+    if not contagem:
+        return None  # o cadastro não tem esse ingrediente na formulação da unidade: fica a linha achada
+    form = max(contagem, key=lambda f: contagem[f])
+    achado = dict(p)
+    achado.update(formulacao=form, posicao=str(_FORMULACAO_PARA_POSICAO[form]), _forma_msg=True)
+    return achado
+
+
 def _conflita(p: dict, unidade: str | None, formulacao_msg: str | None) -> bool:
     """O produto achado contradiz a sigla escrita na mensagem ou a unidade da dose?"""
     form = (p.get("formulacao") or "").upper()
@@ -410,7 +429,12 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
                 achado = dict(exatos[0])
                 achado.update(formulacao=sig.upper(), posicao=str(_FORMULACAO_PARA_POSICAO[sig.upper()]), _forma_msg=True)
                 return achado
-        return _melhor_match(exatos, unidade)
+        escolhido = _melhor_match(exatos, unidade)
+        if _conflita(escolhido, unidade, None) and all(_eh_generico(p, chave) for p in exatos):
+            ajustado = _generico_pela_unidade(escolhido, unidade, produtos)
+            if ajustado:
+                return ajustado
+        return escolhido
 
     base = _tokens_base(chave)
     if base:

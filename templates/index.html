@@ -232,6 +232,19 @@
       font-size: 18px; line-height: 1; padding: 0 1px; transition: color 0.1s;
     }
     .chip-remove-btn:hover { color: #DC2626; }
+    .dose-box { margin-top: 8px; background: #F3F8F3; border: 1px solid #CFE5CF; border-radius: 12px; padding: 12px 14px; }
+    .dose-box-nome { font-size: 13px; color: #1A2332; margin-bottom: 8px; }
+    .dose-box-linha { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .dose-box-linha input { flex: 1; min-width: 0; background: #fff; border: 1px solid #CBD5E1; border-radius: 9px; padding: 10px 12px; font-size: 15px; font-family: inherit; outline: none; }
+    .dose-box-linha input:focus, .dose-box-linha select:focus { border-color: #207820; box-shadow: 0 0 0 2px rgba(32,120,32,0.15); }
+    .dose-box-linha select { background: #fff; border: 1px solid #CBD5E1; border-radius: 9px; padding: 10px 8px; font-size: 14px; font-family: inherit; }
+    .dose-box-base { font-size: 13px; color: #6B7280; white-space: nowrap; }
+    .dose-box-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+    .dose-btn { border: 1px solid #CBD5E1; background: #fff; color: #374151; border-radius: 9px; padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .dose-btn-ok { background: #207820; border-color: #207820; color: #fff; }
+    .dose-btn-ok:hover { background: #165A1A; }
+    .dose-btn-x { color: #B91C1C; border-color: #FECACA; }
+    .chip-dose { font-weight: 500; color: #166534; }
     .chip-busca-wrapper { position: relative; }
     .chip-busca-input {
       width: 100%; background: #F0F2F5; border: none; border-radius: 10px;
@@ -379,6 +392,19 @@
             <input type="text" id="prod-busca" class="chip-busca-input" placeholder="Digite para buscar... ex: Gl, Zaf, Roundup" autocomplete="off">
             <div id="prod-sug-dropdown" class="prod-sug-dropdown"></div>
           </div>
+          <div id="dose-box" class="dose-box" style="display:none;">
+            <div class="dose-box-nome">Dose de <strong id="dose-box-nome"></strong> <span id="dose-box-form" class="chip-form-badge"></span></div>
+            <div class="dose-box-linha">
+              <input type="text" id="dose-box-valor" inputmode="decimal" autocomplete="off" placeholder="Ex: 2 ou 0,5">
+              <select id="dose-box-unid" aria-label="Unidade"></select>
+              <span class="dose-box-base" id="dose-box-base">/ha</span>
+            </div>
+            <div class="dose-box-acoes">
+              <button type="button" class="dose-btn dose-btn-ok" id="dose-box-add">Adicionar</button>
+              <button type="button" class="dose-btn" id="dose-box-sem">Sem dose</button>
+              <button type="button" class="dose-btn dose-btn-x" id="dose-box-cancelar">Cancelar</button>
+            </div>
+          </div>
         </div>
 
         <div>
@@ -452,7 +478,7 @@
       </div>
 
       <div id="area-pdf" style="display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;">
-        <input type="text" id="nome-pdf" placeholder="Nome para o PDF gerado" value="fieldmix_ordem"
+        <input type="text" id="nome-pdf" placeholder="Nome do PDF (opcional)" maxlength="60" autocomplete="off"
           style="border:1px solid #ccc;border-radius:6px;padding:8px 11px;font-size:13px;font-family:inherit;flex:1;min-width:200px;max-width:340px;">
         <button type="button" class="btn-pdf" id="btn-pdf" onclick="gerarPDF()">
           Baixar PDF
@@ -613,6 +639,30 @@
           }
         }
       } catch (e) {}
+    })();
+
+    /* Pressão: ao trocar bar / PSI / kPa, converte o que já foi digitado (aceita faixa: "250 a 300") */
+    (function () {
+      const campo = document.getElementById('pressao');
+      const sel = document.getElementById('pressao-unidade');
+      if (!campo || !sel) return;
+      const EM_KPA = { 'bar': 100, 'PSI': 6.894757, 'kPa': 1 };
+      const CASAS = { 'bar': 2, 'PSI': 1, 'kPa': 0 };
+      let anterior = sel.value;
+      sel.addEventListener('change', function () {
+        const de = anterior, para = sel.value;
+        anterior = para;
+        const texto = campo.value;
+        if (!texto.trim() || de === para || !EM_KPA[de] || !EM_KPA[para]) return;
+        const virgula = /\d,\d/.test(texto);
+        campo.value = texto.replace(/\d+(?:[.,]\d+)?/g, function (n) {
+          const v = parseFloat(n.replace(',', '.'));
+          if (isNaN(v)) return n;
+          let r = (v * EM_KPA[de] / EM_KPA[para]).toFixed(CASAS[para]);
+          if (CASAS[para] > 0) r = r.replace(/0+$/, '').replace(/[.]$/, '');
+          return virgula ? r.replace('.', ',') : r;
+        });
+      });
     })();
 
     const pontaSel = document.getElementById('ponta-sel');
@@ -893,7 +943,8 @@
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const chipNomes = (window.chipsProdutos || []).map(c => c.nome);
+      const porTanque = !!(document.getElementById('doses-por-tanque') || {}).checked;
+      const chipNomes = (window.chipsProdutos || []).map(c => c.dose ? (c.nome + ' ' + c.dose + ' ' + c.unidade + (porTanque ? '/tanque' : '/ha')) : c.nome);
       const msgEl = document.getElementById('mensagem');
       const original = msgEl.value;
       if (chipNomes.length > 0) {
@@ -1150,8 +1201,31 @@
     function atualizarNomePDF() {
       var talhao = (document.getElementById('nome-aplicacao').value || '').trim();
       var nomePdf = document.getElementById('nome-pdf');
-      if (talhao) nomePdf.value = talhao;
-      else if (!nomePdf.value || nomePdf.value === 'fieldmix_ordem') nomePdf.value = 'fieldmix_ordem';
+      // o nome do PDF acompanha o talhão enquanto a pessoa não escrever outro nome no campo do PDF
+      if (!nomePdf.value || nomePdf.dataset.auto === '1') {
+        nomePdf.value = talhao.slice(0, 60);
+        nomePdf.dataset.auto = talhao ? '1' : '';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      var nomePdf = document.getElementById('nome-pdf');
+      if (nomePdf) nomePdf.addEventListener('input', function() { nomePdf.dataset.auto = ''; });
+    });
+
+    // Salva/compartilha o PDF com o nome certo (no celular, doc.save abre um arquivo com nome gigante de blob)
+    async function salvarPdfComNome(doc, nomeArquivo) {
+      var blob = doc.output('blob');
+      var arquivo = new File([blob], nomeArquivo + '.pdf', { type: 'application/pdf' });
+      var movel = /iphone|ipad|ipod|android/i.test(navigator.userAgent);
+      if (movel && navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+        try { await navigator.share({ files: [arquivo], title: nomeArquivo }); return; }
+        catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = nomeArquivo + '.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
     }
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -1455,8 +1529,12 @@
       doc.setTextColor(150, 150, 150);
       doc.text('PulverAgro — Consultoria em Pulverização', pw / 2, 290, { align: 'center' });
 
-      var nomeArquivo = (document.getElementById('nome-pdf').value || 'fieldmix_ordem').trim().replace(/[\/\\:*?"<>|]/g, '_');
-      doc.save(nomeArquivo + '.pdf');
+      // nome do arquivo: só o que a pessoa escreveu (talhão ou o campo do PDF); sem nada, um nome curto e fixo
+      var nomeArquivo = (document.getElementById('nome-pdf').value || '').trim()
+        || (document.getElementById('nome-aplicacao').value || '').trim();
+      nomeArquivo = nomeArquivo.replace(/[/\\:*?"<>|\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'ordem-de-mistura';
+      doc.setProperties({ title: nomeArquivo });
+      await salvarPdfComNome(doc, nomeArquivo);
     }
 
     /* Delta T: atualiza em tempo real conforme o usuário digita */
@@ -1593,6 +1671,7 @@
           el.innerHTML =
             escHtml(p.nome) +
             (p.formulacao ? ' <span class="chip-form-badge">' + escHtml(p.formulacao) + '</span>' : '') +
+            (p.dose ? ' <span class="chip-dose">' + escHtml(p.dose + ' ' + p.unidade) + '</span>' : '') +
             '<button class="chip-remove-btn" title="Remover" onclick="window.chipsProdutos.splice(' + i + ',1);renderChips();">×</button>';
           listEl.appendChild(el);
         });
@@ -1643,13 +1722,9 @@
                 (pa ? '<span class="tag tag-pa">' + escHtml(pa.charAt(0).toUpperCase() + pa.slice(1)) + '</span>' : '') +
               '</div>';
             el.addEventListener('click', function() {
-              if (!window.chipsProdutos.some(function(c) { return c.nome.toLowerCase() === p.nome.toLowerCase(); })) {
-                window.chipsProdutos.push({ nome: p.nome, formulacao: p.formulacao || '' });
-                renderChips();
-              }
               buscaEl.value = '';
               dropEl.style.display = 'none';
-              buscaEl.focus();
+              abrirDose(p);
             });
             dropEl.appendChild(el);
           });
@@ -1661,6 +1736,66 @@
         if (!buscaEl.contains(e.target) && !dropEl.contains(e.target)) {
           dropEl.style.display = 'none';
         }
+      });
+
+      /* depois de escolher o produto: pergunta a dose (opcional) */
+      const doseBox = document.getElementById('dose-box');
+      const doseValor = document.getElementById('dose-box-valor');
+      const doseUnid = document.getElementById('dose-box-unid');
+      const SOLIDAS = ['WG', 'WP', 'SG', 'SP', 'EG'];
+      let produtoEscolhido = null;
+
+      function abrirDose(p) {
+        produtoEscolhido = p;
+        document.getElementById('dose-box-nome').textContent = p.nome;
+        document.getElementById('dose-box-form').textContent = p.formulacao ? (FORM_ROTULO[p.formulacao] || p.formulacao) : '';
+        const solido = SOLIDAS.indexOf((p.formulacao || '').toUpperCase()) >= 0;
+        // herbicida, óleo, adjuvante e fertilizante costumam ir em L (ou kg); inseticida, fungicida e demais, em mL (ou g)
+        const classeSlug = (p.classe || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+        const doseAlta = /herbicida/.test(classeSlug) || /^(OLEO|ADJUVANTE|FERTILIZANTE|BIO_)/i.test(p.formulacao || '');
+        const unidades = solido ? (doseAlta ? ['kg', 'g'] : ['g', 'kg']) : (doseAlta ? ['L', 'mL'] : ['mL', 'L']);
+        doseUnid.innerHTML = unidades.map(function(u) { return '<option>' + u + '</option>'; }).join('');
+        const porTanque = !!(document.getElementById('doses-por-tanque') || {}).checked;
+        document.getElementById('dose-box-base').textContent = porTanque ? '/tanque' : '/ha';
+        const existente = window.chipsProdutos.find(function(c) { return c.nome.toLowerCase() === p.nome.toLowerCase(); });
+        doseValor.value = existente && existente.dose ? existente.dose : '';
+        if (existente && existente.unidade) doseUnid.value = existente.unidade;
+        doseBox.style.display = 'block';
+        doseValor.focus();
+        doseBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+
+      function fecharDose() {
+        doseBox.style.display = 'none';
+        produtoEscolhido = null;
+        buscaEl.focus();
+      }
+
+      function confirmarDose(comDose) {
+        if (!produtoEscolhido) return;
+        let dose = '';
+        if (comDose) {
+          dose = doseValor.value.trim().replace('.', ',');
+          if (!/^\d+(,\d+)?$/.test(dose) || parseFloat(dose.replace(',', '.')) <= 0) {
+            doseValor.style.borderColor = '#DC2626';
+            doseValor.focus();
+            return;
+          }
+        }
+        doseValor.style.borderColor = '';
+        const item = { nome: produtoEscolhido.nome, formulacao: produtoEscolhido.formulacao || '', dose: dose, unidade: dose ? doseUnid.value : '' };
+        const i = window.chipsProdutos.findIndex(function(c) { return c.nome.toLowerCase() === item.nome.toLowerCase(); });
+        if (i >= 0) window.chipsProdutos[i] = item; else window.chipsProdutos.push(item);
+        renderChips();
+        fecharDose();
+      }
+
+      document.getElementById('dose-box-add').addEventListener('click', function() { confirmarDose(true); });
+      document.getElementById('dose-box-sem').addEventListener('click', function() { confirmarDose(false); });
+      document.getElementById('dose-box-cancelar').addEventListener('click', fecharDose);
+      doseValor.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); confirmarDose(true); }
+        else if (e.key === 'Escape') { fecharDose(); }
       });
     })();
 
