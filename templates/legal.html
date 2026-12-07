@@ -1,3 +1,4 @@
+{% set empresa = empresa|default({"nome": "FieldMix"}) %}{% set titulo = titulo|default("Termos de Uso") %}{% set versao = versao|default("") %}
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FieldMix — {{ titulo }}</title>
 <style>
@@ -23,6 +24,6 @@
   <div class="logo-wrap"><img src="/static/logo.png" alt="FieldMix"></div>
   <h1>{{ titulo }}</h1>
   <div class="ver">Versão de {{ versao }}</div>
-  {% include conteudo %}
+  {% include conteudo|default('legal/termos.html') %}
   <a class="voltar" href="javascript:history.back()">&larr; Voltar</a>
 </div></body></html>
