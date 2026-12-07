@@ -14,6 +14,7 @@
     .btn:hover { background: #1e6020; }
     .erro { background: #fce4e4; color: #C62828; border-radius: 6px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
     .ok { background: #ECFDF3; color: #166534; border-radius: 6px; padding: 12px 14px; font-size: 13.5px; margin-bottom: 18px; line-height: 1.5; }
+    .aviso { background: #FFF8E1; color: #5D4000; border-left: 4px solid #F9A825; border-radius: 6px; padding: 12px 14px; font-size: 13.5px; margin-bottom: 18px; line-height: 1.5; }
     .voltar { text-align: center; margin-top: 20px; font-size: 13px; color: #777; }
     .voltar a { color: #10315A; font-weight: 600; text-decoration: none; }
 </style></head><body><div class="card">
@@ -21,7 +22,9 @@
   <h1>Esqueci minha senha</h1>
   <p class="sub">Informe o e-mail da sua conta e enviaremos um link para criar uma nova senha.</p>
   {% if erro %}<div class="erro">{{ erro }}</div>{% endif %}
-  {% if enviado %}
+  {% if indisponivel %}
+    <div class="aviso">O envio automático do link por e-mail ainda não está ativo.{% if whatsapp %} Para criar uma nova senha, fale com o suporte pelo WhatsApp {{ whatsapp }}.{% else %} Para criar uma nova senha, fale com o suporte.{% endif %}</div>
+  {% elif enviado %}
     <div class="ok">Se existir uma conta com esse e-mail, enviamos o link para criar a nova senha. Ele vale por 1 hora. Confira também a caixa de spam.</div>
   {% else %}
     <form method="POST">

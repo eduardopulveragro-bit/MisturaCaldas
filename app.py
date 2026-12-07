@@ -304,7 +304,8 @@ def esqueci_senha():
         return redirect(url_for("index"))
     enviado = False
     erro = None
-    if request.method == "POST":
+    indisponivel = not senha_mod.email_configurado()
+    if request.method == "POST" and not indisponivel:
         email = request.form.get("email", "").strip().lower()
         ip = request.headers.get("x-forwarded-for", request.remote_addr or "").split(",")[0].strip()
         if not email or "@" not in email:
@@ -327,7 +328,8 @@ def esqueci_senha():
             except Exception as e:
                 logger.exception("esqueci-senha: %s", e)
             enviado = True
-    return render_template("esqueci_senha.html", enviado=enviado, erro=erro)
+    return render_template("esqueci_senha.html", enviado=enviado, erro=erro, indisponivel=indisponivel,
+                           whatsapp=assinatura_mod.dados_empresa().get("whatsapp"))
 
 
 @app.route("/redefinir-senha/<token>", methods=["GET", "POST"])

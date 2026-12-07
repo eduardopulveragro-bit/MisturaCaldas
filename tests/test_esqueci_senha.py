@@ -22,6 +22,7 @@ def ctx(monkeypatch):
 
     monkeypatch.setattr(A.usuarios_mod, "atualizar_senha", atualizar_senha)
     monkeypatch.setattr(A.senha_mod, "enviar_email", lambda para, assunto, texto: enviados.append((para, texto)) or True)
+    monkeypatch.setattr(A.senha_mod, "email_configurado", lambda: True)
     rs._tentativas.clear()
     c = A.app.test_client()
     c.enviados, c.estado = enviados, estado
@@ -94,3 +95,10 @@ def test_admin_gera_link_e_comum_nao(ctx):
         assert r.status_code == 200 and "/redefinir-senha/" in r.get_json()["link"]
     finally:
         A.usuarios_mod.buscar_por_id = original
+
+
+def test_sem_smtp_avisa_que_o_envio_nao_esta_ativo(ctx, monkeypatch):
+    monkeypatch.setattr(A.senha_mod, "email_configurado", lambda: False)
+    html = ctx.post("/esqueci-senha", data={"email": "ana@a.com"}).get_data(as_text=True)
+    assert "ainda não está ativo" in html and "Se existir uma conta" not in html
+    assert ctx.enviados == []
