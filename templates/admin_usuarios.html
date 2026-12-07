@@ -74,6 +74,7 @@
           <tr>
             <th>Nome</th>
             <th class="col-email">Email</th>
+            <th>WhatsApp</th>
             <th>Plano</th>
             <th>Caldas / Produtos</th>
             <th>Status</th>
@@ -88,6 +89,15 @@
               {% if u.admin %}<span class="badge badge-admin">admin</span>{% endif %}
             </td>
             <td class="col-email td-email">{{ u.email }}</td>
+            <td style="white-space:nowrap;">
+              {% if u.whatsapp_link %}
+                <a href="{{ u.whatsapp_link }}" target="_blank" rel="noopener" title="Abrir conversa no WhatsApp" style="color:#1B7F3A;font-weight:600;text-decoration:none;">{{ u.telefone_fmt }}</a>
+              {% elif u.telefone_fmt %}
+                {{ u.telefone_fmt }}
+              {% else %}
+                <span style="color:#bbb;">—</span>
+              {% endif %}
+            </td>
             <td>{{ u.plano or 'trial' }}</td>
             <td style="text-align:center;">
               {% if u.num_caldas > 0 %}
@@ -113,6 +123,7 @@
                   <button class="btn-sm btn-ativar" type="submit">Ativar</button>
                 {% endif %}
               </form>
+              <button class="btn-sm" type="button" style="background:#10315A;color:#fff;margin-left:4px;" onclick="linkSenha('{{ u.id }}', this)">Link de senha</button>
               {% if not u.ativo %}
               <form method="POST" action="/admin/usuarios/{{ u.id }}/excluir" style="display:inline;" onsubmit="return confirm('Excluir {{ u.nome }} permanentemente?')">
                 <button class="btn-sm btn-excluir" type="submit">Excluir</button>
@@ -122,7 +133,7 @@
           </tr>
           {% if u.produtos_usados %}
           <tr class="tr-produtos" id="u{{ loop.index }}" style="display:none;">
-            <td colspan="6">
+            <td colspan="7">
               <span style="font-size:11px;color:#888;margin-right:6px;">Produtos usados:</span>
               {% for nome, qtd in u.produtos_usados %}
                 <span class="produto-pill">{{ nome }}<span class="produto-freq">×{{ qtd }}</span></span>
@@ -167,6 +178,21 @@
     </div>
   </main>
   <script>
+    function linkSenha(id, btn) {
+      btn.disabled = true;
+      fetch('/admin/usuarios/' + id + '/link-senha', {method: 'POST'})
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          btn.disabled = false;
+          if (!d.link) { alert(d.erro || 'Não foi possível gerar o link.'); return; }
+          var texto = d.link;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(texto).then(function () { alert('Link copiado (vale por ' + d.validade_minutos + ' min). Envie ao usuário:\n\n' + texto); },
+                                                      function () { prompt('Copie o link (vale por ' + d.validade_minutos + ' min):', texto); });
+          } else { prompt('Copie o link (vale por ' + d.validade_minutos + ' min):', texto); }
+        })
+        .catch(function () { btn.disabled = false; alert('Erro ao gerar o link.'); });
+    }
     function toggleProdutos(id) {
       var tr = document.getElementById(id);
       if (tr) tr.style.display = tr.style.display === 'none' ? '' : 'none';

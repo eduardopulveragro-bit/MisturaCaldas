@@ -104,6 +104,10 @@ def criar(email: str, nome: str, senha: str, admin: bool = False, telefone: str 
     return r.json()[0]
 
 
+def atualizar_senha(user_id: str, senha: str) -> bool:
+    return atualizar(user_id, {"password_hash": generate_password_hash(senha)})
+
+
 def atualizar(user_id: str, campos: dict) -> bool:
     """PATCH de campos soltos do usuário (aceite de termos, assinatura...)."""
     r = requests.patch(

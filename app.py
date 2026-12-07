@@ -19,6 +19,7 @@ from src.ordenacao import ordenar_itens
 from src.operacao import extrair_operacao, calcular_totais_tanque, soma_doses_sem_base
 from src.alertas_incompatibilidade import verificar_incompatibilidades
 from src import assinatura as assinatura_mod
+from src import redefinir_senha as senha_mod
 from src import clientes as clientes_mod
 from src import usuarios as usuarios_mod
 from src import historico as historico_mod
@@ -108,7 +109,7 @@ _SKIP_ONBOARDING = {
 
 _LIVRES_SEM_ASSINATURA = {
     "login", "logout", "cadastro", "setup", "static", "favicon", "webhook", "webhook_pagamento",
-    "termos", "privacidade", "assinatura", "assinatura_iniciar", "aceitar_termos",
+    "termos", "privacidade", "assinatura", "assinatura_iniciar", "aceitar_termos", "esqueci_senha", "redefinir_senha",
     "init_db", "migrate_db", "migrate_db_historico", "init_db_historico", "init_db_sugestoes",
 }
 
@@ -173,7 +174,8 @@ def login():
                     return redirect(url_for("assinatura"))
             return redirect(url_for("index"))
         erro = "Email ou senha incorretos."
-    return render_template("login.html", erro=erro)
+    aviso = "Senha alterada. Entre com a nova senha." if request.args.get("senha") == "ok" else None
+    return render_template("login.html", erro=erro, aviso=aviso)
 
 
 @app.route("/logout")
@@ -292,6 +294,74 @@ def setup():
                 logger.exception("Erro ao criar primeiro admin: %s", e)
                 erro = "Erro ao criar usuário. Verifique as configurações do Supabase."
     return render_template("setup.html", erro=erro)
+
+
+# ── Esqueci a senha ──────────────────────────────────────────────────────────
+
+@app.route("/esqueci-senha", methods=["GET", "POST"])
+def esqueci_senha():
+    if current_user.is_authenticated:
+        return redirect(url_for("index"))
+    enviado = False
+    erro = None
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        ip = request.headers.get("x-forwarded-for", request.remote_addr or "").split(",")[0].strip()
+        if not email or "@" not in email:
+            erro = "Informe o e-mail da sua conta."
+        elif not (senha_mod.pode_pedir("email:" + email) and senha_mod.pode_pedir("ip:" + ip, limite=15)):
+            erro = "Muitos pedidos seguidos. Tente de novo em alguns minutos."
+        else:
+            # a resposta é sempre a mesma, exista o e-mail ou não (não revela quem tem conta)
+            try:
+                usuario = usuarios_mod.buscar_por_email(email)
+                if usuario and usuario.get("ativo", True):
+                    token = senha_mod.gerar_token(usuario, app.secret_key)
+                    link = url_for("redefinir_senha", token=token, _external=True)
+                    senha_mod.enviar_email(
+                        usuario["email"], "FieldMix — redefinir sua senha",
+                        f"Olá, {usuario.get('nome') or ''}!\n\nPara criar uma nova senha no FieldMix, abra o link abaixo "
+                        f"(vale por 1 hora e funciona uma única vez):\n\n{link}\n\n"
+                        "Se você não pediu isso, ignore este e-mail: sua senha continua a mesma.",
+                    )
+            except Exception as e:
+                logger.exception("esqueci-senha: %s", e)
+            enviado = True
+    return render_template("esqueci_senha.html", enviado=enviado, erro=erro)
+
+
+@app.route("/redefinir-senha/<token>", methods=["GET", "POST"])
+def redefinir_senha(token):
+    dados = senha_mod.ler_token(token, app.secret_key)
+    usuario = usuarios_mod.buscar_por_id(dados["uid"]) if dados else None
+    if not senha_mod.token_vale_para(usuario, dados):
+        return render_template("redefinir_senha.html", invalido=True, erro=None, token=token), 400
+    erro = None
+    if request.method == "POST":
+        nova = request.form.get("senha", "")
+        confirma = request.form.get("confirma", "")
+        if len(nova) < 6:
+            erro = "A senha deve ter no mínimo 6 caracteres."
+        elif nova != confirma:
+            erro = "As senhas não são iguais."
+        elif usuarios_mod.atualizar_senha(usuario["id"], nova):
+            return redirect(url_for("login", senha="ok"))
+        else:
+            erro = "Não foi possível salvar a nova senha. Tente de novo."
+    return render_template("redefinir_senha.html", invalido=False, erro=erro, token=token)
+
+
+@app.route("/admin/usuarios/<user_id>/link-senha", methods=["POST"])
+@login_required
+def admin_link_senha(user_id):
+    """Gera um link de nova senha para o administrador enviar ao usuário (ex.: pelo WhatsApp)."""
+    if not current_user.admin:
+        return jsonify({"erro": "Acesso negado"}), 403
+    usuario = usuarios_mod.buscar_por_id(user_id)
+    if not usuario:
+        return jsonify({"erro": "Usuário não encontrado"}), 404
+    token = senha_mod.gerar_token(usuario, app.secret_key)
+    return jsonify({"link": url_for("redefinir_senha", token=token, _external=True), "validade_minutos": 60})
 
 
 # ── Termos, assinatura e pagamento (desligado por padrão: PAGAMENTO_ATIVO) ───
@@ -465,6 +535,21 @@ def index():
 
 # ── Admin usuários ────────────────────────────────────────────────────────────
 
+def _telefone_para_exibir(telefone) -> tuple:
+    """('(55) 9 9999-9999', 'https://wa.me/5555999999999') a partir do que foi digitado; ('', None) se não houver número."""
+    import re as _re
+    d = _re.sub(r"\D", "", str(telefone or ""))
+    if len(d) > 11 and d.startswith("55"):
+        d = d[2:]
+    if len(d) not in (10, 11):
+        return (str(telefone or "").strip(), None)
+    if len(d) == 11:
+        fmt = f"({d[:2]}) {d[2]} {d[3:7]}-{d[7:]}"
+    else:
+        fmt = f"({d[:2]}) {d[2:6]}-{d[6:]}"
+    return (fmt, f"https://wa.me/55{d}")
+
+
 @app.route("/admin/usuarios")
 @login_required
 def admin_usuarios():
@@ -485,6 +570,7 @@ def admin_usuarios():
                 freq.setdefault(uid, {})
                 freq[uid][nome] = freq[uid].get(nome, 0) + 1
     for u in usuarios:
+        u["telefone_fmt"], u["whatsapp_link"] = _telefone_para_exibir(u.get("telefone"))
         u["num_caldas"] = contagem_caldas.get(u["id"], 0)
         # ordena por frequência decrescente
         u["produtos_usados"] = sorted(
@@ -568,7 +654,11 @@ def admin_historico():
             dias = (agora - datetime.strptime(ts, "%Y-%m-%d").date()).days
         else:
             dias = None
+        fmt, wa = _telefone_para_exibir(u.get("telefone"))
         atividade_usuarios.append({
+            "id": u["id"],
+            "telefone_fmt": fmt,
+            "whatsapp_link": wa,
             "nome": u["nome"],
             "ultima_calda": ts,
             "dias_sem_calda": dias,

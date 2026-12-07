@@ -25,6 +25,19 @@
     .painel { display: none; }
     .painel.ativo { display: block; }
 
+    .btn-limpar { background: #f1f5f9; border: 1px solid #ccc; border-radius: 6px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: #475569; font-family: inherit; }
+    .btn-limpar:hover { background: #e2e8f0; }
+    .lista-usuarios { margin-bottom: 22px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0 14px 8px; }
+    .lista-usuarios > summary { cursor: pointer; font-size: 13px; font-weight: 700; color: #10315A; padding: 12px 0; }
+    .tb-usuarios { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .tb-usuarios th { text-align: left; font-size: 11px; color: #888; font-weight: 600; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
+    .tb-usuarios td { padding: 8px; border-bottom: 1px solid #f1f5f9; }
+    .tr-usuario { cursor: pointer; }
+    .tr-usuario:hover { background: #f8fafc; }
+    .tr-usuario.sel { background: #E8F5E9; }
+    .tb-usuarios a.wa { color: #1B7F3A; font-weight: 600; text-decoration: none; }
+    .btn-ver-user { background: #10315A; color: #fff; border: none; border-radius: 6px; padding: 5px 11px; font-size: 12px; cursor: pointer; font-family: inherit; }
+    .btn-ver-user:hover { background: #0b2444; }
     /* filtros */
     .filtros { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
     .filtros input, .filtros select { border: 1px solid #ccc; border-radius: 6px; padding: 7px 11px; font-size: 13px; font-family: inherit; }
@@ -111,59 +124,60 @@
   <main>
     <div class="card">
       <h2>Histórico de Caldas — Visão Admin</h2>
-      <p class="subtitulo">Últimas {{ registros|length }} caldas de todos os usuários</p>
+      <p class="subtitulo" id="subtitulo">Mostrando <strong id="sub-n">{{ registros|length }}</strong> de {{ registros|length }} caldas (últimas 1000 de todos os usuários)</p>
+
+      <!-- filtros: usuário (ou todos), busca e mês -->
+      <div class="filtros">
+        <select id="filtro-usuario" onchange="filtrar()" title="Usuário">
+          <option value="">Todos os usuários ({{ atividade_usuarios|length }})</option>
+          {% for u in atividade_usuarios %}
+          <option value="{{ u.id }}">{{ u.nome }} — {{ u.num_caldas }} calda{{ 's' if u.num_caldas != 1 }}</option>
+          {% endfor %}
+        </select>
+        <input type="text" id="filtro-busca" placeholder="Buscar cultura, talhão, produto..." oninput="filtrar()">
+        <input type="month" id="filtro-mes" title="Mês" onchange="filtrar()">
+        <button type="button" class="btn-limpar" onclick="limparFiltros()">Limpar</button>
+      </div>
 
       <div class="stats">
-        <div class="stat">
-          <div class="stat-valor">{{ registros|length }}</div>
-          <div class="stat-label">Total caldas</div>
-        </div>
-        <div class="stat">
-          <div class="stat-valor" style="color:#267A25;">{{ ativos_30d }}</div>
-          <div class="stat-label">Ativos (30 dias)</div>
-        </div>
-        <div class="stat">
-          <div class="stat-valor" style="color:#c62828;">{{ sem_atividade }}</div>
-          <div class="stat-label">Inativos / sem caldas</div>
-        </div>
-        <div class="stat">
-          <div class="stat-valor">{{ total_ha or '—' }}</div>
-          <div class="stat-label">ha pulverizados</div>
-        </div>
+        <div class="stat"><div class="stat-valor" id="st-caldas">{{ registros|length }}</div><div class="stat-label">Caldas</div></div>
+        <div class="stat"><div class="stat-valor" id="st-ha">{{ total_ha or '—' }}</div><div class="stat-label">ha pulverizados</div></div>
+        <div class="stat"><div class="stat-valor" id="st-ultima" style="font-size:16px;">—</div><div class="stat-label">Última calda</div></div>
+        <div class="stat"><div class="stat-valor" style="color:#267A25;">{{ ativos_30d }}</div><div class="stat-label">Usuários ativos (30 dias)</div></div>
+        <div class="stat"><div class="stat-valor" style="color:#c62828;">{{ sem_atividade }}</div><div class="stat-label">Inativos / sem caldas</div></div>
       </div>
 
-      <!-- atividade por usuário -->
-      <div style="margin-bottom:20px;">
-        <div style="font-size:12px;font-weight:700;color:#10315A;margin-bottom:8px;">Atividade por usuário</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          {% for u in atividade_usuarios %}
-          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:8px 12px;min-width:160px;">
-            <div style="font-size:12px;font-weight:700;color:#1a1a2e;">{{ u.nome }}</div>
-            <div style="font-size:11px;color:#888;margin-top:2px;">{{ u.num_caldas }} calda{{ 's' if u.num_caldas != 1 }}</div>
-            {% if u.dias_sem_calda is not none %}
-              {% if u.dias_sem_calda == 0 %}
-                <div style="font-size:11px;color:#267A25;font-weight:600;margin-top:3px;">Ativo hoje</div>
-              {% elif u.dias_sem_calda <= 7 %}
-                <div style="font-size:11px;color:#267A25;margin-top:3px;">{{ u.dias_sem_calda }}d atrás</div>
-              {% elif u.dias_sem_calda <= 30 %}
-                <div style="font-size:11px;color:#f57c00;margin-top:3px;">{{ u.dias_sem_calda }}d atrás</div>
-              {% else %}
-                <div style="font-size:11px;color:#c62828;margin-top:3px;">{{ u.dias_sem_calda }}d sem usar</div>
-              {% endif %}
-            {% else %}
-              <div style="font-size:11px;color:#bbb;margin-top:3px;">Sem caldas ainda</div>
-            {% endif %}
-          </div>
-          {% endfor %}
+      <!-- lista de usuários (clique para filtrar) -->
+      <details class="lista-usuarios" open>
+        <summary>Usuários ({{ atividade_usuarios|length }})</summary>
+        <div class="table-scroll">
+          <table class="tb-usuarios">
+            <thead>
+              <tr><th>Usuário</th><th>WhatsApp</th><th style="text-align:center;">Caldas</th><th>Última atividade</th><th></th></tr>
+            </thead>
+            <tbody>
+              {% for u in atividade_usuarios %}
+              <tr class="tr-usuario" data-uid="{{ u.id }}">
+                <td><strong>{{ u.nome }}</strong></td>
+                <td style="white-space:nowrap;">
+                  {% if u.whatsapp_link %}<a href="{{ u.whatsapp_link }}" target="_blank" rel="noopener" class="wa">{{ u.telefone_fmt }}</a>
+                  {% elif u.telefone_fmt %}{{ u.telefone_fmt }}{% else %}<span style="color:#bbb;">—</span>{% endif %}
+                </td>
+                <td style="text-align:center;">{{ u.num_caldas }}</td>
+                <td>
+                  {% if u.dias_sem_calda is none %}<span style="color:#bbb;">Sem caldas ainda</span>
+                  {% elif u.dias_sem_calda == 0 %}<span style="color:#267A25;font-weight:600;">Hoje</span>
+                  {% elif u.dias_sem_calda <= 7 %}<span style="color:#267A25;">{{ u.dias_sem_calda }}d atrás</span>
+                  {% elif u.dias_sem_calda <= 30 %}<span style="color:#f57c00;">{{ u.dias_sem_calda }}d atrás</span>
+                  {% else %}<span style="color:#c62828;">{{ u.dias_sem_calda }}d sem usar</span>{% endif %}
+                </td>
+                <td style="text-align:right;"><button type="button" class="btn-ver-user" onclick="escolherUsuario('{{ u.id }}')">Ver caldas</button></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
         </div>
-      </div>
-
-      <!-- filtros compartilhados -->
-      <div class="filtros">
-        <input type="text" id="filtro-usuario" placeholder="Filtrar por usuário..." oninput="filtrar()">
-        <input type="text" id="filtro-busca" placeholder="Buscar cultura, talhão..." oninput="filtrar()">
-        <input type="month" id="filtro-mes" title="Mês" onchange="filtrar()">
-      </div>
+      </details>
 
       <!-- abas -->
       <div class="abas">
@@ -188,7 +202,7 @@
             </thead>
             <tbody>
               {% for r in registros %}
-              <tr class="tr-main" data-usuario="{{ r._usuario_nome | lower }}" data-texto="{{ (r.cultura or '') ~ ' ' ~ (r.talhao or '') | lower }}" data-mes="{{ (r.criado_em or '')[:7] }}">
+              <tr class="tr-main" data-uid="{{ r.usuario_id or '' }}" data-area="{{ r.area_ha or 0 }}" data-dia="{{ (r.criado_em or '')[:10] }}" data-texto="{{ ((r.cultura or '') ~ ' ' ~ (r.talhao or '') ~ ' ' ~ ((r.produtos or []) | map(attribute='produto') | select | join(' '))) | lower }}" data-mes="{{ (r.criado_em or '')[:7] }}">
                 <td style="white-space:nowrap;color:#888;font-size:11px;">
                   {{ (r.criado_em or '—')[:10] }}
                 </td>
@@ -278,8 +292,9 @@
         <div class="cards-grid" id="grid-ordens">
           {% for r in registros %}
           <div class="calda-card"
-               data-usuario="{{ r._usuario_nome | lower }}"
-               data-texto="{{ (r.cultura or '') ~ ' ' ~ (r.talhao or '') | lower }}"
+               data-uid="{{ r.usuario_id or '' }}"
+               data-area="{{ r.area_ha or 0 }}" data-dia="{{ (r.criado_em or '')[:10] }}"
+               data-texto="{{ ((r.cultura or '') ~ ' ' ~ (r.talhao or '') ~ ' ' ~ ((r.produtos or []) | map(attribute='produto') | select | join(' '))) | lower }}"
                data-mes="{{ (r.criado_em or '')[:7] }}">
             <div class="calda-card-header">
               <div class="calda-card-usuario">{{ r._usuario_nome }}</div>
@@ -366,19 +381,24 @@
     }
 
     function filtrar() {
-      const usuario = document.getElementById('filtro-usuario').value.toLowerCase();
-      const busca = document.getElementById('filtro-busca').value.toLowerCase();
+      const uid = document.getElementById('filtro-usuario').value;
+      const busca = document.getElementById('filtro-busca').value.toLowerCase().trim();
       const mes = document.getElementById('filtro-mes').value;
 
       function ok(el) {
-        return (!usuario || el.dataset.usuario.includes(usuario))
+        return (!uid || el.dataset.uid === uid)
             && (!busca || el.dataset.texto.includes(busca))
             && (!mes || el.dataset.mes === mes);
       }
 
+      let n = 0, ha = 0, ultima = '';
       document.querySelectorAll('#tabela tbody tr.tr-main').forEach(tr => {
         const show = ok(tr);
         tr.style.display = show ? '' : 'none';
+        if (show) {
+          n++; ha += parseFloat(tr.dataset.area) || 0;
+          if (tr.dataset.dia > ultima) ultima = tr.dataset.dia;
+        }
         const detalhe = tr.nextElementSibling;
         if (detalhe && detalhe.classList.contains('tr-detalhe') && !show) {
           detalhe.style.display = 'none';
@@ -389,7 +409,30 @@
       document.querySelectorAll('#grid-ordens .calda-card').forEach(card => {
         card.style.display = ok(card) ? '' : 'none';
       });
+      document.querySelectorAll('.tr-usuario').forEach(tr => tr.classList.toggle('sel', !!uid && tr.dataset.uid === uid));
+      document.getElementById('sub-n').textContent = n;
+      document.getElementById('st-caldas').textContent = n;
+      document.getElementById('st-ha').textContent = ha ? Math.round(ha).toLocaleString('pt-BR') : '—';
+      document.getElementById('st-ultima').textContent = ultima ? ultima.split('-').reverse().join('/') : '—';
     }
+
+    function escolherUsuario(id) {
+      document.getElementById('filtro-usuario').value = id;
+      filtrar();
+      document.getElementById('painel-tabela').scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+
+    function limparFiltros() {
+      document.getElementById('filtro-usuario').value = '';
+      document.getElementById('filtro-busca').value = '';
+      document.getElementById('filtro-mes').value = '';
+      filtrar();
+    }
+
+    document.querySelectorAll('.tr-usuario').forEach(tr => {
+      tr.addEventListener('click', e => { if (!e.target.closest('a,button')) escolherUsuario(tr.dataset.uid); });
+    });
+    filtrar();
   </script>
 </body>
 </html>

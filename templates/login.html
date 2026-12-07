@@ -12,13 +12,13 @@
       background: #F4F5F8; min-height: 100vh; display: flex; flex-direction: column;
     }
     .hero {
-      background: linear-gradient(145deg, #1a4a7a 0%, #0D3B6E 60%, #0a2d55 100%);
+      background: linear-gradient(145deg, #F3FAF3 0%, #DDEFDD 60%, #CBE5CB 100%);
       flex: 0 0 230px; display: flex; flex-direction: column;
       align-items: center; justify-content: center; padding: 32px 24px;
       text-align: center;
     }
     .hero img { height: 72px; margin-bottom: 10px; }
-    .hero-tag { color: rgba(255,255,255,0.65); font-size: 13px; font-weight: 500; letter-spacing: 0.5px; }
+    .hero-tag { color: #3F5A44; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; }
     .hero-dot { display: inline-block; width: 6px; height: 6px; background: #207820; border-radius: 50%; margin: 0 6px; vertical-align: middle; }
     .form-wrap {
       flex: 1; background: white; border-radius: 24px 24px 0 0;
@@ -42,13 +42,17 @@
     }
     .btn:hover { background: #165A1A; }
     .erro { color: #DC2626; font-size: 13px; margin-top: 2px; margin-bottom: 12px; font-weight: 600; padding: 10px 14px; background: #FEF2F2; border-radius: 8px; }
+    .esqueci { text-align: right; margin: -4px 0 16px; font-size: 13px; }
+    .esqueci a { color: #207820; font-weight: 600; text-decoration: none; }
+    .esqueci a:hover { text-decoration: underline; }
+    .aviso-ok { color: #166534; font-size: 13px; margin-bottom: 12px; font-weight: 600; padding: 10px 14px; background: #ECFDF3; border-radius: 8px; }
     .link-cadastro { text-align: center; margin-top: 22px; font-size: 14px; color: #6B7280; }
     .link-cadastro a { color: #207820; font-weight: 700; text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="hero">
-    <img src="/static/logo-branca.png" alt="FieldMix">
+    <img src="/static/logo.png" alt="FieldMix">
     <span class="hero-tag">Ordem de mistura<span class="hero-dot"></span>inteligente</span>
   </div>
 
@@ -58,6 +62,7 @@
       <p class="sub">Acesse sua conta para continuar</p>
 
       <form method="POST">
+        {% if aviso %}<div class="aviso-ok">{{ aviso }}</div>{% endif %}
         {% if erro %}<div class="erro">{{ erro }}</div>{% endif %}
         <div class="campo">
           <label for="email">E-mail</label>
@@ -67,6 +72,7 @@
           <label for="senha">Senha</label>
           <input type="password" id="senha" name="senha" autocomplete="current-password" placeholder="••••••••" required>
         </div>
+        <div class="esqueci"><a href="{{ url_for('esqueci_senha') }}">Esqueci minha senha</a></div>
         <button type="submit" class="btn">Entrar</button>
       </form>
 
