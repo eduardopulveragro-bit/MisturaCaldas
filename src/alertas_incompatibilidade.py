@@ -11,24 +11,31 @@ def _norm(texto: str) -> str:
     return "".join(c for c in nfkd if not unicodedata.category(c).startswith("M"))
 
 
+def _textos(item: dict) -> list[str]:
+    """Nome digitado + nome e princípio ativo do cadastro: marca comercial também conta (Rumo = mancozebe, Decorum = 2,4-D)."""
+    return [_norm(item.get("produto", "") or ""), item.get("_principio_ativo", "") or "", item.get("_nome_cadastrado", "") or ""]
+
+
+def _tem(item: dict, termos: tuple) -> bool:
+    return any(t in txt for txt in _textos(item) for t in termos)
+
+
 def _eh_mancozeb(item: dict) -> bool:
-    n = _norm(item["produto"])
-    return any(x in n for x in ("mancozeb", "mancozebe", "unizeb", "dithane", "manzate", "pencozeb", "bravonil"))
+    return _tem(item, ("mancozeb", "unizeb", "dithane", "manzate", "pencozeb", "bravonil"))
 
 
 def _eh_glifosato(item: dict) -> bool:
-    n = _norm(item["produto"])
-    return any(x in n for x in ("glifosato", "roundup", "glifos", "touchdown", "zapp"))
+    return _tem(item, ("glifosato", "glyphosate", "roundup", "glifos", "touchdown", "zapp"))
 
 
 def _eh_fomesafen(item: dict) -> bool:
-    n = _norm(item["produto"])
-    return any(x in n for x in ("fomesafen", "flexstar", "reflex"))
+    return _tem(item, ("fomesaf", "flexstar", "reflex"))
 
 
 def _eh_24d(item: dict) -> bool:
-    n = _norm(item["produto"])
-    return any(x in n for x in ("2,4-d", "2,4 d", "2,4d", "2.4-d", "aminol", "dma 806", "u-46", "u46", "enlist", "tordon"))
+    from src.ordenacao import _RE_24D
+    termos = ("aminol", "dma 806", "u-46", "u46", "enlist", "tordon")
+    return any(_RE_24D.search(txt) or any(t in txt for t in termos) for txt in _textos(item))
 
 
 def verificar_incompatibilidades(itens: list[dict], vazao_L_ha: float | None) -> list[dict]:

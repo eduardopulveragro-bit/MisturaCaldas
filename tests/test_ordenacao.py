@@ -170,3 +170,19 @@ def test_caixa_de_busca_sugere_por_som_e_entende_a_categoria():
     nomes = [p["nome"] for p, _ in sugerir_aproximados(["mes"], produtos, aceita=lambda p: p["formulacao"].startswith("OLEO"))]
     assert nomes[:1] == ["Mess"], nomes
     assert "Zafera" in [p["nome"] for p, _ in sugerir_aproximados(["zafra"], produtos)]
+
+
+def test_alertas_reconhecem_marca_comercial_pelo_principio_ativo(monkeypatch):
+    """Rumo (mancozebe), Decorum (2,4-D) e Zafera (glifosato) disparam os mesmos alertas que o nome genérico."""
+    import src.busca_produto as B
+    from src.alertas_incompatibilidade import verificar_incompatibilidades
+    monkeypatch.setattr(B, "buscar_produto_ia", lambda n: None)
+
+    def alertas(nomes, vazao=None):
+        itens = [{"produto": n, "dose": 1, "unidade": "L", "base": "ha"} for n in nomes]
+        return verificar_incompatibilidades(ordenar_itens(itens), vazao)
+
+    assert any("Rumo" in a["mensagem"] for a in alertas(["Rumo", "Roundup Original Mais"]))
+    assert any("VAZÃO BAIXA" in a["mensagem"] for a in alertas(["Decorum", "Roundup Transorb R"], 40))
+    assert alertas(["Decorum", "Roundup Transorb R"], 100) == []
+    assert any(a["nivel"] == "alto" for a in alertas(["Unizeb Gold", "Zafera"]))
