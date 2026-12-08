@@ -2,6 +2,7 @@
 Alertas de risco de incompatibilidade na calda.
 Regras puras de código — sem IA. O assistente SUGERE; o agrônomo APROVA.
 """
+import re
 import unicodedata
 
 
@@ -24,8 +25,11 @@ def _eh_mancozeb(item: dict) -> bool:
     return _tem(item, ("mancozeb", "unizeb", "dithane", "manzate", "pencozeb", "bravonil"))
 
 
+_RE_ZAPP = re.compile(r"\bzapp\b")  # 'Zapper N' (biológico) não é Zapp (glifosato)
+
+
 def _eh_glifosato(item: dict) -> bool:
-    return _tem(item, ("glifosato", "glyphosate", "roundup", "glifos", "touchdown", "zapp"))
+    return _tem(item, ("glifosato", "glyphosate", "roundup", "glifos", "touchdown")) or any(_RE_ZAPP.search(t) for t in _textos(item))
 
 
 def _eh_fomesafen(item: dict) -> bool:

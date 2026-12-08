@@ -949,6 +949,7 @@ def processar():
                 "total_unidade": it.get("total_unidade", ""),
                 "dose_ha_calculada": it.get("dose_ha_calculada"),
                 "dose_ha_unidade": it.get("dose_ha_unidade", ""),
+                "pergunta": it.get("alerta_pendente", "") if it.get("formulacao") == "DESCONHECIDA" else "",
             }
             for it in itens_ordenados
         ],

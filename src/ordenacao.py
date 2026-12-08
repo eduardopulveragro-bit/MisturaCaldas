@@ -82,7 +82,7 @@ def _tokens_base(texto_norm: str) -> tuple:
 
 def _chave_busca(texto: str) -> str:
     """Nome normalizado para comparar: sem acento/maiúscula, espaço duplicado ou hífen ('U-46' = 'U 46', 'Herbi D-480' = 'Herbi D 480')."""
-    return " ".join(_normalizar(texto).replace("-", " ").split())
+    return " ".join(_normalizar(texto).replace("'", "").replace("’", "").replace("-", " ").split())
 
 
 _CAND_CACHE: dict = {"ref": None, "val": None}
@@ -114,25 +114,47 @@ def _eh_generico(p: dict, chave: str) -> bool:
     if "generico" in _normalizar(p.get("fonte") or ""):
         return True
     ativos = {_normalizar(a).strip() for a in re.split(r"[+/]", p.get("principio_ativo") or "")}
-    return chave in ativos or any(chave == a.split(" ")[0] or (len(chave) >= 5 and a.startswith(chave)) for a in ativos if a)
+    if chave in ativos or any(chave == a.split(" ")[0] or (len(chave) >= 5 and a.startswith(chave)) for a in ativos if a):
+        return True
+    ck = _ai_chave(chave)
+    return len(ck) >= 5 and any(_ai_chave(a) == ck for a in ativos if a)
+
+
+def _ai_chave(texto: str) -> str:
+    """Ingrediente ativo em forma canônica (sem sal/parênteses/hífen, grafia pelo som, sem a vogal/'m'/'n' final):
+    'nicossulfurom' = 'nicosulfuron', 'diflubenzurom' = 'diflubenzuron', 'captana' = 'captano', 'fomesafem' = 'fomesafen'."""
+    t = re.sub(r"\(.*?\)", " ", _normalizar(texto or ""))
+    t = re.sub(r"[\s,\-]+", "", t)
+    t = _fon(t) if t else ""
+    return re.sub(r"[aiumn]$", "", t)
+
+
+def _formas_do_ingrediente(alvo: str, unidade: str | None, produtos: list[dict]) -> dict[str, int]:
+    """Quantas linhas do cadastro têm esse ingrediente ativo (sozinho), por formulação compatível com a unidade."""
+    contagem: dict[str, int] = {}
+    if not alvo:
+        return contagem
+    for r in produtos:
+        f = (r.get("formulacao") or "").upper()
+        pa = r.get("principio_ativo") or ""
+        if f in _FORMULACAO_PARA_POSICAO and "+" not in pa and _ai_chave(pa) == alvo and not _conflita(r, unidade, None):
+            contagem[f] = contagem.get(f, 0) + 1
+    return contagem
 
 
 def _generico_pela_unidade(p: dict, unidade: str | None, produtos: list[dict]) -> dict | None:
     """Nome só do ingrediente ativo ('fipronil') com dose em mL/L ou kg/g, mas o cadastro só tem a formulação oposta
-    na linha achada: usa a formulação mais comum, entre os produtos com esse ingrediente, que combina com a unidade."""
-    alvo = _normalizar(p.get("principio_ativo") or "")
-    if not alvo:
+    na linha achada: usa a formulação mais comum, entre os produtos com esse ingrediente, que combina com a unidade.
+    (O ingrediente é comparado pela grafia canônica: 'nicosulfuron' e 'nicossulfurom' são o mesmo.)"""
+    pa = p.get("principio_ativo") or ""
+    if "+" in pa:
         return None
-    contagem: dict[str, int] = {}
-    for r in produtos:
-        f = (r.get("formulacao") or "").upper()
-        if f in _FORMULACAO_PARA_POSICAO and _normalizar(r.get("principio_ativo") or "") == alvo and not _conflita(r, unidade, None):
-            contagem[f] = contagem.get(f, 0) + 1
+    contagem = _formas_do_ingrediente(_ai_chave(pa), unidade, produtos)
     if not contagem:
         return None  # o cadastro não tem esse ingrediente na formulação da unidade: fica a linha achada
-    form = max(contagem, key=lambda f: contagem[f])
+    form = max(contagem, key=lambda f: (contagem[f], f))
     achado = dict(p)
-    achado.update(formulacao=form, posicao=str(_FORMULACAO_PARA_POSICAO[form]), _forma_msg=True)
+    achado.update(formulacao=form, posicao=str(_FORMULACAO_PARA_POSICAO[form]), _forma_unidade=True)
     return achado
 
 
@@ -369,6 +391,48 @@ def sugerir_aproximados(tokens: list[str], produtos: list[dict], aceita=None, li
     return [(p, b) for _, p, b in sorted(melhores.values(), key=lambda v: v[0])[:limite]]
 
 
+_AI_CACHE: dict = {"ref": None, "val": None}
+
+
+def _mapa_ingredientes(produtos: list[dict]) -> dict[str, list[dict]]:
+    """Ingrediente ativo canônico (só os de um ativo e de defensivo de calda) -> linhas do cadastro."""
+    if _AI_CACHE["ref"] is produtos:
+        return _AI_CACHE["val"]
+    mapa: dict[str, list[dict]] = {}
+    for r in produtos:
+        pa = r.get("principio_ativo") or ""
+        if (r.get("formulacao") or "").upper() in _FORMULACAO_PARA_POSICAO and pa and "+" not in pa:
+            k = _ai_chave(pa)
+            if len(k) >= 5:
+                mapa.setdefault(k, []).append(r)
+    _AI_CACHE["ref"], _AI_CACHE["val"] = produtos, mapa
+    return mapa
+
+
+def _por_ingrediente(chave: str, unidade: str | None, produtos: list[dict]) -> dict | None:
+    """'acetamiprido', 'metamifope': nome é só o ingrediente ativo e o cadastro não tem linha com esse nome.
+    Usa a formulação mais comum desse ingrediente que combina com a unidade da dose (sempre pede confirmação)."""
+    k = _ai_chave(chave)
+    linhas = _mapa_ingredientes(produtos).get(k) if len(k) >= 5 else None
+    if not linhas:
+        return None
+    contagem = _formas_do_ingrediente(k, unidade, produtos)
+    sem_unidade = not contagem
+    if sem_unidade:  # nenhuma formulação compatível com a unidade: mostra a mais comum e avisa
+        contagem = {}
+        for r in linhas:
+            f = (r.get("formulacao") or "").upper()
+            contagem[f] = contagem.get(f, 0) + 1
+    form = max(contagem, key=lambda f: (contagem[f], f))
+    base = next(r for r in linhas if (r.get("formulacao") or "").upper() == form)
+    achado = dict(base)
+    achado.update(formulacao=form, posicao=str(_FORMULACAO_PARA_POSICAO[form]), registro_mapa="", nome=chave.title(),
+                  nomes_alternativos="", fonte="nome genérico (ingrediente ativo do cadastro)", data_conferencia="pendente",
+                  _alerta=(f"nome genérico — só cadastrado como {form}, mas a unidade é {unidade} — confirme a formulação"
+                           if sem_unidade and unidade else f"nome genérico — formulação {form} (a mais comum desse ingrediente) — confirme"))
+    return achado
+
+
 def _por_prefixo(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg) -> dict | None:
     """'Premio Star' -> 'Premio': o nome cadastrado é o começo do que foi digitado (variante da mesma marca).
     Não vale o inverso nem o meio do nome ('Now Force' não é 'Force'; 'Azimut' não é 'Azimut Supra')."""
@@ -438,17 +502,42 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
 
     base = _tokens_base(chave)
     if base:
-        pares = [(n, p) for n, p in cands if _tokens_base(n) == base]
-        so_nome = [(n, p) for n, p in pares if n == _chave_busca(p["nome"])]
-        pares = so_nome or pares  # a linha que TEM esse nome vale mais que a que só o tem como apelido
+        pares_todos = [(n, p) for n, p in cands if _tokens_base(n) == base]
+        so_nome = [(n, p) for n, p in pares_todos if n == _chave_busca(p["nome"])]
         digitados = {t for t in chave.split() if re.fullmatch(r"[\d,.%]+", t)}
-        if digitados:  # "aldicarb 15" prefere a linha que tem o 15, não a do 150
-            com_numero = [(n, p) for n, p in pares if digitados <= set(n.split())]
-            pares = com_numero or pares
+
+        def _filtra_numero(lista):
+            if not digitados:
+                return lista
+            # "aldicarb 15" prefere a linha que tem o 15, não a do 150
+            com_numero = [(n, p) for n, p in lista if digitados <= set(n.split())]
+            if com_numero:
+                return com_numero
+            if len(" ".join(base)) < 4:
+                # nome curto + número que não existe no cadastro ('T 35' x 'T-77'): é outro produto, não erro de digitação
+                return [(n, p) for n, p in lista if not any(re.fullmatch(r"[\d,.%]+", t) for t in n.split())]
+            return lista  # nome longo: o número pode ser só erro de digitação ('Rufast 1000 EC' = 'Rufast 100 EC')
+
+        pares = _filtra_numero(so_nome or pares_todos)  # a linha que TEM esse nome vale mais que a que só o tem como apelido
         iguais = _linhas_unicas([p for _, p in pares])
+        if iguais and unidade and all(_conflita(p, unidade, None) for p in iguais):
+            # 'Roundup 480' em litros: o cadastro de nome igual é WG, mas um apelido da versão líquida combina com a unidade
+            alt = _linhas_unicas([p for _, p in _filtra_numero(pares_todos) if not _conflita(p, unidade, None)])
+            iguais = alt or iguais
         if iguais:
             if len({(p.get("formulacao") or "").upper() for p in iguais}) == 1:
-                return _melhor_match(iguais, unidade)
+                escolhido = _melhor_match(iguais, unidade)
+                if _conflita(escolhido, unidade, None) and all(_eh_generico(p, chave) for p in iguais):
+                    ajustado = _generico_pela_unidade(escolhido, unidade, produtos)  # 'captana' em mL não pode ser o WP
+                    if ajustado:
+                        return ajustado
+                # a sigla escrita ('Audace 850 WG') contradiz o único cadastro achado ('Audace' = SL): não é em silêncio
+                dica = _sigla_dica(chave, formulacao_msg)
+                forma = (escolhido.get("formulacao") or "").upper()
+                if dica and dica in _FORMULACAO_PARA_POSICAO and forma in _FORMULACAO_PARA_POSICAO and dica != forma:
+                    escolhido = dict(escolhido)
+                    escolhido["_alerta"] = f"você escreveu {dica}, mas o cadastro de {escolhido['nome']} é {forma} — confirme"
+                return escolhido
             # linhas com formulações diferentes: vale a sigla escrita junto do nome ou na mensagem
             dicas = {t.upper() for t in chave.split() if t in _SIGLAS_NOME}
             if formulacao_msg:
@@ -456,6 +545,12 @@ def buscar_produto(nome: str, produtos: list[dict], unidade: str | None = None, 
             filtradas = [p for p in iguais if (p.get("formulacao") or "").upper() in dicas]
             if filtradas and len({(p.get("formulacao") or "").upper() for p in filtradas}) == 1:
                 return _melhor_match(filtradas, unidade)
+
+    # Só o ingrediente ativo ('acetamiprido'), sem linha com esse nome: formulação pela unidade, com confirmação
+    # (antes da busca aproximada, que trocaria 'metiram' por um biológico de nome parecido)
+    por_ingr = _por_ingrediente(chave, unidade, produtos) if _colada else None
+    if por_ingr:
+        return por_ingr
 
     # "Adjuvante <marca desconhecida>": cai no adjuvante genérico
     if chave.startswith("adjuvante "):
@@ -530,7 +625,9 @@ def _escolher_na_colisao(linhas: list[dict], escolha: str) -> dict | None:
         f = (p.get("formulacao") or "").upper()
         if f == escolha or (escolha == "OLEO" and f.startswith("OLEO")):
             return p
-    return None
+    # a sigla escrita está no NOME do produto registrado ('Cartugen Max SC' é BIO_VIRAL, mas o nome leva SC)
+    pelo_nome = [p for p in linhas if not _eh_auxiliar_de_calda(p) and escolha.lower() in _normalizar(p["nome"]).split()]
+    return pelo_nome[0] if len(pelo_nome) == 1 else None
 
 
 def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) -> list[dict]:
@@ -577,23 +674,39 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) ->
             # Unidade sólida (kg/g) com formulação líquida → força WG
             unidade_item = (item.get("unidade") or "").lower()
             form_info = (info.get("formulacao") or "").upper()
-            if unidade_item in ("kg", "g") and form_info in _FORM_LIQUIDA:
+            if unidade_item in ("kg", "g", "gr") and form_info in _FORM_LIQUIDA and not info.get("_alerta"):
+                # nome genérico ('glufosinato', 'pirimifós-metil') e o cadastro tem versão sólida: usa essa, não força WG
+                ajustado = (_generico_pela_unidade(info, unidade_item, produtos)
+                            if _eh_generico(info, _chave_busca(item["produto"])) else None)
+                if ajustado:
+                    info = ajustado
+                    form_info = (info.get("formulacao") or "").upper()
+            if unidade_item in ("kg", "g", "gr") and form_info in _FORM_LIQUIDA:
                 info = dict(info)
+                if not info.get("_alerta") and not info.get("_corrigido_para"):
+                    # não é silencioso: o cadastro diz que é líquido e a dose veio em kg/g
+                    info["_alerta"] = f"dose em {unidade_item} mas o cadastro é {form_info} — tratado como WG, confirme"
                 info["formulacao"] = "WG"
                 info["posicao"] = _FORMULACAO_PARA_POSICAO["WG"]
+            if unidade_item in ("l", "lt", "ml") and form_info in _FORM_SOLIDA and not info.get("_alerta") and not info.get("_corrigido_para"):
+                info = dict(info)  # produto sólido com dose em litro/mL: mantém o cadastro, mas pede conferência
+                info["_alerta"] = f"dose em {item.get('unidade')} mas o cadastro é {form_info} (sólido) — confirme"
             resultado.append({
                 **item,
                 "posicao": int(info["posicao"]),
                 "formulacao": info["formulacao"],
                 "registro_mapa": info["registro_mapa"],
                 "fonte": info.get("fonte", ""),
-                "pendente": "pendente" in info.get("data_conferencia", "") or bool(info.get("_corrigido_para") or info.get("_forma_msg")),
+                "pendente": "pendente" in info.get("data_conferencia", "") or bool(info.get("_corrigido_para") or info.get("_forma_msg") or info.get("_forma_unidade") or info.get("_alerta")),
                 "_principio_ativo": _normalizar(info.get("principio_ativo", "") or ""),
                 "_nome_cadastrado": _normalizar(info.get("nome", "") or ""),
                 **({"alerta_pendente": f"nome interpretado como {info['_corrigido_para']} — confirme"}
                    if info.get("_corrigido_para") else {}),
                 **({"alerta_pendente": f"nome genérico — formulação {info['formulacao']} informada na mensagem"}
                    if info.get("_forma_msg") else {}),
+                **({"alerta_pendente": f"nome genérico — formulação {info['formulacao']} escolhida pela unidade da dose — confirme"}
+                   if info.get("_forma_unidade") else {}),
+                **({"alerta_pendente": info["_alerta"]} if info.get("_alerta") else {}),
             })
             continue
 
@@ -703,13 +816,15 @@ def _24d_isolado(item: dict) -> bool:
     return _eh_24d(item) and not _eh_glifosato(item)
 
 
+_RE_ALLY = re.compile(r"\bally\b|metsulfur")  # 'Rally' (clorfenapir) e 'Tally' não são Ally
+
+
 def _eh_ally(item: dict) -> bool:
-    termos = ("ally", "metsulfuron", "metsulfurom")
-    return any(t in txt for txt in _textos_item(item) for t in termos)
+    return any(_RE_ALLY.search(txt) for txt in _textos_item(item))
 
 
 def _eh_fomesafen(item: dict) -> bool:
-    termos = ("fomesafen",)
+    termos = ("fomesaf",)  # o cadastro grava 'fomesafem' em 17 linhas
     nomes_marca = ("flexstar", "reflex")
     textos = _textos_item(item)
     if any(t in txt for txt in textos for t in termos):
@@ -721,17 +836,21 @@ def _eh_fomesafen(item: dict) -> bool:
 def _eh_graminicida_ec(item: dict) -> bool:
     """EC herbicidas graminicidas (pré-diluir com óleo, posicionar entre 2,4-D e Glifosato)."""
     nome = _normalizar(item["produto"])
+    if re.search(r"\bselect\b", nome):  # 'Select' (cletodim), mas não 'Selecto XL' (cinetina)
+        return True
     return any(x in nome for x in (
         "kennox", "clodinafop", "cyhalofop",
-        "cletodim", "cletodin", "clethodim", "select", "cartago",
+        "cletodim", "cletodin", "clethodim", "cartago",
         "haloxifop", "haloxyfop", "verdict", "gallant", "missil ultra", "viggie",
         "podium", "fenoxaprop", "fluazifop", "tepraloxydim",
     ))
 
 
+_RE_HEAT = re.compile(r"\bheat\b|saflufenacil")  # 'Heaton' (diquate) e 'Gardwheat' não são Heat
+
+
 def _eh_heat(item: dict) -> bool:
-    nome = _normalizar(item["produto"])
-    return any(x in nome for x in ("heat", "saflufenacil"))
+    return bool(_RE_HEAT.search(_normalizar(item["produto"])))
 
 
 def _dose_em_ml(item: dict) -> float:

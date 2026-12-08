@@ -808,11 +808,17 @@
       {grupo: 'Biologicos', opts: [['BIO_BACTERIANO','Bio Bacteriano (Bacillus subtilis / thuringiensis)'],['BIO_FUNGICO','Bio Fungico (Trichoderma / Beauveria / Metarhizium)'],['BIO_VIRAL','Bio Viral (Baculovirus / Granulovirus)']]},
     ];
 
-    function criarSelect(nomeProduto) {
+    function criarSelect(nomeProduto, dica) {
       const div = document.createElement('div');
       div.className = 'pergunta-item';
       const lbl = document.createElement('label');
       lbl.textContent = nomeProduto;
+      if (dica && dica.indexOf('nome igual em categorias diferentes') === 0) {
+        const sm = document.createElement('small');
+        sm.style.cssText = 'display:block;color:#92400E;font-weight:500;margin-top:2px;';
+        sm.textContent = 'Existe mais de um produto com esse nome. Escolha qual é: ' + dica.replace(/^[^(]*\(/, '').replace(/\)\s*—.*$/, '');
+        lbl.appendChild(sm);
+      }
       const sel = document.createElement('select');
       sel.dataset.produto = nomeProduto;
       const optVazio = document.createElement('option');
@@ -923,7 +929,7 @@
         if (precisamResposta.length > 0) {
           perguntasLista.innerHTML = '';
           precisamResposta.forEach(it => {
-            perguntasLista.appendChild(criarSelect(it.produto));
+            perguntasLista.appendChild(criarSelect(it.produto, it.pergunta));
           });
           perguntaForm.style.display = 'block';
           perguntaForm.scrollIntoView({ behavior: 'smooth' });
