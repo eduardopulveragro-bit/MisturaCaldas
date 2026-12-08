@@ -186,3 +186,18 @@ def test_alertas_reconhecem_marca_comercial_pelo_principio_ativo(monkeypatch):
     assert alertas(["Decorum", "Roundup Transorb R"], 40) == []  # alerta de vazão baixa foi retirado
     assert not any("VAZÃO" in a["mensagem"] for a in alertas(["Rumo", "Roundup Original Mais"], 40))
     assert any(a["nivel"] == "alto" for a in alertas(["Unizeb Gold", "Zafera"]))
+
+
+def test_mesmo_nome_em_categorias_diferentes_pergunta_qual_e(monkeypatch):
+    """Zoom existe como óleo (Nufarm) e como fungicida SC: sem sigla o app pergunta; a escolha ou a sigla decidem."""
+    import src.busca_produto as B
+    monkeypatch.setattr(B, "buscar_produto_ia", lambda n: None)
+
+    def run(nome, usr=None):
+        return ordenar_itens([{"produto": nome, "dose": 1, "unidade": "L", "base": "ha"}], usr)[0]
+
+    assert run("Zoom")["formulacao"] == "DESCONHECIDA" and "nome igual" in run("Zoom")["alerta_pendente"]
+    assert run("Zoom", {"Zoom": "OLEO"})["formulacao"] == "OLEO_MINERAL"
+    assert run("Zoom", {"Zoom": "SC"})["formulacao"] == "SC"
+    assert run("zoom sc")["formulacao"] == "SC" and run("Zoom óleo")["formulacao"] == "OLEO_MINERAL"
+    assert run("Kraton")["formulacao"] == "EC"  # Kraton é lufenuron, não adjuvante

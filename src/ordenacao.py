@@ -273,13 +273,13 @@ def _fonetico(chave: str, cands: list[tuple[str, dict]], unidade, formulacao_msg
     perto: list[tuple[int, dict, str, str, bool, bool]] = []  # (distancia no som, linha, letras do cadastro, letras digitadas, é o nome e não apelido)
     for q, cru_q in variantes:
         L = len(q)
-        if L < 4:
-            continue
-        tol = 1 if L <= 8 else 2 if L <= 14 else 3
+        if L < 3 or (L == 3 and len(cru_q) < 4):
+            continue  # som de 3 letras só vale para nome escrito com 4+ letras ('mees' = 'mess')
+        tol = 0 if L == 3 else 1 if L <= 8 else 2 if L <= 14 else 3
         bq = _bigramas(q)
         for k, bk, cn, p, base_c, eh_nome in _chaves_fonicas(cands):
             cru_c = base_c.replace(" ", "")
-            if abs(len(k) - L) > tol or (L == 4 and k[:1] != q[:1]):
+            if abs(len(k) - L) > tol or (L == 4 and k[:1] != q[:1]) or (L == 3 and k != q):
                 continue
             if nums and cn and not set(nums) <= set(cn):
                 continue  # número diferente = outro produto (240 x 480)
@@ -505,6 +505,34 @@ _FORM_ESPECIAL_POSICAO = {
 }
 
 
+def _eh_auxiliar_de_calda(p: dict) -> bool:
+    f = (p.get("formulacao") or "").upper()
+    return f in ("ADJUVANTE", "FERTILIZANTE") or f.startswith("OLEO")
+
+
+def _colisao_categoria(nome: str, produtos: list[dict]) -> list[dict]:
+    """O mesmo nome existe como adjuvante/óleo/fertilizante E como produto registrado (ex.: Zoom óleo x Zoom fungicida)?
+    Devolve as linhas em conflito (vazio se não há conflito)."""
+    base = _tokens_base(_chave_busca(nome))
+    if not base:
+        return []
+    linhas = _linhas_unicas([p for n, p in _candidatos(produtos) if _tokens_base(n) == base])
+    registrados = [p for p in linhas if not _eh_auxiliar_de_calda(p) and (p.get("registro_mapa") or "").strip()]
+    auxiliares = [p for p in linhas if _eh_auxiliar_de_calda(p)]
+    return linhas if registrados and auxiliares else []
+
+
+def _escolher_na_colisao(linhas: list[dict], escolha: str) -> dict | None:
+    escolha = (escolha or "").upper()
+    if not escolha:
+        return None
+    for p in linhas:
+        f = (p.get("formulacao") or "").upper()
+        if f == escolha or (escolha == "OLEO" and f.startswith("OLEO")):
+            return p
+    return None
+
+
 def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) -> list[dict]:
     """
     Ordena itens pela posição de adição na calda.
@@ -524,7 +552,26 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) ->
     resultado = []
 
     for item in itens:
-        info = buscar_produto(item["produto"], produtos, item.get("unidade"), item.get("formulacao"))
+        colisao = _colisao_categoria(item["produto"], produtos)
+        if colisao:
+            # nome igual em categorias diferentes: vale a formulação escolhida pelo usuário, a escrita na mensagem ou a sigla do nome
+            escolha = (_form_usr_lower.get(item["produto"].lower()) or item.get("formulacao")
+                       or _sigla_dica(_chave_busca(item["produto"]), None) or "")
+            info = _escolher_na_colisao(colisao, escolha)
+            if info is None:
+                resultado.append({
+                    **item,
+                    "posicao": 999,
+                    "formulacao": "DESCONHECIDA",
+                    "registro_mapa": "",
+                    "fonte": "",
+                    "pendente": True,
+                    "alerta_pendente": "nome igual em categorias diferentes ("
+                                       + " / ".join(f"{p['nome']}: {p['formulacao']}" for p in colisao) + ") — escolha qual é",
+                })
+                continue
+        else:
+            info = buscar_produto(item["produto"], produtos, item.get("unidade"), item.get("formulacao"))
 
         if info is not None:
             # Unidade sólida (kg/g) com formulação líquida → força WG

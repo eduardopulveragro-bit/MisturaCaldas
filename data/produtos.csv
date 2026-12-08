@@ -9,7 +9,7 @@ Ally,Ally 60 WG|Metsulfuron|Metsulfuron-metilico|Ally WG|Metsulfuron-methyl|Mets
 Priori Xtra,Priori Extra|Priori XTRA 500 SC|Quadris Xtra|Quadris Xtra SC,04903,SC,8,ADAPAR PR — bula PDF 2026,2026-11-24,azoxistrobina+ciproconazol
 Nomolt 150,Nomolt|Teflubenzuron|Nomolt 150 SC,,SC,8,placeholder removido - aguarda registro MAPA real,2024-01-10,teflubenzurom
 Óleo,Oleo|óleo|oleo,,OLEO,12,generico - uso quando tipo nao especificado,2026-12-04,
-Nimbus,Nimbus Oleo Mineral|Oleo mineral|Oleo Mineral|Assist|Agefix|Miner Oil|Lupoil|Attach|Naturoleo|Assist Oleo Mineral,,OLEO_MINERAL,12,placeholder removido - aguarda registro MAPA real,2024-01-10,oleo mineral
+Nimbus,Nimbus Oleo Mineral|Oleo mineral|Oleo Mineral|Assist|Agefix|Miner Oil|Lupoil|Attach|Naturoleo|Assist Oleo Mineral,,OLEO_MINERAL,12,placeholder removido - aguarda registro MAPA real,2024-01-10,hidrocarbonetos
 Agral,Agral 90|Espalhante adesivo Agral|Espalhante|Espalhante adesivo|Surfactante|Espalhante molhante|Nonionic|Non-ionic surfactant|Surfactante nao ionico,,ADJUVANTE,2,placeholder removido - aguarda registro MAPA real,2024-01-10,
 Derosal Plus,Derosal|Carbendazim tiram,,SC,8,placeholder removido - aguarda registro MAPA real,2024-01-10,carbendazim+tiram
 Karate Zeon,Karate|Lambda-cialotrina|Lambda|Surrateiro|Kaiso|Kaiso 250 CS|Kaiso Sorbie|Karate Zeon CS|Warrior|Hallmark|Hallmark Zeon|Lambda-cyhalothrin,,CS,7,placeholder removido - aguarda registro MAPA real,2024-01-10,lambda-cialotrina
@@ -23,7 +23,7 @@ Mancozeb,Manzate|Mancozebe|Vondozeb|Mancozeb 800 WP|Dithane 800|Dithane WP|Ditha
 "2,4-D Amina","2,4-D|DMA 806|2.4D|2.4-D|2.4 D|2.4d|2.4 d|2,4-D Amine|DMA Amine|24D|24 D|24-D",,SL,16,"nome generico - 2,4-D amina (varias marcas); marcas comerciais tem linha propria",2026-12-06,"2,4-D"
 Decanto,Decanto Prime,09826,WG,6,Revista Cultivar - Rainbow Defensivos Agrícolas Ltd - registro MAPA 09826 (herbicida),2026-12-04,saflufenacil
 Heat,Heat 70 WG|Kixor|DuPont Kixor,1013,WG,6,Siagro ADAPAR 2025,2026-11-24,saflufenacil
-Áureo,Aureo|Áureo Nufarm|Áureo Óleo|Aureo Oleo,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo vegetal soja
+Áureo,Aureo|Áureo Nufarm|Áureo Óleo|Aureo Oleo,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,éster metílico de soja
 Dessek,,,ADJUVANTE,2,adjuvante condicionador de calda,2026-10-09,
 Triclon,Triclopyr|Triclon EC,17208,EC,11,Siagro ADAPAR 2025,2026-11-24,triclopir-butotilico
 Cofenrin,Coferin|Bifentrina Coferin|Insectrin|Orsa|Indotrin,06922,EC,11,pesquisa web — registro MAPA 06922 bifentrina 400g/L,2026-10-13,bifentrina
@@ -32,11 +32,11 @@ Bivack,Bivak|Bivack EC,15222,EC,11,Siagro ADAPAR 2025,2026-11-24,carfentrazona-
 Terrador,Terrador 339 SC|Tiafenacil,32922,SC,8,Revista Cultivar/Agrolink - Ouro Fino - registro MAPA 32922 (herbicida) + bula,2026-12-05,tiafenacil
 Glufosinato,Glufusinato|Glufosinato de amonio|Trusinate|Glufosinate|Glufosinato amonio SL|Glufosinate-ammonium|Glufosinate ammonium,40418,SL,16,Siagro ADAPAR 2025,2026-11-24,glufosinato
 Glufosinato WG,Serpens|Serpens 800 WG|Audace WG|Glufosinate 850 WG,23023,WG,6,Siagro ADAPAR 2025,2026-11-24,glufosinato
-Li 700,Li700|LI 700|LI-700,,ADJUVANTE,2,adjuvante condicionador de calda,2026-10-09,
+Li 700,Li700|LI 700|LI-700|LI 700 Loveland,,ADJUVANTE,2,adjuvante condicionador de calda | empresa: Loveland (lista do administrador),2026-10-09,
 Curbix,Curbix 200 SC|Etiprole,10806,SC,8,Siagro ADAPAR 2025,2026-11-24,etiprole
 Aclamado,Aclamado BR|Atrazina|Atrazina 500|Atrazina SC|Atrazina Nortox|Gesaprim 500|Atrazinax|Atrazinax 500 SC|Atrazinax Nortox|Gesaprim|Herbazin|Herbazin 500 SC|Gesaprim 500 SC|Atrazine|Atrazine SC,712,SC,8,Siagro ADAPAR 2025,2026-11-24,atrazina
 Methos,Methos 960 TM|S-metolacloro|Dual Gold 960 EC|S-Metolachlor|Metolachlor,27922,EC,11,Siagro ADAPAR 2025,2026-11-24,s-metolacloro
-Ativon,Ativon Adjuvante,,ADJUVANTE,2,adjuvante condicionador de calda,2026-10-09,
+Ativon,Ativon Adjuvante|Ativon Pulveragro,,ADJUVANTE,2,adjuvante condicionador de calda | empresa: Pulveragro (lista do administrador),2026-10-09,lecitina+ácido propiônico
 Cartago,Cartago EC|Cletodim Cartago,19018,EC,11,Siagro ADAPAR 2025,2026-11-24,cletodim
 Diflumax,Diflumax 240 SC,162017,SC,8,Siagro ADAPAR 2025,2026-11-24,diflubenzurom
 Ademir Wet,Ademir,,ADJUVANTE,2,adjuvante condicionador de calda,2026-10-09,
@@ -54,7 +54,7 @@ Flumioxazina,Flumioxazin|Valor|Valor WG|Valor Nufarm,19425,SC,8,Siagro ADAPAR 20
 Flumizin,Flumyzin|Flumyzin 500|Flumyzyn,22617,SC,8,Siagro ADAPAR 2025,2026-11-24,flumioxazina
 Stone,Stone Herbicida|Stone Nufarm,1116,SC,8,Revista Cultivar/MAPA - FMC Química do Brasil Ltda. - registro MAPA 1116,2026-12-05,diurom+sulfentrazona
 Diquat,Diquate|Diquat 200 SL,34621,SL,16,Siagro ADAPAR 2025,2026-11-24,diquate
-Auron,,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo vegetal
+Auron,,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,óleo metilado de soja
 Abamectina,Abamectin|Kraft|Abamectin CCAB|Vertimec 18 CE|Vertimec Gold 18 EC,29617,EC,11,Siagro ADAPAR 2025,2026-11-24,abamectina
 Vertimec,,618895,SC,8,Siagro ADAPAR 2025,2026-11-24,abamectina
 Teburaz,Teburaz CI|Azoxistrobina+Tebuconazol,20420,SC,8,Siagro ADAPAR 2025,2026-11-24,azoxistrobina+tebuconazol
@@ -71,7 +71,7 @@ Xeque Mate SG,Glifosato SG,10023,SG,3,Siagro ADAPAR 2025,2026-11-24,glifosato
 Atrazina WG,Atranex WG|Coyote WG|Proof|Herbitrin|Atrazina Nortox WG|Bloqueio|Atranex,2999,WG,6,Siagro ADAPAR 2025,2026-11-24,atrazina
 Haloxifop,Haloxifope|Haloxyfop|Verdict|Gallant|Halox|Verdão,29217,EC,11,Siagro ADAPAR 2025,2026-11-24,haloxifop
 Paxeo,Paxeo WG,28021,WG,6,ADAPAR PR — bula PDF 2026,2026-11-24,halauxifeno-metil+diclosulam
-Oxyon,,,OLEO_MINERAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo mineral
+Oxyon,,,OLEO_MINERAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,óleo mineral
 Nativo,Nativo SC|Nativo Bayer|Trifloxistrobina|Nativo 325 SC|Nativo Top|Trifloxystrobin|Trifloxystrobin SC,205,SC,8,Siagro ADAPAR 2025,2026-11-24,trifloxistrobina+tebuconazol
 Aproach Prima,Aproach|Aproach SC|Aproach Prima SC|Picoxistrobina+Ciproconazol SC|Acanto Plus|Acanto Plus SC|Acanto|Picoxistrobina|Picoxystrobin,9107,SC,8,Siagro ADAPAR 2025,2026-11-24,picoxistrobina+ciproconazol
 Sphere Max,Sphere|Esfera Max|Cruse SC|Cruse,8608,SC,8,Siagro ADAPAR 2025,2026-11-24,trifloxistrobina+ciproconazol
@@ -194,7 +194,7 @@ Imunit,Imunit SC|Imunit Syngenta|lambda-clorantraniliprole|clorantraniliprole+la
 Minecto Pro,Minecto|Minecto SE,01020,SC,8,Revista Cultivar - Syngenta Proteção de Cultivos Lt - registro MAPA 01020 (acaricida/inseticida),2026-12-04,ciantraniliprole+abamectina
 Cabrio Top,Cabrio|Cabrio WG|Cabrio EC|Piraclostrobina+Metiram|Piraclostrobina+Metiramate|Cabrio EC BASF,1303,WG,6,Siagro ADAPAR 2025,2026-11-24,metiram+piraclostrobina
 Revus,Revus SC|Mandipropamida,10308,SC,8,Siagro ADAPAR 2025,2026-11-24,mandipropamida
-Break Thru,BreakThru|Break-Thru|Breakthru|Silicone|Adjuvante Silicone|Siliconado|Organosilicone|Organossilicone,,ADJUVANTE,2,adjuvante siliconado super espalhante Evonik — muito usado em drone,2026-10-13,surfactante siliconado
+Break Thru,BreakThru|Break-Thru|Breakthru|Silicone|Adjuvante Silicone|Siliconado|Organosilicone|Organossilicone,,ADJUVANTE,2,adjuvante siliconado super espalhante Evonik — muito usado em drone,2026-10-13,organosilicone
 Dash HC,Dash|Dash BASF,,ADJUVANTE,2,adjuvante oleoso BASF — muito usado com graminicidas,2026-10-13,
 Lanzar,Lanzar Adjuvante,,ADJUVANTE,2,adjuvante espalhante adesivo Arysta,2026-10-13,
 Silwet,Silwet Gold,,ADJUVANTE,2,adjuvante siliconado Momentive,2026-10-13,surfactante siliconado
@@ -204,13 +204,13 @@ Hussar,Hussar WG|Hussar Plus|Iodosulfurom,01404,WG,6,Revista Cultivar/MAPA - Bay
 Equip Plus,Equip|Equip WG,011401,WG,6,ADAPAR PR — bula PDF 2026,2026-11-24,foramsulfurom+iodosulfurom
 Accent,Nicosulfurom WG|Nicossulfuron|Nicosulfuron|Saurus|Saurus WG,5806,WG,6,Revista Cultivar/MAPA - CTVA Proteção de Cultivos Ltda - - registro MAPA 5806,2026-12-05,nicossulfurom
 Brodal,Brodal SC|Brodal Bayer|Diflufenican,12925,SC,8,Agrolink - Bayer - registro MAPA 12925 (herbicida),2026-12-05,diflufenican
-Cytron,Cytron|Cytron óleo laranja|Cytron oleo|Citron oleo,,OLEO_LARANJA,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,d-limoneno
+Cytron,Cytron|Cytron óleo laranja|Cytron oleo|Citron oleo|Cytron Pulveragro,,OLEO_LARANJA,12,adjuvante/óleo mineral-vegetal - verificar MAPA | empresa: Pulveragro (lista do administrador),2026-11-24,d-limoneno+dispersantes
 Tec Catp 2.8,Catp|Catp 2.8|Tec Catp|Comando BT|Cat P|Cat-P,8323,BIO_BACTERIANO,20,inseticida biológico Solubio — bula ADAPAR/PR 2024,2026-10-16,Bacillus thuringiensis kurstaki CBMAI 1398
 Calaris,Calaris SC|Calaris Syngenta,9419,SC,8,herbicida SC Syngenta — mesotrione+atrazine — milho,2026-10-16,mesotrione+atrazine
 biooleo,Bio Óleo|Biooleo|Bio-Oleo,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo vegetal
 Strong,Strong Nutricional|Strong Foliar,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,complexo de nutrientes
 Leaf,Leaf Foliar|Leaf Nutricional,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,complexo de nutrientes
-Actron,Actron Adjuvante,,ADJUVANTE,2,adjuvante condicionador de calda,2026-10-16,
+Actron,Actron Adjuvante|Actron Pulveragro,,ADJUVANTE,2,adjuvante condicionador de calda | empresa: Pulveragro (lista do administrador),2026-10-16,tensoativos multifuncionais
 Dipel,Dipel WG|Dipel WP|Dipel SC|Bacillus thuringiensis|Bt,4519,BIO_BACTERIANO,20,inseticida biológico Sumitomo — Bt kurstaki,pendente (2026-10-16),Bacillus thuringiensis kurstaki
 Agree,Agree SC|Agree WG|Bt WG,4421,BIO_BACTERIANO,20,inseticida biológico UPL — Bt aizawai,pendente (2026-10-16),Bacillus thuringiensis aizawai
 Trichodermil,Trichodermil SC|Trichodermil 1306,19112,BIO_FUNGICO,21,fungicida biológico Koppert — Trichoderma,pendente (2026-10-16),Trichoderma harzianum
@@ -352,7 +352,7 @@ Starane Ultra EC,Starane Ultra|Starane 250|Fluroxipir ester EC|Fluroxipir,31024,
 Velpar 75 WG,Velpar WG|Hexazinona+Diuron WG|Hexazinona 75 WG,,WG,6,pesquisa web — herbicida cana WG,2026-11-11,hexazinona+diuron
 Lorsban 750 BR WG,Lorsban WG|Clorpirifos 750 WG,,WG,6,pesquisa web — cadastro manual,2026-11-11,clorpirifos
 Natur Oil,Natur'l Oil|Natural Oil|Óleo Natural adjuvante|Oleo Natural,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo vegetal
-Zoom,Zoom Nufarm|Zoom Oil|Zoom Óleo|Zoom adjuvante oleo,14907,SC,8,MAPA/Agrofit - Sinon do Brasil Ltda. - registro MAPA 14907 (fungicida),2026-12-07,flutriafol
+Zoom SC,Zoom fungicida|Zoom flutriafol|Zoom Sinon,14907,SC,8,MAPA/Agrofit - Sinon do Brasil Ltda. - registro MAPA 14907 (fungicida),2026-12-07,flutriafol
 Lannate Oil,Lannate Oleo|LannatOil,,OLEO_MINERAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo mineral
 Orobor Óleo,Orobor Oleo|Orobor|Orobor adjuvante,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo vegetal
 Molibdenio SL,Molibdenio foliar|Molibdato amonio SL|Molibdenio 100|Mo SL|Molybdenum|Molibdeno|Molibdenio quelado,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,molibdenio
@@ -436,10 +436,10 @@ Aminoácido SL,Aminoacido SL|Aminoácido hidrolisado|Peptídeo foliar,,FERTILIZA
 Fulvato de Potassio,Fulvato K|Fulvato potassio SL|Potassium Fulvate|Acido Fulvico|Fulvic acid|Acido Fulvico SL,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,acido fulvico+potassio
 Humato de Potassio,Humato de K|Humato potassio SL|Potassium Humate|Acido Humico|Humic acid|Acido Humico SL|Humate SL,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,acido humico+potassio
 PhospH SL,PhospH|Phosph SL|Fosforo+pH adjuvante,,ADJUVANTE,2,pesquisa web — adjuvante acidificante fosforo,2026-11-11,fosforo+acidificante
-Fulltec,Fulltec Syngenta|Fulltec adjuvante|Fulltec silicone|Fulltec espalhante,,ADJUVANTE,2,cadastro manual — adjuvante siliconado super espalhante Syngenta,2026-11-16,surfactante siliconado
+Fulltec,Fulltec Syngenta|Fulltec adjuvante|Fulltec silicone|Fulltec espalhante|Fulltec Spraytec,,ADJUVANTE,2,cadastro manual — adjuvante siliconado super espalhante Syngenta | empresa: Spraytec (lista do administrador),2026-11-16,surfactante siliconado
 Cohere,Cohere Corteva|Cohere Dow|Cohere adjuvante|Cohere oleo metilado|Cohere MSO|Oleo metilado,,ADJUVANTE,2,cadastro manual — adjuvante oleo canola metilado Corteva,2026-11-16,oleo de canola metilado
 Encourage,Encourage Syngenta|Encourage silicone|Encourage adjuvante,,ADJUVANTE,2,cadastro manual — adjuvante siliconado Syngenta,2026-11-16,surfactante siliconado
-Orion,,10601,WG,6,MAPA/Agrofit - UPL do Brasil Indústria e Comércio de Insumos - registro MAPA 10601 (herbicida),2026-12-07,amicarbazona
+Orion WG,Orion herbicida|Orion amicarbazona,10601,WG,6,MAPA/Agrofit - UPL do Brasil Indústria e Comércio de Insumos - registro MAPA 10601 (herbicida),2026-12-07,amicarbazona
 Plex Silicone,Plex|Plex Silicone Nufarm|Plex adjuvante,,ADJUVANTE,2,cadastro manual — adjuvante siliconado Nufarm,2026-11-16,surfactante siliconado
 Natur'l Wet,Naturwet|Natur Wet|Natur l Wet|Oleo Natural Espalhante,,ADJUVANTE,2,cadastro manual — adjuvante oleo+espalhante,2026-11-16,oleo vegetal+surfactante
 Ninfas SC,Ninfas|Ninfas Ouro Fino|Tiametoxam+Bifentrina SC,,SC,8,pesquisa web — inseticida SC Ouro Fino,2026-11-11,tiametoxam+bifentrina
@@ -958,12 +958,12 @@ Loyant,Loyant EC Corteva|Florpirauxifen-benzil EC|Loyant Corteva,,EC,11,ADAPAR 2
 Provence 750 WG,Provence 750 WG|Provence WG|Isoxaflutol 750|Provence Bayer,,WG,6,Agrolink confirmado - Bayer isoxaflutol 750 g/kg,2026-11-25,isoxaflutol
 Provence Total,Provence Total SC|Provence Total Bayer|Indaziflam+Isoxaflutol cana,,SC,8,Agrolink confirmado - Bayer indaziflam+isoxaflutol cana,2026-11-25,indaziflam+isoxaflutol
 Provisia 50 EC,Provisia EC BASF|Imazamox Clearfield EC|Imazamox BASF,02320,EC,11,Revista Cultivar/MAPA - Basf S.A.  São Paulo - registro MAPA 02320,2026-12-05,quizalofope-p-etílico
-Addit,Addit Syngenta|Addit adjuvante|Oleo metilado soja Syngenta,2708,SL,16,MAPA/Agrofit - Sumitomo Chemical Brasil Indústria Química S. - registro MAPA 2708 (herbicida),2026-12-07,"2,4-d-trietanolamina+picloram"
+Addit SL,"Addit herbicida|Addit 2,4-D|Addit Sumitomo",2708,SL,16,MAPA/Agrofit - Sumitomo Chemical Brasil Indústria Química S. - registro MAPA 2708 (herbicida),2026-12-07,"2,4-d-trietanolamina+picloram"
 Compress,Compress Nufarm|Compress adjuvante|Oleo vegetal metilado Nufarm,,ADJUVANTE,2,ADAPAR 2026,2026-11-25,oleo vegetal metilado
 Zelia,Zelia SC Bayer|Mesotrione Nicossulfuron SC|Zelia milho,,SC,8,ADAPAR 2026,2026-11-25,mesotrione+nicossulfuron
 Cletodim Oleum Nortox,Cletodim Oleum|Cletodim oleo Nortox EC|Cletodim oleo,,EC,11,ADAPAR 2026,2026-11-25,cletodim+oleo mineral
 Avenue Ultra,Avenue Ultra EC BASF|Avenue BASF|Clodinafop-propargil EC,,EC,11,ADAPAR 2026,2026-11-25,clodinafop-propargil
-Cartugen Max,cartugen,43424,BIO_VIRAL,22,MAPA/Agrofit - Agbitech Controles Biológicos Ltda - registro MAPA 43424 (inseticida microbiológico),2026-12-07,spodoptera frugiperda multiple nucleopolyhedrovirus
+Cartugen Max SC,Cartugen Max inseticida|Cartugen Max baculovirus,43424,BIO_VIRAL,22,MAPA/Agrofit - Agbitech Controles Biológicos Ltda - registro MAPA 43424 (inseticida microbiológico),2026-12-07,spodoptera frugiperda multiple nucleopolyhedrovirus
 Sulfato de Cobalto,cobalto sulfato,,FERTILIZANTE,18,usuario,2026-11-25,cobalto
 Molibdato de Sodio,molibdato de sodio|molibdato,,FERTILIZANTE,18,usuario,2026-11-25,molibdenio
 Sulfato de Magnesio,sulfato magnesio|sal de epsom|magnésio sulfato,,FERTILIZANTE,18,usuario,2026-11-25,magnesio
@@ -5864,3 +5864,74 @@ Uniko,,08623,WG,6,MAPA/Agrofit - Rawell Agro Ltda - registro MAPA 08623 (cupinic
 Willonato,,27825,SL,16,MAPA/Agrofit - Willowood Agriscience Representação Comercial - registro MAPA 27825 (herbicida),2026-12-07,glufosinato - sal de amônio
 Ykatu Ultra,,49925,SC,8,MAPA/Agrofit - Albaugh Agro Brasil Ltda.- São Paulo - registro MAPA 49925 (inseticida),2026-12-07,acetamiprido
 Zarimox,,31726,WG,6,MAPA/Agrofit - Rainbow Defensivos Agrícolas Ltda.- Porto Ale - registro MAPA 31726 (herbicida),2026-12-07,flumioxazina+imazetapir
+Zoom,Zoom Nufarm|Zoom Oil|Zoom Óleo|Zoom adjuvante oleo,,OLEO_MINERAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo mineral
+Orion,Orion Nufarm|Orion silicone|Orion adjuvante siliconado,,ADJUVANTE,2,cadastro manual — adjuvante siliconado Nufarm,2026-11-16,surfactante siliconado
+Addit,Addit Syngenta|Addit adjuvante|Oleo metilado soja Syngenta,,ADJUVANTE,2,ADAPAR 2026,2026-11-25,oleo metilado de soja
+Cartugen Max,cartugen,,FERTILIZANTE,18,usuario,2026-11-25,cobalto+niquel+molibdenio
+Helper,Helper adjuvante,,ADJUVANTE,2,usuario - adjuvante confirmado pelo administrador,2026-12-07,
+Actron Air,Actron Air Pulveragro,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Pulveragro,2026-12-07,
+TA 35,TA 35 Inquima,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Inquima,2026-12-07,
+TA 35 Gold Black,TA 35 Gold Black Inquima,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Inquima,2026-12-07,
+Adjust Herb,Adjust Herb Stoller,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Stoller,2026-12-07,
+Fulltec Max,Fulltec Max Spraytec,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Spraytec,2026-12-07,
+Fulltec Drone,Fulltec Drone Spraytec,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Spraytec,2026-12-07,
+Fulltec Xtreme,Fulltec Xtreme Spraytec,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Spraytec,2026-12-07,
+Helper Neutrum,Helper Neutrum ICL,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: ICL,2026-12-07,
+Helper Dessek,Helper Dessek ICL,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: ICL,2026-12-07,
+Helper Air,Helper Air ICL,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: ICL,2026-12-07,
+Helper Perenes,Helper Perenes ICL,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: ICL,2026-12-07,
+Tensor Max,Tensor Max ICL,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: ICL,2026-12-07,
+GRAP Super Gun,GRAP Super Gun Agrocete,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Agrocete,2026-12-07,
+GRAP Super Gun SR,GRAP Super Gun SR Agrocete,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Agrocete,2026-12-07,
+Disperse Ultra,Disperse Ultra Ubyfol,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Ubyfol,2026-12-07,
+Naft,Naft Vittia,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Vittia,2026-12-07,
+Poliflex,Poliflex Vittia,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Vittia,2026-12-07,
+Combine Max,Combine Max Vittia,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Vittia,2026-12-07,
+Pronto Três,Pronto Três Rigrantec,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Rigrantec,2026-12-07,
+Define,Define Rigrantec,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Rigrantec,2026-12-07,
+No Spuma,No Spuma Rigrantec,,ANTIESPUMANTE,19,lista do administrador - antiespumante - empresa: Rigrantec,2026-12-07,
+pH-5 Zn,pH-5 Zn Rigrantec,,CONDICIONADOR,2,lista do administrador - condicionador de calda - empresa: Rigrantec,2026-12-07,
+StimuSpray D,StimuSpray D Simbiose,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Simbiose,2026-12-07,
+StimuSpray F,StimuSpray F Simbiose,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Simbiose,2026-12-07,
+StimuSpray O,StimuSpray O Simbiose,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Simbiose,2026-12-07,
+Aplic Bem Herbicidas,Aplic Bem Herbicidas Nutriceler,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Nutriceler,2026-12-07,
+Aplic Bem Fungicidas,Aplic Bem Fungicidas Nutriceler,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Nutriceler,2026-12-07,
+Akro Fix,Akro Fix Nutriceler,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Nutriceler,2026-12-07,
+Attack Spray,Attack Spray Inovagro,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Inovagro,2026-12-07,
+Drop Guard,Drop Guard Inovagro,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Inovagro,2026-12-07,
+Bio Power,Bio Power Bione,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Bione,2026-12-07,
+AdjuVitta F7,AdjuVitta F7 Vittara,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Vittara,2026-12-07,
+Operate 4em1,Operate 4em1 Argho,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Argho,2026-12-07,
+Operate Plus,Operate Plus Argho,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Argho,2026-12-07,
+Leven ADJ EP,Leven ADJ EP Biomix,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Biomix,2026-12-07,
+Leven ADJ EP Premium,Leven ADJ EP Premium Biomix,,ADJUVANTE,2,lista do administrador - adjuvante - empresa: Biomix,2026-12-07,
+AdGreen,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (metilado de soja),2026-12-07,óleo vegetal metilado de soja
+Defensor Oil,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (metilado de soja),2026-12-07,óleo vegetal metilado de soja
+Chalten,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (vegetal metilado),2026-12-07,óleo vegetal vegetal metilado
+Viridian Max,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (vegetal metilado),2026-12-07,óleo vegetal vegetal metilado
+Octagon Oil,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (vegetal + metilado de soja),2026-12-07,óleo vegetal vegetal + metilado de soja
+Agr'Óleo,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (vegetal),2026-12-07,óleo vegetal vegetal
+Agrex Oil Vegetal,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (vegetal),2026-12-07,óleo vegetal vegetal
+Crop Oil,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (ésteres de ácidos graxos),2026-12-07,óleo vegetal ésteres de ácidos graxos
+Óleo Vegetal Du Fol,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (vegetal),2026-12-07,óleo vegetal vegetal
+Óleo Vegetal Samaritá,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (vegetal),2026-12-07,óleo vegetal vegetal
+GRAP Oil,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (vegetal),2026-12-07,óleo vegetal vegetal
+Fersoil,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (vegetal),2026-12-07,óleo vegetal vegetal
+Quimióleo,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (vegetal),2026-12-07,óleo vegetal vegetal
+Akro-D,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (vegetal),2026-12-07,óleo vegetal vegetal
+Leven ADJ Green,,,OLEO_VEGETAL,12,lista do administrador - óleo vegetal (óleo de neem),2026-12-07,óleo vegetal óleo de neem
+Wetcit,Wetcit Oro Agri,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Oro Agri,2026-12-07,óleo de laranja
+Wetcit Gold,Wetcit Gold Rovensa Next,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Rovensa Next,2026-12-07,óleo de laranja
+Oro-Star,Oro-Star Rovensa Next,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Rovensa Next,2026-12-07,óleo de laranja
+Oro-Cinetic,Oro-Cinetic Rovensa Next,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Rovensa Next,2026-12-07,óleo de laranja
+GRAP D-LIM,GRAP D-LIM Agrocete,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Agrocete,2026-12-07,óleo de laranja
+Auranttia,Auranttia Vittia,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Vittia,2026-12-07,óleo de laranja
+Nova Orange,Nova Orange Nova do Brasil,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Nova do Brasil,2026-12-07,óleo de laranja
+Torange,Torange Omega Agrobiotec,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Omega Agrobiotec,2026-12-07,óleo de laranja
+Orang,Orang Vitale Corp,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Vitale Corp,2026-12-07,óleo de laranja
+Orange Oil,Orange Oil Agrus,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Agrus,2026-12-07,óleo de laranja
+Operate Orange,Operate Orange Argho,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Argho,2026-12-07,óleo de laranja
+LimoVitta,LimoVitta Vittara,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Vittara,2026-12-07,óleo de laranja
+Leven ADJ,Leven ADJ Biomix,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Biomix,2026-12-07,óleo de laranja
+Leven ADJ Plus,Leven ADJ Plus Biomix,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Biomix,2026-12-07,óleo de laranja
+Action Invictus,Action Invictus Agro Moreira,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Agro Moreira,2026-12-07,óleo de laranja
