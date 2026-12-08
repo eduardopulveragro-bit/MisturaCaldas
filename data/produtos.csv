@@ -1,13 +1,13 @@
 nome,nomes_alternativos,registro_mapa,formulacao,posicao,fonte,data_conferencia,principio_ativo
 Roundup Original Mais,Roundup Original Mais CI|Original Mais|Roundup Mais|Original,1119,SL,16,consulta web - Monsanto/Bayer glifosato sal de diamonio 577 g/L - confirmar registro na bula,pendente (2026-12-04),glifosato (sal de diamônio)
-Roundup Original DI,Roundup|Glifosato|Glifosato Nufarm|Glifos|Original DI|Glyphosate|Glyphosate SL|Glyphosate isopropyl,,SL,16,placeholder removido - aguarda registro MAPA real,2024-01-10,glifosato
+Roundup Original DI,Roundup|Glifosato|Glifosato Nufarm|Glifos|Original DI|Glyphosate|Glyphosate SL|Glyphosate isopropyl,0513,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 0513 Roundup Original DI SL,2026-12-07,glifosato
 Engeo Pleno S,Engeo Pleno|Engeo Pleno CS|Engeo Pleno ZC|Tiametoxam Lambda-Cialotrina,6105,ZC,7,Bula Syngenta (16.02.2024) - registro MAPA 06105 - mistura de SC e suspensão de encapsulados (ZC),2026-12-04,tiametoxam+lambda-cialotrina
-Lannate BR,Lannate|Metomil|Lannate 215|Metomil SL|Lannate 215 SL,123860,SL,16,ADAPAR PR — bula PDF 2026,2026-11-24,metomil
+Lannate BR,Lannate|Metomil|Lannate 215|Metomil SL|Lannate 215 SL,1238603,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 1238603 Lannate BR SL,2026-12-07,metomil
 Opera Ultra,Opera Ultra BASF,9310,EC,11,"Bula BASF/ADAPAR - Opera Ultra EC, registro MAPA 9310 (fungicida)",2026-12-05,metconazol+piraclostrobina
 Score,Score 250 EC|Difenoconazol|Difo 250|Ditor|Kaori|Score Ultra|Difenoconazol EC|Difenconazol|Difenoconazole|Difeno,002894,EC,11,ADAPAR PR — bula PDF 2026,2026-11-24,difenoconazol
-Ally,Ally 60 WG|Metsulfuron|Metsulfuron-metilico|Ally WG|Metsulfuron-methyl|Metsulfuron methyl,,WG,6,placeholder removido - aguarda registro MAPA real,2024-01-10,metsulfuron-metilico
+Ally,Ally 60 WG|Metsulfuron|Metsulfuron-metilico|Ally WG|Metsulfuron-methyl|Metsulfuron methyl,2492,WG,6,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 2492 Ally WG,2026-12-07,metsulfuron-metilico
 Priori Xtra,Priori Extra|Priori XTRA 500 SC|Quadris Xtra|Quadris Xtra SC,04903,SC,8,ADAPAR PR — bula PDF 2026,2026-11-24,azoxistrobina+ciproconazol
-Nomolt 150,Nomolt|Teflubenzuron|Nomolt 150 SC,,SC,8,placeholder removido - aguarda registro MAPA real,2024-01-10,teflubenzurom
+Nomolt 150,Nomolt|Teflubenzuron|Nomolt 150 SC,01393,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 01393 Nomolt 150 SC,2026-12-07,teflubenzurom
 Óleo,Oleo|óleo|oleo,,OLEO,12,generico - uso quando tipo nao especificado,2026-12-04,
 Nimbus,Nimbus Oleo Mineral|Oleo mineral|Oleo Mineral|Assist|Agefix|Miner Oil|Lupoil|Attach|Naturoleo|Assist Oleo Mineral,,OLEO_MINERAL,12,placeholder removido - aguarda registro MAPA real,2024-01-10,hidrocarbonetos
 Agral,Agral 90|Espalhante adesivo Agral|Espalhante|Espalhante adesivo|Surfactante|Espalhante molhante|Nonionic|Non-ionic surfactant|Surfactante nao ionico,,ADJUVANTE,2,placeholder removido - aguarda registro MAPA real,2024-01-10,
@@ -30,7 +30,7 @@ Cofenrin,Coferin|Bifentrina Coferin|Insectrin|Orsa|Indotrin,06922,EC,11,pesquisa
 Cletodim,Cletodin|Select|Clethodim|Poker|Freno|Cletodim CHDS|Cletodim CCAB|Arrow 240 EC|Verdict 240 EC|Verdict,25224,EC,11,Siagro ADAPAR 2025,2026-11-24,cletodim
 Bivack,Bivak|Bivack EC,15222,EC,11,Siagro ADAPAR 2025,2026-11-24,carfentrazona-
 Terrador,Terrador 339 SC|Tiafenacil,32922,SC,8,Revista Cultivar/Agrolink - Ouro Fino - registro MAPA 32922 (herbicida) + bula,2026-12-05,tiafenacil
-Glufosinato,Glufusinato|Glufosinato de amonio|Trusinate|Glufosinate|Glufosinato amonio SL|Glufosinate-ammonium|Glufosinate ammonium,40418,SL,16,Siagro ADAPAR 2025,2026-11-24,glufosinato
+Glufosinato,Glufusinato|Glufosinato de amonio|Trusinate|Glufosinate|Glufosinato amonio SL|Glufosinate-ammonium|Glufosinate ammonium,,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA (registro inexistente),2026-12-07,glufosinato
 Glufosinato WG,Serpens|Serpens 800 WG|Audace WG|Glufosinate 850 WG,23023,WG,6,Siagro ADAPAR 2025,2026-11-24,glufosinato
 Li 700,Li700|LI 700|LI-700|LI 700 Loveland,,ADJUVANTE,2,adjuvante condicionador de calda | empresa: Loveland (lista do administrador),2026-10-09,
 Curbix,Curbix 200 SC|Etiprole,10806,SC,8,Siagro ADAPAR 2025,2026-11-24,etiprole
@@ -38,7 +38,7 @@ Aclamado,Aclamado BR|Atrazina|Atrazina 500|Atrazina SC|Atrazina Nortox|Gesaprim 
 Methos,Methos 960 TM|S-metolacloro|Dual Gold 960 EC|S-Metolachlor|Metolachlor,27922,EC,11,Siagro ADAPAR 2025,2026-11-24,s-metolacloro
 Ativon,Ativon Adjuvante|Ativon Pulveragro,,ADJUVANTE,2,adjuvante condicionador de calda | empresa: Pulveragro (lista do administrador),2026-10-09,lecitina+ácido propiônico
 Cartago,Cartago EC|Cletodim Cartago,19018,EC,11,Siagro ADAPAR 2025,2026-11-24,cletodim
-Diflumax,Diflumax 240 SC,162017,SC,8,Siagro ADAPAR 2025,2026-11-24,diflubenzurom
+Diflumax,Diflumax 240 SC,16207,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 16207 Diflumax SC SC,2026-12-07,diflubenzurom
 Ademir Wet,Ademir,,ADJUVANTE,2,adjuvante condicionador de calda,2026-10-09,
 Soberan,Soberam|Soberan 420 SC|Tembotriona,5108,SC,8,Siagro ADAPAR 2025,2026-11-24,tembotriona
 Kasumin,Kassumin|Kasumaiz|Casugamicina,1648702,SL,16,Siagro ADAPAR 2025,2026-11-24,casugamicina
@@ -56,7 +56,7 @@ Stone,Stone Herbicida|Stone Nufarm,1116,SC,8,Revista Cultivar/MAPA - FMC Químic
 Diquat,Diquate|Diquat 200 SL,34621,SL,16,Siagro ADAPAR 2025,2026-11-24,diquate
 Auron,,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,óleo metilado de soja
 Abamectina,Abamectin|Kraft|Abamectin CCAB|Vertimec 18 CE|Vertimec Gold 18 EC,29617,EC,11,Siagro ADAPAR 2025,2026-11-24,abamectina
-Vertimec,,618895,SC,8,Siagro ADAPAR 2025,2026-11-24,abamectina
+Vertimec,,618895,EC,11,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 618895 Vertimec 18 EC EC; MAPA 25519 Vertimec 84 SC SC,2026-12-07,abamectina
 Teburaz,Teburaz CI|Azoxistrobina+Tebuconazol,20420,SC,8,Siagro ADAPAR 2025,2026-11-24,azoxistrobina+tebuconazol
 Maragato,Maragato 500 EC,32421,EC,11,Siagro ADAPAR 2025,2026-11-24,propiconazol
 Sperto,Bright|Akom|Acetamiprido+Bifentrina,14617,WG,6,Siagro ADAPAR 2025,2026-11-24,acetamiprido+bifentrina
@@ -83,7 +83,7 @@ Alto 100,Alto|Alto EC|Ciproconazol|Ciproconazol EC|Ciproconazol Nortox SC|Ciproc
 Spider,Spider WG|Spider 840|Diclosulam WG|Diclosulam,5097,WG,6,Siagro ADAPAR 2025,2026-11-24,diclosulam
 Classic,Classic WG|Clorimuron|Clorimuron-etilico|Chlorimuron|Classic 250 WG|Classic 250 DF|Classic DF,938801,WG,6,Siagro ADAPAR 2025,2026-11-24,clorimuron-etilico
 Pacto,Pacto WG|Cloransulam|Cloransulam-metilico|Firstrate|Firstrate WG|FirstRate|Cloransulam Metilico,7398,WG,6,Siagro ADAPAR 2025,2026-11-24,cloransulam-metilico
-Callisto,Mesotriona SC|Mesotriona|Mesotrione|Mesotrione SC,28919,SC,8,Siagro ADAPAR 2025,2026-11-24,mesotriona
+Callisto,Mesotriona SC|Mesotriona|Mesotrione|Mesotrione SC,01004,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 01004 Callisto SC SC mesotriona 480 g/L,2026-12-07,mesotriona
 Pivot,Pivot SL|Pivot 240|Imazetapir,4713,SL,16,Siagro ADAPAR 2025,2026-11-24,imazetapir
 Connect,Connect SC|Connect Bayer|Imidacloprid|Imidacloprida|Imidacloprid beta-cyfluthrin|Beta-ciflutrina+Imidacloprido SC,4804,SC,8,Siagro ADAPAR 2025,2026-11-24,imidacloprido+beta-ciflutrina
 Premio,Premio Corteva,9109,SC,8,Siagro ADAPAR 2025,2026-11-24,clorantraniliprole
@@ -93,19 +93,19 @@ Orthene 750 BR,Orthene|Acefato|Acefato 750,2788394,SP,4,Siagro ADAPAR 2025,2026-
 Curyom 550 EC,Curyom|Curyom EC,8100,EC,11,Siagro ADAPAR 2025,2026-11-24,profenofos+lufenurom
 Intrepid 240 SC,Intrepid|Intrepid SC,699,SC,8,Siagro ADAPAR 2025,2026-11-24,metoxifenozida
 Certero,Certero SC|Certero Bayer|Triflumurom SC|Certero SC|Certero 480 SC,,SC,8,cadastro manual — produto comercial comum,2026-10-09,triflumurom
-Rimon,Rimon EC|Rimon 100|Novalurom EC|Novaluron EC|Novaluron|Novalurom,14511,EC,11,Siagro ADAPAR 2025,2026-11-24,novalurom
+Rimon,Rimon EC|Rimon 100|Novalurom EC|Novaluron EC|Novaluron|Novalurom,03900,EC,11,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 03900 Rimon 100 EC EC novalurom,2026-12-07,novalurom
 Pirate,Pirate BASF|Clorfenapir SC,5898,SC,8,Siagro ADAPAR 2025,2026-11-24,clorfenapir
 Regent,Regent 800 WG|Regent WG|Fipronil WG|Fipronil,5794,WG,6,Siagro ADAPAR 2025,2026-11-24,fipronil
 Larvin,Larvin 800 WG|Larvin WG|Tiodicarbe WG,4099,WG,6,Siagro ADAPAR 2025,2026-11-24,tiodicarbe
 Cipermetrina,Cipermil|Cypermethrin|Cypermethrin EC|Cypermetrina,4715,EC,11,Siagro ADAPAR 2025,2026-11-24,cipermetrina
 Aurora,Aurora 400 EC|Aurora EC|Carfentrazona|Carfentrazone EC|Spotlight Plus|Soja Brasil,4900,EC,11,Siagro ADAPAR 2025,2026-11-24,carfentrazona-etilica
-Trifluralina,Premerlin|Treflan|Trifluralina 600|Trifluralin,17718,EC,11,Siagro ADAPAR 2025,2026-11-24,trifluralina
+Trifluralina,Premerlin|Treflan|Trifluralina 600|Trifluralin,18893,EC,11,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 18893 Trifluralina EC; 5789 Premerlin 600 EC,2026-12-07,trifluralina
 Dimilin,Dimilin WP|Diflubenzurom WP|Dimilin 25 WP,1848591,WP,5,Siagro ADAPAR 2025,2026-11-24,diflubenzurom
 Evidence,Evidence 700 WG|Evidence WG|Imidacloprido WG|Imidacloprido,6294,WG,6,Siagro ADAPAR 2025,2026-11-24,imidacloprido
 Primestra Gold,Primestra|Primestra SC,8399,SC,8,Siagro ADAPAR 2025,2026-11-24,atrazina+s-metolacloro
 Tordon,"Tordon SL|Picloram|Tordon Ultra|2,4-D+Picloram|Picloram+2,4-D",358709,SL,16,Siagro ADAPAR 2025,2026-11-24,"2,4-D+picloram"
 Folicur,Folicur EC|Folicur 200|Tebuconazol|Tebuconazol Nortox|Tebuconazol 200 EC|Orius|Tebuzol 200 EC|Tebuconazole|Elite 200 EC|Elite Tebuconazol,2895,EC,11,Siagro ADAPAR 2025,2026-11-24,tebuconazol
-Cercobin,Cercobin SC|Cercobin 500|Tiofanato-metilico SC|Tiofanato Nortox SC|Thiophanate-methyl|Thiophanate SC,9318,SC,8,Siagro ADAPAR 2025,2026-11-24,tiofanato-metilico
+Cercobin,Cercobin SC|Cercobin 500|Tiofanato-metilico SC|Tiofanato Nortox SC|Thiophanate-methyl|Thiophanate SC,09318,WG,6,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 09318 Cercobin 875 WG WG tiofanato-metilico 875 g/kg,2026-12-07,tiofanato-metilico
 Opus,Opus SC|Opus BASF|Epoxiconazol SC|Epoxiconazol|Epoxiconazole|Epoxiconazole SC,26424,SC,8,Siagro ADAPAR 2025,2026-11-24,epoxiconazol
 Actara,Actara WG|Actara 250|Tiametoxam WG|Tiametoxam|Thiamethoxam WG|Thiamethoxam|Tiametoxam 250,10098,WG,6,Siagro ADAPAR 2025,2026-11-24,tiametoxam
 Boral,Boral SC|Boral 500|Sulfentrazona SC|Sulfentrazone|Sulfentrazona|Sulfentrazon,7495,SC,8,Siagro ADAPAR 2025,2026-11-24,sulfentrazona
@@ -131,25 +131,25 @@ Carbendazim,Carbendazim Nortox|Carbendazim 500 SC|Bendazol|Bavistin|Bavistin 500
 Avatar,Avatar WG|Avatar 300|Indoxacarbe WG|Avatar 150 EC|Integon|Integon WG|Integon Plus,1415,EC,11,Revista Cultivar - FMC Química do Brasil Ltda. - registro MAPA 1415 (inseticida),2026-12-04,indoxacarbe
 Fastac 100,Fastac,02793,EC,11,Revista Cultivar - Basf S.A.  São Paulo - registro MAPA 02793 (inseticida),2026-12-04,alfa-cipermetrina
 Altacor,Altacor 350,08909,WG,6,ADAPAR PR — bula PDF 2026,2026-11-24,clorantraniliprole
-Targa,Targa EC|Quizalofop EC|Quizalofop|quizalofop-p-tefuryl|quizalofop tefuryl,10222,EC,11,Siagro ADAPAR 2025,2026-11-24,quizalofop-p-tefuril
+Targa,Targa EC|Quizalofop EC|Quizalofop|quizalofop-p-tefuryl|quizalofop tefuryl,3897,EC,11,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 3897 Targa 50 EC EC quizalofope-P-etilico,2026-12-07,quizalofop-p-etilico
 Fusilade,Fusilade 250|Fusilade EW|Fluazifop EW|Fusilade Forte|Fluazifop-P-butilico|Fluazifop-P|Fusilade DX,28121,EW,14,Siagro ADAPAR 2025,2026-11-24,fluazifop-p-butilico
 Frowncide,Frowncide SC|Fluazinam SC|Fluazinam|Shirlan|Shirlan SC|Fluazinam SC 500|Nando|Nando SC,7695,SC,8,Siagro ADAPAR 2025,2026-11-24,fluazinam
 Closer,Closer SC|Sulfoxaflor|Isoclast SC|Isoclast,22819,SC,8,ADAPAR PR — bula PDF 2026,2026-11-24,sulfoxaflor
 Amistar,Amistar SC|Azoxistrobina|Azoxistrobina solo|Azoxistrobina Nortox SC|Azoxistrobina Nortox|Azoxystrobin|Azoxystrobin SC,1305,WG,6,"Revista Cultivar/MAPA - Syngenta - Amistar WG, registro MAPA 1305 (fungicida)",2026-12-05,azoxistrobina
 Recop,Recop WP|Oxicloreto|Oxicloreto de cobre|Cuprogarb|Cobre WP|Cobre Nortox|Cupravit|Funguran|Hidrossido de cobre,1308704,WP,5,Siagro ADAPAR 2025,2026-11-24,oxicloreto de cobre
 Kocide,Kocide WG|Kocide 3000|Hidroxido de cobre WG,2400,WG,6,Siagro ADAPAR 2025,2026-11-24,hidroxido de cobre
-Diuron,Diuron 500 SC|Herburon|Karmex,9721,SC,8,Siagro ADAPAR 2025,2026-11-24,diuron
+Diuron,Diuron 500 SC|Herburon|Karmex,,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 09721 WG diurom+hexazinona; MAPA 08319 Diuron 500 SC SC,2026-12-07,diuron
 Velpar K,Velpar|Diuron Hexazinona|Advance|Krovar WG|Colep|Hexazinona+Diuron WG|Velpar DF|Krovar DF,1595,WG,6,Siagro ADAPAR 2025,2026-11-24,diuron+hexazinona
 Propiconazol,Propiconazol Nortox|Tilt EC|Propiconazole|Propiconazole EC|Propiconazol EC,17807,EC,11,Siagro ADAPAR 2025,2026-11-24,propiconazol
 Flutriafol,Flutriafol SC|Impact|Impact SC,7209,SC,8,Siagro ADAPAR 2025,2026-11-24,flutriafol
-Thiobel,Cartape SP|Cartape,139869,SP,4,Siagro ADAPAR 2025,2026-11-24,cartape
+Thiobel,Cartape SP|Cartape,1398696,SP,4,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 1398696 Thiobel 500 SP SP cartape,2026-12-07,cartape
 Fenpropatrina,Danimen|Danimen 300|Meothrin EC,1678591,EC,11,Siagro ADAPAR 2025,2026-11-24,fenpropatrina
 Malationa,Malathion|Malatol|Malationa 500 EC|Malationa Nortox|Malationa Nortox EC,418705,EC,11,Siagro ADAPAR 2025,2026-11-24,malationa
-Sivanto,Sivanto Prime|Sivanto SL|Flupyradifurone,21320,SL,16,Siagro ADAPAR 2025,2026-11-24,flupyradifurone
-Hexazinona,Hexazinona SL,8009,SL,16,Siagro ADAPAR 2025,2026-11-24,hexazinona
+Sivanto,Sivanto Prime|Sivanto SL|Flupyradifurone,21817,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 21817 Sivanto Prime 200 SL SL flupiradifurona,2026-12-07,flupiradifurona
+Hexazinona,Hexazinona SL,1509,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 1509 Hexazinona Nortox SL SL hexazinona 250 g/L,2026-12-07,hexazinona
 Naja,Naja EC|Lactofen Nortox,,EC,11,cadastro manual — herbicida EC generico,2026-10-09,lactofen
 Clorotalonil,Previnil|Bravonil|Daconil|Absoluto|Clorotalonil SC|Bravo,29224,SC,8,Siagro ADAPAR 2025,2026-11-24,clorotalonil
-Prosaro,Prosaro EC|Prosaro Bayer|Protioconazol+Tebuconazol|Prothioconazol+Tebuconazol|Input EC|Prothioconazole+Tebuconazole|Prothioconazole,15025,EC,11,Siagro ADAPAR 2025,2026-11-24,protioconazol+tebuconazol
+Prosaro,Prosaro EC|Prosaro Bayer|Protioconazol+Tebuconazol|Prothioconazol+Tebuconazol|Input EC|Prothioconazole+Tebuconazole|Prothioconazole,,EC,11,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 15025 outro produto,2026-12-07,protioconazol+tebuconazol
 Blavity,Blavity SC|Blavity BASF,10820,SC,8,Siagro ADAPAR 2025,2026-11-24,fluxapiroxade+protioconazol
 Artea,Artea EC|Artea Syngenta,,EC,11,cadastro manual — fungicida EC Syngenta,2026-10-09,ciproconazol+propiconazol
 Guapo,Guapo SC|Guapo BASF,8509,SC,8,Siagro ADAPAR 2025,2026-11-24,epoxiconazol+cresoxim-metilico
@@ -181,7 +181,7 @@ Excalia Max,,00122,SC,8,pesquisa web — registro MAPA 00122 Sumitomo soja/milho
 Nativo Plus,,03024,SC,8,pesquisa web — registro MAPA 03024 Bayer soja,2026-10-13,tebuconazol+trifloxistrobina+oxicloreto de cobre
 Fuse,,10724,OD,9,pesquisa web — registro MAPA 10724 Adama soja,2026-10-13,mancozeb+picoxistrobina+tebuconazol
 Off Road,OffRoad|Off-Road,4220,SL,16,bula Agrolink — registro MAPA 4220 Ouro Fino glufosinato 200g/L,2026-10-13,glufosinato
-Bombardeiro,Bombardeiro SC,274321,SC,8,Siagro ADAPAR 2025,2026-11-24,bifentrina+imidacloprido
+Bombardeiro,Bombardeiro SC,27321,BIO_BACTERIANO,20,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 27321 Bombardeiro; Lastro SC Fungicida microbiologico; MAPA 19922 Bombardeiro Power SC (Bacillus),2026-12-07,Bacillus pumilus + Bacillus subtilis + Bacillus velezensis
 Lufenuron,Lufenurom|Lufenurom EC|Match generico,28124,EC,11,Siagro ADAPAR 2025,2026-11-24,lufenurom
 Óleo Vegetal,Oleo Vegetal|Óleo vegetal|oleo vegetal,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo vegetal
 Concorde,,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,
@@ -211,13 +211,12 @@ biooleo,Bio Óleo|Biooleo|Bio-Oleo,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vege
 Strong,Strong Nutricional|Strong Foliar,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,complexo de nutrientes
 Leaf,Leaf Foliar|Leaf Nutricional,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,complexo de nutrientes
 Actron,Actron Adjuvante|Actron Pulveragro,,ADJUVANTE,2,adjuvante condicionador de calda | empresa: Pulveragro (lista do administrador),2026-10-16,tensoativos multifuncionais
-Dipel,Dipel WG|Dipel WP|Dipel SC|Bacillus thuringiensis|Bt,4519,BIO_BACTERIANO,20,inseticida biológico Sumitomo — Bt kurstaki,pendente (2026-10-16),Bacillus thuringiensis kurstaki
-Agree,Agree SC|Agree WG|Bt WG,4421,BIO_BACTERIANO,20,inseticida biológico UPL — Bt aizawai,pendente (2026-10-16),Bacillus thuringiensis aizawai
-Trichodermil,Trichodermil SC|Trichodermil 1306,19112,BIO_FUNGICO,21,fungicida biológico Koppert — Trichoderma,pendente (2026-10-16),Trichoderma harzianum
-Quality,Quality WG|Quality Koppert,27915,BIO_FUNGICO,21,fungicida biológico Koppert — Beauveria,pendente (2026-10-16),Beauveria bassiana
-Metarriz,Metarriz WP|Metarriz Koppert|Metarhizium anisopliae|Metarhizium anisopliae WP,33418,BIO_FUNGICO,21,inseticida biológico Koppert — Metarhizium,pendente (2026-10-16),Metarhizium anisopliae
+Dipel,Dipel WG|Dipel WP|Dipel SC|Bacillus thuringiensis|Bt,4707,BIO_BACTERIANO,20,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 4707 Dipel WG; 00291 Dipel SC; 858901 Dipel WP,2026-12-07,Bacillus thuringiensis kurstaki
+Agree,Agree SC|Agree WG|Bt WG,6095,BIO_BACTERIANO,20,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 6095 Agree WP Bacillus thuringiensis,2026-12-07,Bacillus thuringiensis aizawai
+Trichodermil,Trichodermil SC|Trichodermil 1306,2007,BIO_FUNGICO,21,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 2007 Trichodermil SC 1306 SC Trichoderma harzianum,2026-12-07,Trichoderma harzianum
+Quality,Quality WG|Quality Koppert,8611,BIO_FUNGICO,21,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 8611 Quality WG Trichoderma asperellum isolado URM-5911,2026-12-07,Trichoderma asperellum isolado URM-5911
+Metarriz,Metarriz WP|Metarriz Koppert|Metarhizium anisopliae|Metarhizium anisopliae WP,0613,BIO_FUNGICO,21,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 0613 Metarriz WP Biocontrol WP,2026-12-07,Metarhizium anisopliae
 Baculovirus AEE,Baculovirus|Baculovírus|CoolGuard,6813,BIO_VIRAL,22,Siagro ADAPAR 2025,2026-11-24,Baculovirus anticarsia
-Sumisin,Sumisin 500 EC|Sumithion,518309,EC,11,Siagro ADAPAR 2025,2026-11-24,fenitrothion
 Actioleo,Acti Oleo|ActiÓleo|Acti Óleo|Actioleo,,OLEO_MINERAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo mineral
 Act Oil,Act Oil Giroagro|ActOil|Act Oleo Giroagro,,OLEO_LARANJA,12,GiroAgro - oleo de laranja,2026-11-26,d-limoneno
 Sapek Max,Sapek|Sapek Mais|Sapek Max SG|Mirny|Agrios|Babel|Kavez,34221,SG,3,herbicida SG — glufosinato de amônio,pendente (2026-10-16),glufosinato de amônio
@@ -226,7 +225,7 @@ Boro Max,Boro max|Boro Max Foliar|Boro Max|Boromax|Masterbor|Borosol,,FERTILIZAN
 Compat,Compat Nortox|Compat Adama|Compat Buffer,,ADJUVANTE,2,condicionador/buffer de calda — cadastro manual,2026-10-26,
 Arkeiro Nortox,Arkeiro|Arkeiro Nortox CI,6723,WG,6,herbicida WG Nortox — bula MAPA reg 6723 pré-semeadura soja,2026-10-26,clorimurom-etilico+flumioxazina+imazetapir
 Miravis Top,Miravis Top SC|Miravis|Pidiflumetofen|Pydiflumetofen,14922,SC,8,fungicida SC Syngenta — bula MAPA reg 14922 pidiflumetofen+difenoconazol,2026-10-26,pidiflumetofen+difenoconazol
-Pristine WG,Pristine|Pristine BASF|Pristine Xpro|Signum|Boscalid+Piraclostrobina|Boscalid,35922,WG,6,Siagro ADAPAR 2025,2026-11-24,boscalida+piraclostrobina
+Pristine WG,Pristine|Pristine BASF|Pristine Xpro|Signum|Boscalid+Piraclostrobina|Boscalid,,WG,6,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 35922 Boscalid Nortox 500 WG,2026-12-07,boscalida+piraclostrobina
 Flint 500 WG,Flint|Flint WG|Flint Bayer,11301,WG,6,fungicida WG Bayer — bula MAPA reg 11301 trifloxistrobina,2026-10-26,trifloxistrobina
 Sercadis,Sercadis SC|Sercadis BASF,35121,SC,8,fungicida SC BASF — fluxapiroxade — reg Agrolink 35121 pendente Agrofit,pendente (2026-10-26),fluxapiroxade
 Quilt Xcel,Quilt|Quilt Xcel SE,,SE,10,fungicida SE Syngenta — azoxistrobina+propiconazol — pendente confirmação reg MAPA BR,pendente (2026-10-26),azoxistrobina+propiconazol
@@ -240,7 +239,7 @@ Indar 75 EW,Indar|Indar EW|Fenbuconazol EW,,EW,14,fungicida EW Bayer — fenbuco
 Movento,Movento SC|Movento Bayer|Spirotetramat SC|Spirotetramat|Movento 240 SC|Movento OD,,SC,8,inseticida SC Bayer — spirotetramat — consulta IA busca web pendente,pendente (2026-10-26),spirotetramat
 Takumi SC,Takumi|Takumi Nichino,16320,SC,8,inseticida SC Nichino — bula MAPA reg 16320 flubendiamida,2026-10-26,flubendiamida
 Exirel,Exirel SE|Exirel FMC,,SE,10,inseticida SE FMC — ciantraniliprole — consulta IA busca web pendente,pendente (2026-10-26),ciantraniliprole
-Plenum,Plenum WG|Plenum Syngenta|Pymetrozine,,ME,15,inseticida ME Syngenta — pymetrozine — consulta IA busca web pendente,pendente (2026-10-26),pymetrozine
+Plenum,Plenum WG|Plenum Syngenta|Pymetrozine,,WG,6,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 3308 Chess 500 WG; 2815 Fulfill; 12914 Bedane (WG),2026-12-07,pymetrozine
 Coragen,Coragen SC|Coragen FMC|Shenzi 200 SC|Coregis|Chlorantraniliprole SC|Chlorantraniliprole|Rynaxypyr SC,3013,SC,8,inseticida SC FMC — bula MAPA reg 3013 clorantraniliprole,2026-10-26,clorantraniliprole
 Steward 35 WG,Steward|Steward WG|Indoxacarb WG,,WG,6,inseticida WG Corteva — indoxacarb — consulta IA busca web pendente,pendente (2026-10-26),indoxacarb
 Acramite 500 SC,Acramite|Bifenazate SC|Acramite 50 WS,,SC,8,acaricida SC — bifenazate — consulta IA busca web pendente,pendente (2026-10-26),bifenazate
@@ -264,11 +263,11 @@ Ubyfol Potassio,Ubyfol K|Ubyfol Potássio|Ubyfol Potassio Uby,,FERTILIZANTE,18,f
 Bioamin,Bioamin SC|Bioamin fertilizante|Aminoácido foliar,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,aminoácidos
 Dithane NT,Dithane|Dithane WP|Mancozebe WP|Mancozebe Dow,2438798,WP,5,Siagro ADAPAR 2025,2026-11-24,mancozebe
 Curzate M,Cymoxanil WP|Cimoxanil WP|Cimoxanil|Cimoxanil+Mancozeb|cymoxanil mancozeb|cymoxanil+mancozeb,19507,WP,5,Siagro ADAPAR 2025,2026-11-24,cymoxanil+mancozebe
-Ridomil Gold,Ridomil|Ridomil WG|Metalaxil WG|Ridomil Gold Syngenta|Metalaxil|Metalaxil mancozebe,8408,WG,6,Siagro ADAPAR 2025,2026-11-24,metalaxil-M+mancozebe
+Ridomil Gold,Ridomil|Ridomil WG|Metalaxil WG|Ridomil Gold Syngenta|Metalaxil|Metalaxil mancozebe,05021,WG,6,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 05021 Ridomil Gold MZ 680 WG WG,2026-12-07,metalaxil-M+mancozebe
 Bravonil 720 SC,Bravonil|Bravonil SC|Clorotalonil SC,6300,SC,8,Siagro ADAPAR 2025,2026-11-24,clorotalonil
 Chlorothalonil 500 SC,Chlorothalonil|Clorotalonil 500|Clorotalonil SC generico,,SC,8,nome generico - multiplos registros MAPA por empresa,2026-11-24,clorotalonil
 Kresoxim 500 SC,Kresoxim|Kresoxim SC|Kresoxim-metil SC|Kresoxim-methyl|Kresoxim-methyl SC,,SC,8,nome generico - multiplos registros MAPA por empresa,2026-11-24,kresoxim-metil
-Ronstar 250 EC,Ronstar|Ronstar EC|Oxifluorfem Bayer,1408402,EC,11,Siagro ADAPAR 2025,2026-11-24,oxifluorfem
+Ronstar 250 EC,Ronstar|Ronstar EC|Oxifluorfem Bayer,1408402,EC,11,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 1408402 Ronstar 250 BR EC oxadiazona,2026-12-07,oxadiazona
 Topik 240 EC,Topik|Clodinafop|Clodinafop EC|Clodinafop-propargil|clodinafop-propargyl,1506,EC,11,Siagro ADAPAR 2025,2026-11-24,clodinafop-propargil
 Podium 125 EW,Podium|Podium EW|Fenoxaprop EW|Fenoxaprop-p Bayer,338996,EW,14,Siagro ADAPAR 2025,2026-11-24,fenoxaprop-p-etilico
 Vydate 240 L,Vydate|Vydate SL|Oxamil SL|Oxamyl SL,,SL,16,nematicida/inseticida SL — oxamil — IA busca web confirmou SL,2026-10-26,oxamil
@@ -303,7 +302,7 @@ Kraft 36 EC,Kraft|Kraft EC|Abamectina 36 EC,,EC,11,acaricida/inseticida EC — a
 Apollo 500 SC,Apollo|Apollo SC|Apollo Agroquimico|Clofentezina SC|Clofentezine|Clofentezine SC,,SC,8,acaricida SC — clofentezina — IA busca web confirmou SC,2026-10-26,clofentezina
 Acaramik SC,Acaramik|Acaramik EC|Acaramik acaricida,,EC,11,acaricida — abamectina/milbemectina — IA busca web retornou EC; verificar se SC ou EC,pendente (2026-10-26),abamectina
 Nissorum 100 EC,Nissorum|Nissorum EC|Hexitiazox EC|Hexythiazox EC|Hexythiazox|Nissorun|Savey|Nissorun 100|Hexitiazox,,EC,11,acaricida EC — hexitiazox — IA busca web confirmou EC,2026-10-26,hexitiazox
-Radiant 120 SC,Radiant|Radiant SC|Radiant Corteva|Espinosade SC,4695,SC,8,Siagro ADAPAR 2025,2026-11-24,espinosade
+Radiant 120 SC,Radiant|Radiant SC|Radiant Corteva|Espinosade SC,,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 4695 Radiant 100 EC flumicloraque; MAPA 14314 Exalt SC espinetoram,2026-12-07,espinetoram
 Spinetoram SC,Spinetoram|Spinetoram Corteva|Espinosina SC,,SC,8,nome generico - multiplos registros MAPA por empresa,2026-11-24,espinosina
 Talisman,Talisman EC|Talisman Bayer|Deltametrina+Piridafentiona,18107,EC,11,Revista Cultivar/MAPA - FMC Química do Brasil Ltda. - registro MAPA 18107,2026-12-05,bifentrina+carbossulfano
 Pirimor 500 WG,Pirimor|Pirimor WG|Pirimor Syngenta|Pirimicarbe WG,,WG,6,aficida WG Syngenta — pirimicarbe — IA busca web confirmou WG,2026-10-26,pirimicarbe
@@ -326,10 +325,10 @@ Mitrion,Mitrion Syngenta,7621,EC,11,Siagro ADAPAR 2025,2026-11-24,benzovindiflup
 Boro MEA,Boro MEA foliar|BorMEA|Boro Mea,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,boro
 Glimor,Glimor Nufarm,46519,SL,16,Revista Cultivar - Agriconnection Importadora e Exp - registro MAPA 46519 (herbicida),2026-12-04,glifosato
 Touchdown IQ,Touchdown IQ 500|Touchdown Total|Touchdown Syngenta|Glifosato IPA SL,4201,SL,16,Siagro ADAPAR 2025,2026-11-24,glifosato
-Roundup Power Max,Roundup PowerMAX|Roundup Power Max|PowerMax Glifosato|Roundup 648|Roundup Power|Powermax|Powermax 3 TF|Powermax 2|Roundup Powermax 3|Roundup Ultra Max|Roundup WCR|Glifosato Ultra,9106,SL,16,Siagro ADAPAR 2025,2026-11-24,glifosato
+Roundup Power Max,Roundup PowerMAX|Roundup Power Max|PowerMax Glifosato|Roundup 648|Roundup Power|Powermax|Powermax 3 TF|Powermax 2|Roundup Powermax 3|Roundup Ultra Max|Roundup WCR|Glifosato Ultra,,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 9106 Roundup Ultra WG,2026-12-07,glifosato
 Zapp 480 SL,Zapp 480|Zapp Nortox 480|Glifosato Zapp,,SL,16,pesquisa web — cadastro manual,2026-11-11,glifosato
 Roundup Xtend,Roundup Xtend SL|Roundup Xtend Monsanto,33125,SL,16,Revista Cultivar/Agrolink - Monsanto registro 33125 (dicamba+glifosato),2026-12-04,glifosato+dicamba
-Enlist One,Enlist|Enlist One EC|Enlist Corteva,8923,EC,11,pesquisa web — cadastro manual,2026-11-11,"2,4-D-colina"
+Enlist One,Enlist|Enlist One EC|Enlist Corteva,10719,SL,16,"MAPA/Agrofit (auditoria 2026-12-07) - MAPA 10719 Enlist Colex-D SL SL 2,4-D colina; MAPA 8923 Curacron",2026-12-07,"2,4-D-colina"
 "2,4-D Ester EC","2,4-D Ester|Esteron 400 BR|2,4-D Isooctil|DMA Ester|2,4-D ester 480",,EC,11,nome generico - multiplos registros MAPA por empresa,2026-11-24,"2,4-D ester"
 Warrant Ultra,Warrant|Warrant Ultra EC|Acetoclor EC|Acetoclor Bayer,8709,EC,11,Siagro ADAPAR 2025,2026-11-24,acetoclor
 Trophy,Trophy|Acetoclor Trophy|Acetoclor FMC,5194,SC,8,Revista Cultivar/MAPA - ISK Biosciences do Brasil Defens - registro MAPA 5194,2026-12-05,nicossulfurom
@@ -360,12 +359,12 @@ CoMo SL,Co+Mo foliar|Cobalto+Molibdenio|CoMo Fertilizante|Cobalto Molibdenio,,FE
 Plenifer Mn,Plenifer Manganes|Mn EDTA foliar|Manganes quelatado,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,manganes
 Galant Super EC,Gallant Super|Haloxifope Super|Gallant Max EC|Galant Plus|Galant HA|Haloxifope HA,,EC,11,pesquisa web — graminicida EC haloxifope,2026-11-11,haloxifope-r-metilico
 Amistral SE,Amistral|Amistral SE|Piraclostrobina+Tebuconazol SE,,SE,10,pesquisa web — fungicida SE ferrugem,2026-11-11,piraclostrobina+tebuconazol
-Certeza SC,Certeza|Certeza Bayer|Tebuconazol+Fluopyram+Trifloxistrobina,4810,SC,8,Siagro ADAPAR 2025,2026-11-24,tebuconazol+fluopyram+trifloxistrobina
+Certeza SC,Certeza|Certeza Bayer|Tebuconazol+Fluopyram+Trifloxistrobina,4810,FS,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 4810 Certeza N; Firmeza N; Exield FS fluazinam+tiofanato-metilico,2026-12-07,fluazinam+tiofanato-metilico
 Nativo Xpro SC,Nativo Xpro|Nativo Xpro Bayer|Bixafen+Protioconazol+Trifloxistrobina,,SC,8,pesquisa web — fungicida SC Bayer nova geração,2026-11-11,bixafen+protioconazol+trifloxistrobina
 Effento SC,Effento|Effento Bayer|Trifloxistrobina+Protioconazol SC,,SC,8,pesquisa web — fungicida SC Bayer,2026-11-11,trifloxistrobina+protioconazol
 Sulcotriona SC,Sulcotriona|NTCA SC|Nortox Sulcotriona,,SC,8,pesquisa web — herbicida SC sulcotriona milho,2026-11-11,sulcotriona
 Priori Top SC,Priori Top|Priori Top Syngenta|Azoxistrobina+Difenoconazol SC|Quadris Top|Quadris Top SC,4313,SC,8,Siagro ADAPAR 2025,2026-11-24,azoxistrobina+difenoconazol
-Zoxamida SC,Zoxamida|Zoxium|Zorvec SC|Zorvec|Zorvec SC|Zorvec Encantia,32721,SC,8,Siagro ADAPAR 2025,2026-11-24,zoxamida
+Zoxamida SC,Zoxamida|Zorvec SC|Zorvec|Zorvec SC|Zorvec Encantia,32721,SC,8,Siagro ADAPAR 2025,2026-11-24,zoxamida
 Isofetamida SC,Isofetamida|Kenja SC|Isofetamida Nippon Soda,,SC,8,pesquisa web — fungicida SC SDHI nova geração,2026-11-11,isofetamida
 Iprodiom SC,Iprodiona 500 SC|Iprodiom Bayer,2208591,SC,8,Siagro ADAPAR 2025,2026-11-24,iprodiona
 Metalaxil-M SC,Mefenoxam SC|Apron XL|Mefenoxam|Metalaxil M|Metalaxyl-M|Metalaxyl M|Metalaxyl-m SC,5021,SC,8,Siagro ADAPAR 2025,2026-11-24,metalaxil-M
@@ -466,7 +465,7 @@ Danirun EC,Danirun|Danirun Sipcam|Fenpiroximato EC acaricida,,EC,11,pesquisa web
 Aveo EZ SC,Aveo EZ|Aveo EZ Syngenta|Flutianil nematicida SC,12320,SC,8,Siagro ADAPAR 2025,2026-11-24,flutianil
 Kung Fu 50 CS,Kung Fu|Kung Fu Nufarm|Kung Fu CS|Lambda-cialotrina CS Nufarm,,CS,7,pesquisa web — soja/milho,2026-11-11,lambda-cialotrina
 Brigadeiro SC,Brigadeiro|Brigadeiro Syngenta|Tiametoxam+Clorantraniliprole SC,,SC,8,pesquisa web — soja/milho,2026-11-11,tiametoxam+clorantraniliprole
-Methomex SC,Methomex|Methomex Nortox|Metomil SC Nortox,7895,SC,8,Siagro ADAPAR 2025,2026-11-24,metomil
+Methomex SC,Methomex|Methomex Nortox|Metomil SC Nortox,7895,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 7895 Methomex 215 SL SL metomil,2026-12-07,metomil
 Baythroid SC,Baythroid|Baythroid Bayer|Beta-ciflutrina SC Bayer,,SC,8,pesquisa web — soja/milho,2026-11-11,beta-ciflutrina
 Rumo SC,Rumo|Rumo BASF|Mancozebe+Piraclostrobina SC BASF,,SC,8,pesquisa web — soja/milho,2026-11-11,mancozebe+piraclostrobina
 Prevathon SC,Prevathon|Prevathon FMC|Prevathon 300 SC|Clorantraniliprole FMC SC,,SC,8,pesquisa web — soja/milho,2026-11-11,clorantraniliprole
@@ -476,20 +475,18 @@ Proline 250 EC,Proline EC|Proline Bayer|Protioconazol Bayer,,EC,11,pesquisa web 
 Pulsar 40 SL,Pulsar|Pulsar SL|Pulsar BASF|Imazapique+Imazapir SL,,SL,16,pesquisa web — herbicida SL BASF imazapique+imazapir soja,2026-11-11,imazapique+imazapir
 Cruiser 350 FS,Cruiser|Cruiser Syngenta|Cruiser FS|Tiametoxam FS Syngenta,3105,SC,8,Siagro ADAPAR 2025,2026-11-24,tiametoxam
 Sumicidin 25 EC,Sumicidin|Sumicidin EC|Fenvalerato EC Sumitomo,,EC,11,pesquisa web — inseticida piretroide EC Sumitomo,2026-11-11,fenvalerato
-Atabron 500 SC,Atabron|Atabron SC|Clorfluazurom SC UPL,6894,SC,8,Siagro ADAPAR 2025,2026-11-24,clorfluazurom
 Danitol 100 EC,Danitol|Danitol EC|Danitol Sumitomo|Fenpropathrin EC,,EC,11,pesquisa web — acaricida/inseticida EC Sumitomo,2026-11-11,fenpropathrin
 Sumilarv 0.5 WP,Sumilarv|Sumilarv WP|Piriproxifeno WP Sumitomo,,WP,5,pesquisa web — inseticida regulador crescimento Sumitomo piriproxifeno,2026-11-11,piriproxifeno
 Diazonon 600 EC,Diazonon|Diazonon EC|Diazinon EC Adama,,EC,11,pesquisa web — inseticida organofosforado EC diazinon,2026-11-11,diazinon
 Supracide 400 EC,Supracide|Supracide EC|IHARA Supracide|Metidation EC,,EC,11,pesquisa web — inseticida organofosforado EC IHARA pragas sugadores,2026-11-11,metidation
 Pounce 384 EC,Pounce|Pounce EC|Pounce Corteva|Permetrina 384 EC Corteva,,EC,11,pesquisa web — inseticida piretroide EC Corteva permetrina,2026-11-11,permetrina
-Rufast 100 EC,Rufast|Rufast BASF|Alfacipermetrina 100 EC BASF|Alfa-cipermetrina EC|alpha-cypermethrin|alpha-cypermethrin EC,,EC,11,pesquisa web — inseticida piretroide EC BASF alfa-cipermetrina,2026-11-11,alfa-cipermetrina
+Rufast 100 EC,Rufast|Rufast BASF|Alfacipermetrina 100 EC BASF|Alfa-cipermetrina EC|alpha-cypermethrin|alpha-cypermethrin EC,1894,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 1894 Rufast 50 SC SC acrinatrina,2026-12-07,acrinatrina
 Lannate 25 WP,Lannate WP|Lannate 25|Metomil 25 WP|Metomil WP Corteva,,WP,5,pesquisa web — inseticida WP metomil formulacao po molhavel,2026-11-11,metomil
 Talstar S SC,Talstar S|Talstar S SC|Bifentrina+Espinosade SC FMC,,SC,8,pesquisa web — inseticida SC FMC bifentrina+espinosade lagartas,2026-11-11,bifentrina+espinosade
 Nortox 500 EC,Nortox 500|Nortox Deltametrina Triazofos|Deltametrina+Triazofos EC Nortox,,EC,11,pesquisa web — inseticida EC Nortox piretroide+organofosforado,2026-11-11,deltametrina+triazofos
-Galil CE 100 EC,Galil CE|Galil EC Adama|Lambda-cialotrina 100 EC Adama,,EC,11,pesquisa web — inseticida piretroide EC Adama lambda-cialotrina,2026-11-11,lambda-cialotrina
 Dursban 480 EC,Dursban|Dursban EC|Dursban BR|Clorpirifos Corteva Dow,,EC,11,pesquisa web — inseticida EC Corteva clorpirifos marca Dursban,2026-11-11,clorpirifos-etilico
-Poncho Beta FS,Poncho Beta|Clotianidina+Beta-ciflutrina TS Bayer|Poncho Beta SC,,SC,8,pesquisa web — tratamento sementes Bayer clotianidina+beta-ciflutrina,2026-11-11,clotianidina+beta-ciflutrina
-Engeo Pleno SC,Engeo Pleno 247|Engeo SC Original|Tiametoxam 141+Lambda 106 SC,6105,SC,8,Siagro ADAPAR 2025,2026-11-24,tiametoxam+lambda-cialotrina
+Poncho Beta FS,Poncho Beta|Clotianidina+Beta-ciflutrina TS Bayer|Poncho Beta SC,,FS,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 07003 Poncho FS,2026-12-07,clotianidina+beta-ciflutrina
+Engeo Pleno SC,Engeo Pleno 247|Engeo SC Original|Tiametoxam 141+Lambda 106 SC,6105,ZC,7,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 6105 Engeo Pleno - formulacao mista CS e SC; 5110 Engeo Pleno ZC,2026-12-07,tiametoxam+lambda-cialotrina
 Platinum 600 FS,Platinum|Platinum FS|Platinum Syngenta|Tiametoxam 600 FS,5110,SC,8,Siagro ADAPAR 2025,2026-11-24,tiametoxam
 Talcord 250 EC,Talcord|Talcord EC|Talcord Adama|Permetrina EC Adama,,EC,11,pesquisa web — inseticida piretroide EC Adama permetrina 250,2026-11-11,permetrina
 Warrior CS,Warrior|Warrior CS|Lambda-cialotrina CS Syngenta urbano,,CS,7,pesquisa web — inseticida CS Syngenta lambda-cialotrina,2026-11-11,lambda-cialotrina
@@ -517,13 +514,13 @@ Milbeknock 50 EC,Milbeknock|Milbeknock EC|Milbemectina EC Iharabras|Milbemectin,
 Dynamec 150 EC,Dynamec|Dynamec EC|Dynamec Syngenta|Abamectina 150 EC Syngenta,,EC,11,pesquisa web — inseticida acaricida EC abamectina 150g/L Syngenta,2026-11-11,abamectina
 Fury 400 EC,Fury|Fury EC|Fury Helm|Zeta-cipermetrina Helm,,EC,11,pesquisa web — inseticida piretroide EC zeta-cipermetrina Helm,2026-11-11,zeta-cipermetrina
 Colosso 25 EC,Colosso|Colosso EC|Deltametrina Colosso|Deltametrina generica EC,,EC,11,pesquisa web — inseticida piretroide EC deltametrina generico,2026-11-11,deltametrina
-Cypress 100 EC,Cypress|Cypress Nufarm|Alfa-cipermetrina Nufarm EC,6710,EC,11,Siagro ADAPAR 2025,2026-11-24,alfa-cipermetrina
+Cypress 400 EC,Cypress|Cypress Nufarm|Alfa-cipermetrina Nufarm EC|Cypress 100 EC,6710,EC,11,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 6710 Cypress 400 EC EC ciproconazol 150+difenoconazol 250; 19626 Cypress Gold EC difenoconazol+tebuconazol,2026-12-07,ciproconazol+difenoconazol
 Phythos 480 EC,Phythos|Phythos EC|Phythos Helm|Clorpirifos Helm,,EC,11,pesquisa web — inseticida organofosforado EC clorpirifos Helm,2026-11-11,clorpirifos-etilico
 Corovin 480 EC,Corovin|Corovin EC|Corovin Cheminova|Clorpirifos Cheminova EC,,EC,11,pesquisa web — inseticida organofosforado EC clorpirifos Cheminova,2026-11-11,clorpirifos-etilico
 Hafgan 720 EC,Hafgan|Hafgan EC|Hafgan Sipcam|Profenofos Sipcam EC,,EC,11,pesquisa web — inseticida organofosforado EC profenofos Sipcam,2026-11-11,profenofos
 Arena 50 WG,Arena|Arena WG|Arena Bayer|Clotianidina 50 WG Bayer,16407,WG,6,Siagro ADAPAR 2025,2026-11-24,clotianidina
 Plenno SC,Plenno|Plenno Bayer|Spirotetramate+Imidacloprido SC Bayer,,SC,8,pesquisa web — inseticida SC Bayer spirotetramate+imidacloprido,2026-11-11,spirotetramate+imidacloprido
-CruiserMaxx Soja SC,CruiserMaxx|CruiserMaxx Soja|CruiserMaxx Syngenta|Tiametoxam+Fludioxonil+Metalaxil SC|Cruiser Maxx|CruiserMaxx Trigo|Cruiser Maxx Soja,,SC,8,pesquisa web — tratamento sementes Syngenta trio,2026-11-11,tiametoxam+fludioxonil+metalaxil-M
+CruiserMaxx Soja SC,CruiserMaxx|CruiserMaxx Soja|CruiserMaxx Syngenta|Tiametoxam+Fludioxonil+Metalaxil SC|Cruiser Maxx|CruiserMaxx Trigo|Cruiser Maxx Soja,,FS,8,MAPA/Agrofit (auditoria 2026-12-07) - nome do produto (FS),2026-12-07,tiametoxam+fludioxonil+metalaxil-M
 Cruiser Opti SC,Cruiser Opti|Cruiser Opti Syngenta|Tiametoxam+Fludioxonil TS,9613,SC,8,Siagro ADAPAR 2025,2026-11-24,tiametoxam+fludioxonil
 Chess Mix SC,Chess Mix|Chess Mix Syngenta|Pimetrozina+Imidacloprido SC,,SC,8,pesquisa web — inseticida SC aficida+sistemico pimetrozina+imidacloprido,2026-11-11,pimetrozina+imidacloprido
 Starkle,Starkle|Starkle WG|Starkle Mitsui|Dinotefuran WG|Oshin|Oshin Mitsui|Dinotefuran,32919,SG,3,Revista Cultivar/MAPA - registro MAPA 32919 (inseticida),2026-12-05,dinotefuram
@@ -561,7 +558,7 @@ Cobre SC,Cobre SC|Oxicloreto de Cobre SC|Oxicloreto Cobre SC generico,4024,SC,8,
 Timorex Gold,Timorex Gold|Timorex|Timorex STK|Timol fungicida EC,22116,EC,11,Revista Cultivar/MAPA - Stockton Agrimor do Brasil Ltda. - registro MAPA 22116,2026-12-05,melaleuca alternifolia extrato de folhas
 Polysect Ultra SL,Polysect Ultra|Polysect|Polysect FMC|Alfa-cipermetrina+Imidacloprido SL,,SL,16,cadastro manual — inseticida SL alfa-cipermetrina+imidacloprido Cheminova/FMC,2026-11-16,alfa-cipermetrina+imidacloprido
 Blackhawk WG,Blackhawk|Blackhawk WG Corteva|Espinosade 480 WG Corteva,,WG,6,cadastro manual — inseticida WG espinosade Corteva,2026-11-16,espinosade
-Exalt SC,Exalt SC Corteva|Espinosade 240 SC Exalt,,SC,8,cadastro manual — inseticida SC espinosade 240 baixa dose Corteva,2026-11-16,espinosade
+Exalt SC,Exalt SC Corteva|Espinosade 240 SC Exalt,14314,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 14314 Exalt SC SC espinetoram,2026-12-07,espinetoram
 Nomini OD,Nomini|Nomini OD|Nomini Nissan|Bispiribac+Propanil OD arroz|Propanil+Bispiribac,,OD,9,cadastro manual — herbicida OD bispiribac-sodio+propanil arroz Nissan,2026-11-16,bispiribac-sodio+propanil
 Primus SL,Primus|Primus Syngenta|Primus 50 SL|Florasulam SL,,SL,16,cadastro manual — herbicida SL florasulam trigo/pastagem Syngenta,2026-11-16,florasulam
 Zidua PRO WG,Zidua PRO|Zidua Pro BASF|Piroxasulfona+Flumioxazina WG,,WG,6,cadastro manual — herbicida WG BASF piroxasulfona+flumioxazina pre-emergente soja,2026-11-16,piroxasulfona+flumioxazina
@@ -601,7 +598,7 @@ Totum SL,Totum|Totum SL Nutrição|Totum foliar|Totum multinutriente,,FERTILIZAN
 Calci Nitro SL,Calcinitro|Calci Nitro|Calcio Nitro SL|Calcio+Nitrogenio SL|CaNO3 complexado,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,calcio+nitrogenio
 Calcio Foliar SL,Calcio SL|Calcio foliar|Calcio Boro SL|Ca foliar|Calcio liquido|Calcio generico,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,calcio
 Magnesio Foliar SL,Magnesio SL|Magnesio foliar|MgSO4 liquido|Mg foliar|Magnesio liquido|Magnesio generico,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,magnesio
-Nufosato 480 SL,Nufosato|Nufosato Nufarm|Nufosato 480|Glifosato Nufarm 480,,SL,16,cadastro manual — herbicida SL glifosato Nufarm marca Nufosato,2026-11-21,glifosato
+Nufosate 480 SL,Nufosato|Nufosato Nufarm|Nufosato 480|Glifosato Nufarm 480|Nufosato 480 SL,11013,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 11013 Nufosate SL,2026-12-07,glifosato
 MCPA SL,MCPA|MCPA 500|MCPA amina SL|Mephanate|MCPA herbicida,,SL,16,nome generico - multiplos registros MAPA por empresa,2026-11-24,MCPA
 Zargun WG,Zargun|Zargun WG Nortox|Flumioxazina+Imazetapir Nortox WG,,WG,6,cadastro manual — herbicida WG Nortox flumioxazina+imazetapir pre-soja,2026-11-21,flumioxazina+imazetapir
 Patrão WG,Patrao|Patrao WG|Patrao herbicida pastagem|Metsulfurom+Iodossulfurom WG|Metsulfurom,,WG,6,cadastro manual — herbicida WG metsulfurom+iodossulfurom pastagem,2026-11-21,metsulfurom-metilico+iodossulfurom
@@ -618,7 +615,7 @@ Juvaphos SL,Juvaphos|Juvaphos Helm|Juvaphos citros|Fosfito Potassio Helm,,SL,16,
 Serenade ASO SC,Serenade|Serenade ASO|Serenade Bayer|Bacillus amyloliquefaciens QST 713,3911,BIO_BACTERIANO,20,Revista Cultivar - Bayer - registro MAPA 3911,2026-12-04,Bacillus subtilis QST 713
 Double Nickel 55 SC,Double Nickel|Double Nickel SC|Bacillus amyloliquefaciens D747,,BIO_BACTERIANO,20,biológico - registro MAPA específico por empresa,2026-11-24,Bacillus amyloliquefaciens
 Regalia SC,Regalia|Regalia SC Marrone|Reynoutria sachalinensis SC,13514,BIO_FUNGICO,21,Siagro ADAPAR 2025,2026-11-24,Reynoutria sachalinensis
-Cobre Generico WP,Cobre|Cobre WP|Cobre puro|Cobre fungicida|Cobre simples|Cu WP|Cobre agro,1788703,WP,5,Siagro ADAPAR 2025,2026-11-24,oxicloreto de cobre
+Cobre Generico WP,Cobre|Cobre WP|Cobre puro|Cobre fungicida|Cobre simples|Cu WP|Cobre agro,78803,WP,5,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 1788703 oxido cuproso WP; MAPA 78803 Cobre Fersol WP oxicloreto,2026-12-07,oxicloreto de cobre
 Enxofre WP,Enxofre|Enxofre puro|Enxofre solubilizavel|Enxofre WP generico|S WP|Enxofre molhavel|Enxofre wettable|Wettable Sulfur|Sulphur WP|Sulfur WP,,WP,5,nome generico - multiplos registros MAPA por empresa,2026-11-24,enxofre
 Nutri Foliar SL,Nutri|Nutri SL|Nutri foliar|Nutrição Foliar|Nutri generico|Nutricao foliar,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,NPK foliar
 Calda Sulfocalcica SL,Sulfocalcica|Calda Sulfocalcica|Calda Bordalesa|Sulfocalcica SL|Polisulfeto Calcio,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,polissulfeto de calcio
@@ -640,7 +637,7 @@ YaraVita Ferratrac SC,YaraVita Ferratrac|Ferratrac SC|Ferro Yara SC|YaraVita Fer
 ProGibb,ProGibb|ProGibb SG Valent|Giberelina 10 SG Valent|Acido Giberelinico SG|Gibberellin|Gibberellic acid|Gibb SG,3995,SP,4,Agrolink/MAPA -  - registro MAPA 3995,2026-12-05,acido giberelico
 Ryzup SG,Ryzup|Ryzup SG Certis|Giberelina Certis SG|Ryz Up SG,,SG,3,cadastro manual — regulador crescimento SG acido giberelinico Certis,2026-11-16,acido giberelinico
 Stimplex SL,Stimplex|Stimplex SL Acadian|Extrato alga marinha SL|Stimplex bioestimulante|Extrato de algas|Algas marinhas SL|Algas|Algamare,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,extrato de alga marinha
-Iharol EC,Iharol|Iharol EC|Iharol Iharabras|Oleo Mineral Iharabras EC,024583,OLEO_MINERAL,12,ADAPAR PR — bula PDF 2026,2026-11-24,oleo mineral
+Iharol EC,Iharol|Iharol EC|Iharol Iharabras|Oleo Mineral Iharabras EC,,OLEO_MINERAL,12,MAPA/Agrofit (auditoria 2026-12-07) - MAPA (registro inexistente),2026-12-07,oleo mineral
 Volck SC,Volck|Volck SC|Volck Dow|Oleo Mineral Dow SC|Volck Corteva,,OLEO_MINERAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo mineral
 Adver 240 SC,Adver SC|Adver 240|Clorfenapir Tecnomyl|Clorfenapir,01522,SC,8,pesquisa web — reg MAPA 01522 Tecnomyl clorfenapir 240g/L SC inseticida/acaricida,2026-11-19,clorfenapir
 Viance,Viance 240 EC|Viance cletodim,28917,EC,11,pesquisa web — reg MAPA 28917 Tecnomyl cletodim 240g/L EC graminicida,2026-11-19,cletodim
@@ -652,7 +649,7 @@ Lebaycid 500 EC,Lebaycid|Lebaycid EC|Fenoato EC|Fentião EC|Fentoato Bayer,,EC,1
 Ambush EC,Ambush 500|Ambush EC Syngenta|Permetrina 500 EC|Permethrin|Permethrin EC|Permethrina EC,,EC,11,cadastro manual — inseticida EC permetrina Syngenta algodao/soja,2026-11-21,permetrina
 Sportak EC,Sportak|Sportak 450|Prochloraz EC|Procloraz EC Bayer,,EC,11,cadastro manual — fungicida EC procloraz Bayer trigo/arroz,2026-11-21,procloraz
 Folicurl SC,Folicurl|Folicurl SC|Tebuconazol SC Nortox|Nortox Tebuconazol SC,,SC,8,cadastro manual — fungicida SC tebuconazol Nortox soja/milho/trigo,2026-11-21,tebuconazol
-Maxim Gold FS,Maxim Gold|Maxim Gold Syngenta|Fludioxonil+Metalaxil-M+Tiametoxam FS,,SC,8,cadastro manual — tratamento semente fungicida+inseticida Syngenta,2026-11-21,fludioxonil+metalaxil-M+tiametoxam
+Maxim Gold FS,Maxim Gold|Maxim Gold Syngenta|Fludioxonil+Metalaxil-M+Tiametoxam FS,,FS,8,MAPA/Agrofit (auditoria 2026-12-07) - nome do produto (FS),2026-12-07,fludioxonil+metalaxil-M+tiametoxam
 Standak Top FS,Standak Top|Standak|Standak BASF|Piraclostrobina+Tiofanato-metilico+Fipronil FS,1209,SC,8,Siagro ADAPAR 2025,2026-11-24,piraclostrobina+tiofanato-metilico+fipronil
 Artea 330 EC,Artea 330|Artea EC|Ciproconazol+Propiconazol EC Syngenta,,EC,11,cadastro manual — fungicida EC duplo triazol Syngenta trigo/soja,2026-11-21,ciproconazol+propiconazol
 Treoris,Treoris SC|Treoris Syngenta|Ciproconazol+Picoxistrobina SC,,SC,8,cadastro manual — fungicida SC Syngenta trigo/cevada,2026-11-21,ciproconazol+picoxistrobina
@@ -668,7 +665,7 @@ Primo Maxx SC,Primo Maxx|Primo Maxx Syngenta|Trinexapac-etil SC|Trinexapak,,SC,8
 Medax Top WG,Medax Top|Medax WG BASF|Mepiquat+Prohexadiona BASF WG|Pix|Pix HC|Mepiquat Cloreto|Mepiquat|Mepiquat+Prohexadiona,6400,WG,6,Siagro ADAPAR 2025,2026-11-24,mepiquat+prohexadiona
 Harvade SC,Harvade|Harvade SC|Dimethipin SC|Desfolhante SC algodao,,SC,8,cadastro manual — desfolhante SC dimetipim algodao colheita,2026-11-21,dimetipim
 Dropp Ultra SC,Dropp Ultra|Dropp SC|Tidiazurom+Diuron SC algodao,3698,SC,8,Siagro ADAPAR 2025,2026-11-24,tidiazurom+diuron
-Revystar XL,Revystar|Revystar BASF|Mefentrifluconazol+Fluxapiroxade|Mefentrifluconazol,,EC,11,pesquisa web — fungicida BASF EC mefentrifluconazol+fluxapiroxade,2026-11-21,mefentrifluconazol+fluxapiroxade
+Revystar XL,Revystar|Revystar BASF|Mefentrifluconazol+Fluxapiroxade|Mefentrifluconazol,,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 20223 Mibelya SC; 30124 Timulon SC,2026-12-07,mefentrifluconazol+fluxapiroxade
 Dicarzol 500 SP,Dicarzol|Dicarzol SP|Formetanato|Formetanato cloridrato,3493,SP,4,Siagro ADAPAR 2025,2026-11-24,formetanato cloridrato
 Confirm 240 SC,Confirm|Tebufenozide|Confirm SC|Confirm Rohm Haas,,SC,8,pesquisa web — inseticida SC tebufenozide lagartas,2026-11-21,tebufenozide
 Trigard 750 WP,Trigard|Trigard WP|Cyromazine|Cirozamine|Trigard Syngenta,13289,WP,5,Revista Cultivar/MAPA - Gowan Produtos Agrícolas Ltda. - - registro MAPA 13289,2026-12-05,ciromazina
@@ -681,24 +678,24 @@ Omite 720 EC,Omite|Omite EC|Propargito|Propargite|Omite Crompton,1868303,EC,11,S
 Ethion 500 EC,Ethion|Ethion EC|Etiona|Fosfur|Fosfur EC|Suprathion,,EC,11,pesquisa web — acaricida/inseticida organofosforado EC etiona,2026-11-21,etiona
 Sherpa 100 CE,Sherpa|Sherpa CE|Corsair|Pounce|Cipermetrina Piretroide,,EC,11,pesquisa web — inseticida CE cipermetrina piretroide,2026-11-21,cipermetrina
 Gaucho FS,Gaucho|Gaucho Bayer|Poncho|Imidacloprid FS|Imidacloprida FS|Gaucho 600 FS,9498,FS,8,Siagro ADAPAR 2025,2026-11-24,imidacloprida
-Miclobutanil 250 EW,Miclobutanil|Miclobutanil EW|Rally 400 EW,,EW,14,pesquisa web — fungicida EW miclobutanil triazol,2026-11-21,miclobutanil
+Miclobutanil 250 EW,Miclobutanil|Miclobutanil EW|Rally 400 EW,,EC,11,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 3205 Systhane 250 EC EC,2026-12-07,miclobutanil
 Bayleton 250 WP,Bayleton|Bayleton WP|Triadimefon|Triadimefon WP|Triadimefon Bayer,,WP,5,pesquisa web — fungicida WP Bayer triadimefon triazol,2026-11-21,triadimefon
 Nemathorin 150 EC,Nemathorin|Nemathorin EC|Fostiazato EC|Fosthiazate|Fostiazato,43624,EC,11,Siagro ADAPAR 2025,2026-11-24,fostiazato
-Vitavax Thiram 200 SC,Vitavax|Vitavax SC|Vitavax Thiram|Carboxim+Thiram|Carboxim|Thiram|Vitavax Flo|Vitavax 200 SC|carboxim thiram|carboxin thiram,1193,SC,8,Siagro ADAPAR 2025,2026-11-24,carboxim+thiram
+Vitavax Thiram 200 FS,Vitavax|Vitavax SC|Vitavax Thiram|Carboxim+Thiram|Carboxim|Thiram|Vitavax Flo|Vitavax 200 SC|carboxim thiram|carboxin thiram|Vitavax Thiram 200 SC,1193,FS,8,"MAPA/Agrofit (auditoria 2026-12-07) - MAPA 01193 Vitavax Thiram 200 FS, Vitavax Ultra; SC listado em MAPA como grupo",2026-12-07,carboxim+thiram
 Floramite 240 SC,Floramite|Floramite SC|Floramite Chemtura|Bifenazato SC|Bifenazato,,SC,8,pesquisa web — acaricida SC Chemtura bifenazato,2026-11-21,bifenazato
 Phostoxin,Phostoxin|Fosfina|Gastoxin|Fosfeto de aluminio|Fosfeto aluminio,8898,GE,3,Siagro ADAPAR 2025,2026-11-24,fosfeto de aluminio
 Headline 250 EC,Headline|Headline EC|Headline BASF|Headline AMP,,EC,11,pesquisa web — fungicida EC BASF piraclostrobina,2026-11-21,piraclostrobina
 Prometrin 500 SC,Prometrin|Prometrina SC|Prometrin SC|Prometrina|Gesagard|Prometryn|Prometryne,7405,SC,8,Siagro ADAPAR 2025,2026-11-24,prometrina
 Plateau 700 WG,Ceptor|Imazapic WG|Imazapic|Plateau WG|Imazapic BASF,,WG,6,pesquisa web — herbicida WG imazapic cana-de-acucar pastagem,2026-11-21,imazapic
 Decree 50 WDG,Decree|Decree WP|Decree WDG|Fenhexamide|Fenhexamida,,WG,6,pesquisa web — fungicida WG Bayer fenhexamide botrytis,2026-11-21,fenhexamide
-Scala 400 SC,Scala|Cyprodinila SC|Cyprodinila|Ciprodinila|Scala Bayer,,SC,8,pesquisa web — fungicida SC Bayer ciprodinila botrytis,2026-11-21,ciprodinila
+Scala 400 SC,Scala|Cyprodinila SC|Cyprodinila|Ciprodinila|Scala Bayer,,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - conhecimento BASF; MAPA pirimetanil SC (Mythos 9398),2026-12-07,pirimetanil
 Dithianon 750 WG,Dithianon|Dithianon WG|Delan WG|Delan|Dithianon BASF,1818604,WG,6,Siagro ADAPAR 2025,2026-11-24,dithianon
 Captan 500 WP,Captan WP|Captana WP|Captan 500|Merpan|Orthocide,198608,WP,5,Siagro ADAPAR 2025,2026-11-24,captana
 Elatus Arc,Elatus EC|Elatus Syngenta|Benzovindiflupir+Azoxistrobina|Azoxistrobina+Benzovindiflupir,2414,EC,11,Siagro ADAPAR 2025,2026-11-24,benzovindiflupir+azoxistrobina
 Zartan 480 CS,Zartan|Zartan CS|Atrazina CS Dow|Zartan Corteva,4607,CS,7,Siagro ADAPAR 2025,2026-11-24,atrazina
 Tamaron 600 BR SL,Tamaron|Tamaron 600|Metamidofos|Metamidophos|Methamidophos|Hamidop,,SL,16,pesquisa web — inseticida SL metamidofos organofosforado,2026-11-21,metamidofos
 Baytroid 100 EC,Baytroid|Baytroid EC|Ciflutrina EC|Cyfluthrin|Ciflutrina|Ciflutrin|Baytroid Bayer,,EC,11,pesquisa web — inseticida EC Bayer ciflutrina piretroide,2026-11-21,ciflutrina
-Previcur N SL,Previcur|Propamocarbe SL|Propamocarbe|Previcur Bayer|Previcur N 600 SL,026287,SL,16,ADAPAR PR — bula PDF 2026,2026-11-24,propamocarbe
+Previcur N SL,Previcur|Propamocarbe SL|Propamocarbe|Previcur Bayer|Previcur N 600 SL,2628797,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 2628797 Previcur N SL,2026-12-07,propamocarbe
 Goal BR 480 EC,Goal|Goal EC|Goal Rohm Haas|Oxifluorfem EC Goal,1838604,EC,11,Siagro ADAPAR 2025,2026-11-24,oxifluorfem
 Aldicarb 150 GR,Aldicarb|Temik|Aldicarb GR|Temik 150|Aldicarbe|Aldicarb 100 GR|Temik GR,,GR,3,pesquisa web — inseticida/nematicida GR aldicarbe sistêmico,2026-11-21,aldicarbe
 Pivot H,Pivot SL|Imazethapyr|Imazetapir|Imazethapir|Pivot Basf,4713,SL,16,Siagro ADAPAR 2025,2026-11-24,imazethapyr
@@ -706,16 +703,16 @@ Bladex 500 SC,Bladex|Bladex SC|Cianazina SC|Cianazina|Bladex FMC,,SC,8,pesquisa 
 Sumithion 500 EC,Sumithion|Fenitrothion|Fenitrotion|Fenitrothio|Metathion,518309,EC,11,Siagro ADAPAR 2025,2026-11-24,fenitrotion
 Teldor 500 SC,Teldor|Teldor SC|Teldor Bayer|Fenhexamide SC|Fenhexamida SC,,SC,8,pesquisa web — fungicida SC Bayer fenhexamide botrytis frutas,2026-11-21,fenhexamide
 Oxadiazon 250 EC,Oxadiazon|Oxadiazon EC|Ronstar Gold|Ronstar EC|Oxafluorfem,,EC,11,pesquisa web — herbicida EC oxadiazon pre-emergente,2026-11-21,oxadiazon
-Rancona 150 FS,Rancona|Rancona FS|Rancona Bayer|Ipconazol FS|Ipconazol|Trilex|Ipconazole|Ipconazole FS,2415,FS,8,Siagro ADAPAR 2025,2026-11-24,ipconazol
+Rancona 450 FS,Rancona|Rancona FS|Rancona Bayer|Ipconazol FS|Ipconazol|Trilex|Ipconazole|Ipconazole FS|Rancona 150 FS,02415,FS,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 02415 Rancona 450 FS FS,2026-12-07,ipconazol
 Dynasty FS,Dynasty|Dynasty BASF|Azoxistrobina FS sementes|Azoxistrobina TS,7208,FS,8,Siagro ADAPAR 2025,2026-11-24,azoxistrobina
-Carbaryl 850 WP,Carbaryl|Carbaril|Carbaril WP|Murvin 850|Murvin WP|Carbaryl Nortox|Sevin|Sevin WP,918603,WP,5,Siagro ADAPAR 2025,2026-11-24,carbaril
+Carbaryl 850 WP,Carbaryl|Carbaril|Carbaril WP|Murvin 850|Murvin WP|Carbaryl Nortox|Sevin|Sevin WP,158603,WP,5,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 158603 Sevin 850 WP WP,2026-12-07,carbaril
 Dormex 520 SL,Dormex|Dormex SL|Dormex BASF|Cianamida hidrogenada|Hydrogen cyanamide|Cianamida|Dormhex,1095,SL,16,Siagro ADAPAR 2025,2026-11-24,cianamida hidrogenada
 Furadan 50 GR,Furadan|Furadan GR|Carbofurano GR|Carbofuran|Carbosulfan GR|Furadam,,GR,3,pesquisa web — inseticida/nematicida GR carbofurano para cana,2026-11-21,carbofurano
 Bromacila 480 SC,Bromacila|Bromacil|Bromacila SC|Nomate|Nomate 480 SC,,SC,8,pesquisa web — herbicida SC bromacila para cana-de-acucar,2026-11-21,bromacila
 Provost SC,Provost|Provost 250 SC|Tebu+Propi SC,,SC,8,bayer,2026-11-21,tebuconazol+propiconazol
 Provost Xtra,Provost Xtra SC|Juno Xtra,,SC,8,bayer,2026-11-21,tebuconazol+propiconazol+picoxistrobina
 Derby 200 EC,Derby|Derby EC|Diclofop EC|Diclofop-methyl,,EC,11,bayer,2026-11-21,diclofop-methyl
-Primagram Gold 500 EC,Primagram|Primagram Gold|Primagram EC|Primagram 500|Atrazina+Metolachlor,,EC,11,syngenta,2026-11-21,atrazina+s-metolachlor
+Primagram Gold 500 EC,Primagram|Primagram Gold|Primagram EC|Primagram 500|Atrazina+Metolachlor,,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 8399 Primestra Gold SC,2026-12-07,atrazina+s-metolachlor
 Staple SL,Staple|Pyrithiobac|Pyrithiobac-sodium|Staple 25 CS|Staple 280 CS,4897,SL,16,Revista Cultivar - Iharabras - registro MAPA 4897,2026-12-04,piritiobaque-sodico
 Staple Plus SL,Staple Plus|Staple Plus 25 SL,,SL,16,corteva,2026-11-21,pyrithiobac-sodium+flumetsulan
 Thimet 150 GR,Thimet|Thimet GR|Phorate GR|Phorate 150,,GR,3,chemtura,2026-11-21,phorate
@@ -734,7 +731,6 @@ Zineb 750 WP,Zineb|Zineb WP|Zineb Nortox|Zineb 750,,WP,5,nome generico - multipl
 Maneb 800 WP,Maneb|Maneb WP|Maneb 800|Maneb Nortox|Trimanoc WP,,WP,5,nome generico - multiplos registros MAPA por empresa,2026-11-24,maneb
 Radar 25 CS,Radar|Radar CS|Isoxaflutole CS|Isoxaflutol Bayer|Provence CS,,CS,7,bayer,2026-11-21,isoxaflutol
 Nortron 500 SC,Nortron|Nortron SC|Ethofumesate SC|Etofumesato SC|Etofumesato,,SC,8,bayer,2026-11-21,etofumesato
-Dacthal WP,Dacthal|DCPA WP|Dacthal 750 WP,,WP,5,amvac,2026-11-21,DCPA
 Stam 480 BR EC,Stam|Stam EC|Propanil EC|Propanil 480|Ricemaster,,EC,11,corteva,2026-11-21,propanil
 Rugby 200 CS,Rugby|Rugby CS|Cadusafos CS|Cadusafos 200,7008,CS,7,Siagro ADAPAR 2025,2026-11-24,cadusafos
 Aldicarb 15 GR,Temik|Temik GR|Aldicarb GR|Temik 150 GR,,GR,3,bayer,2026-11-21,aldicarb
@@ -742,7 +738,7 @@ Mocap 150 GR,Mocap|Mocap GR|Etoprofos GR|Ethoprophos GR,,GR,3,chemtura,2026-11-2
 Lorox 500 SC,Lorox|Linuron SC|Linuron 500|Afalon SC|Lorox SC|Linuron,88507,SC,8,Siagro ADAPAR 2025,2026-11-24,linuron
 Betanal WP,Betanal|Betanal SE|Fenmedifam WP|Fenmedifam|Betanal Bayer,,WP,5,bayer,2026-11-21,fenmedifam
 Fantic SC,Fantic|Fenamidone SC|Fenomidone|Fantic Bayer,,SC,8,bayer,2026-11-21,fenamidone
-Clomazone 500 SC,Clomazone|Clomazone SC|Command 480 EC|Command|Clomazone 480 EC,121,SC,8,Siagro ADAPAR 2025,2026-11-24,clomazone
+Clomazone 500 SC,Clomazone|Clomazone SC|Command 480 EC|Command|Clomazone 480 EC,121,EC,11,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 00121 Clomazone CCAB 500 EC II EC; MAPA 00525 Clomazone 360 CS,2026-12-07,clomazone
 Katana WG,Katana 250 WG|Flazassulfuron WG|Flazasulfuron WG|Flazasulfuron,,WG,6,syngenta,2026-11-21,flazasulfuron
 Sporan EC,Sporan|Sporan Fungicida|Extrato Cravo|Eugenol EC|Sporan BioFungicida,29822,EC,11,Siagro ADAPAR 2025,2026-11-24,eugenol
 Tiofanato Metilico 700 WP,Tiofanato Metilico|Tiofanato-metilico|Methyl Thiophanate|Cerconil WP|Topsin M,,WP,5,nome generico - multiplos registros MAPA por empresa,2026-11-24,tiofanato-metilico
@@ -752,8 +748,7 @@ Broadstrike 500 SC,Broadstrike|Flumetsulam SC|Flumetsulam|Broadstrike Corteva|Di
 Starane 200 EC,Starane EC|Fluroxipir EC|Fluroxypyr EC|Fluroxypyr|Fluroxipir|Pasture,5394,EC,11,Siagro ADAPAR 2025,2026-11-24,fluroxipir
 Garlon 480 BR EC,Garlon|Garlon EC|Triclopir EC|Triclopyr EC|Triclopyr|Triclopir,319001,EC,11,Siagro ADAPAR 2025,2026-11-24,triclopir
 Previcur Energy SL,Previcur Energy|Previcur Energy Bayer|Propamocarbe+Fosetil SL|Fosetil+Propamocarbe|Previcur Fosetil,,SL,16,bayer,2026-11-21,propamocarbe+fosetil-aluminio
-Applaud 25 SC,Applaud|Applaud SC|Buprofezin SC|Buprofezin|Buprofezina SC,4097,SC,8,Siagro ADAPAR 2025,2026-11-24,buprofezim
-Spike 80 WP,Spike WP|Tebuthiuron WP|Tebuthiuron|Herbicide Cana,718701,WP,5,Siagro ADAPAR 2025,2026-11-24,tebuthiuron
+Applaud 250 WP,Applaud|Applaud SC|Buprofezin SC|Buprofezin|Buprofezina SC|Applaud 25 SC,4097,WP,5,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 4097 Applaud 250 WP WP buprofezina 250 g/kg,2026-12-07,buprofezim
 Hasten EC,Hasten|Hasten Adjuvante|Hasten Bond|Cropspray 11E|Cropspray|Mero|Codacide,,ADJUVANTE,2,victoria,2026-11-21,oleo de soja metilado
 Preference EC,Preference|Preference Adjuvante|Kinetic EC|Kinetic|Activator 90|Preference 1200 EC,,ADJUVANTE,2,helena,2026-11-21,surfactante noniônico+oleo metilado
 Equip SC,Equip SC Bayer|Foramsulfuron SC|Foramsulfuron|Foramsulfuron Bayer,,SC,8,bayer,2026-11-21,foramsulfuron
@@ -780,9 +775,9 @@ Resource EC,Resource|Flumiclorac|Flumiclorac Pentil|Flumiclorac EC|Resource FMC,
 Gesatop 500 SC,Gesatop|Simazine|Simazina|Simazina SC|Primatol,,SC,8,Syngenta,2026-11-21,simazina
 Acanto SC,Acanto Syngenta|Picoxistrobina SC solo|Acanto 250 SC,,SC,8,Syngenta,2026-11-21,picoxistrobina
 Merivon SC,Merivon|Fluxapyroxade+Piraclostrobina|Fluxapyroxad SC|Fluxapyroxade|Merivon BASF|Xemium|Fluxapyroxad+Pyraclostrobin|Xemium EC,,SC,8,BASF,2026-11-21,fluxapyroxade+piraclostrobina
-Harvanta SC,Harvanta|Cyclaniliprole|Ciclaniliprole SC|Harvanta Corteva,,SC,8,Corteva,2026-11-21,cyclaniliprole
+Harvanta SC,Harvanta|Cyclaniliprole|Ciclaniliprole SC|Harvanta Corteva,,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 21221 Goemon SL; 24221 Hayate SL,2026-12-07,cyclaniliprole
 Initium SC,Initium|Ametoctradin|Ametoctradin SC|Ametoctradin BASF|Zampro|Zampro SC,2722,SC,8,Siagro ADAPAR 2025,2026-11-24,ametoctradin
-Cycocel SC,Cycocel|Chlormequat|Cloreto de Clormequat|CCC|Stabilan|Chlormequat chloride|Klormekwat,,SC,8,Nortox/BASF,2026-11-21,clormequat
+Cycocel SC,Cycocel|Chlormequat|Cloreto de Clormequat|CCC|Stabilan|Chlormequat chloride|Klormekwat,,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 7399 Tuval SL,2026-12-07,clormequat
 Propulse SE,Propulse|Fluopyram+Proticonazol|Fluopyram+Prothioconazol|Prothioconazol+Fluopyram SE|Propulse BASF,,SE,8,BASF,2026-11-21,fluopyram+prothioconazol
 Metaldehido 5 GB,Metaldehido|Metaldehyde|Metaldehyde GB|Slug bait|Mata lesma|Limax|Namekil|Mesurol|Slug pellets,,GR,3,Nortox/Bayer,2026-11-21,metaldehido
 Consento SC,Consento|Fenamidone+Propamocarb|Consento Bayer|Fenamidona+Propamocarb SC|Fenamidone Propamocarb,00409,SC,8,ADAPAR PR — bula PDF 2026,2026-11-24,fenamidona+propamocarb
@@ -790,7 +785,6 @@ Legacy,Legacy|Diflufenican|Diflufenican SC|Legacy Nufarm|Legacy herbicida,5911,S
 Poncho Voxtran SC,Poncho Voxtran|Clothianidin+Beta-cyfluthrin|Clotianidina+Beta-ciflutrina Voxtran|Poncho Voxtran Bayer|clothianidin beta-cyfluthrin,,SC,8,Bayer,2026-11-21,clotianidina+beta-ciflutrina
 Brassinolide SC,Brassinolide|Brassinosteroide|Brassinosteroid|Brassinolido|Viro SC|Plex BR,,SC,18,varios,2026-11-21,brassinolideo
 Beam WP,Beam|Tricyclazole|Tricyclazol WP|Tricyclazole WP|Beam Basf|Bim WP,,WP,5,BASF,2026-11-21,tricyclazol
-Fuji One EC,Fuji One|Isoprothiolane|Isoprothiolane EC|Fuji One Nichino|Furadan Gold,,EC,11,Nichino,2026-11-21,isoprothiolane
 Nustar EC,Nustar|Flusilazol|Flusilazole|Flusilazol EC|Nustar Dupont,,EC,11,DuPont/Corteva,2026-11-21,flusilazol
 Award FS,Award|Fipronil FS solo|Award Extreme|Fipronil Seed Treatment|Phenom FS,,FS,8,Bayer/FMC,2026-11-21,fipronil
 Treevix SC,Treevix|Cinidon-etilico|Cinidon Ethyl|Cinidon-Ethyl SC|Lotus herbicida,,SC,8,FMC,2026-11-21,cinidon-etilico
@@ -803,8 +797,7 @@ Vibrance SC,Vibrance|Sedaxane|Sedaxane SC|Vibrance Syngenta|Sedaxane Syngenta,,S
 Cercobin M 700 WP,Cercobin M|Cercobin M WP|Tiofanato Metilico+Mancozeb WP|Tiofanato+Mancozeb,,WP,5,Sumitomo,2026-11-21,tiofanato-metilico+mancozebe
 Fontelis SC,Fontelis|Penthiopyrad|Penthiopyrade|Penthiopyrad SC|Fontelis Corteva,,SC,8,DuPont/Corteva,2026-11-21,penthiopyrad
 Glean WG,Glean|Chlorsulfuron|Chlorsulfuron WG|Glean DuPont|Clorosulfuron,,WG,6,DuPont/Corteva,2026-11-21,clorosulfuron
-Cohere MSO EC,MSO|Methylated seed oil|Methyl seed oil|Crop oil concentrate|Merge adjuvante|MSO adjuvante,,EC,2,Corteva/vários,2026-11-21,oleo metilado
-Asulox SC,Asulox|Asulam|Asulam SC|Asulox cana|Asulam sugarcane,,SC,8,Nortox/Bayer,2026-11-21,asulam
+Asulox SC,Asulox|Asulam|Asulam SC|Asulox cana|Asulam sugarcane,,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - Agrolink/QF 178704 Asulox 400 SL,2026-12-07,asulam
 Terbacil 80 WP,Terbacil|Terbacil WP|Terbacil cana|Sinbar,,WP,5,DuPont/Corteva,2026-11-21,terbacil
 Dithiopyr SC,Dithiopyr|Dimension EC|Dithiopyr SC|Dimension Herbicide,,SC,8,Dow/Corteva,2026-11-21,dithiopyr
 Presidio SC,Presidio|Fluopicolide|Fluopicolide SC|Presidio Bayer|Fluopicolide Bayer,,SC,8,Bayer,2026-11-21,fluopicolide
@@ -816,26 +809,22 @@ Calcario Agricola,Calcario|Calcario dolomítico|Calcario calcítico|Limestone|Ca
 Gesso Agricola,Gesso|Gesso agricola|Agricultural gypsum|Sulfato de calcio|Calcium sulfate|Gessagem,,GR,3,nome generico - multiplos registros MAPA por empresa,2026-11-24,sulfato de calcio
 Fosfito Cobre SL,Fosfito Cobre|Fosfito Cu SL|Copper Phosphite|Fosfito de Cobre|Fosfito+Cobre,,SL,18,varios,2026-11-21,fosfito+cobre
 Fosfito Magnesio SL,Fosfito Magnesio|Fosfito Mg SL|Magnesium Phosphite|Fosfito de Magnesio|Fosfito+Magnesio,,SL,18,varios,2026-11-21,fosfito+magnesio
-Zoxium SC,Zoxium|Zoxamide|Zoxamide SC|Zoxamide Dowagro|Roxyl,,SC,8,Dowagro/Corteva,2026-11-21,zoxamide
 Viewpoint SC,Viewpoint|Amisulbrom|Amisulbrom SC|Viewpoint Nippon|NC-224,,SC,8,Nippon Soda,2026-11-21,amisulbrom
 Ziram 76 WG,Ziram|Ziram WG|Ziram 76|Zirex WG|Fungicida Dithiocarb,,WG,6,varios,2026-11-21,ziram
-Hachi-Hachi SC,Hachi Hachi|Hachi-Hachi|tolfenpyrad|Tolfenpyrad SC|Pyranica SC,,SC,8,Mitsui,2026-11-21,tolfenpiraldo
 Imicyafos SC,imicyafos|Nemacur Neo|Nemacur Neo SC|Imicyafos Bayer,,SC,8,Bayer,2026-11-21,imiciafos
 Cormoran OD,Cormoran|Cormoran Corteva|abamectina afidopirofen|afidopirofen abamectina,,OD,9,Corteva,2026-11-21,abamectina+afidopirofen
 Basamid GR,Basamid|Basamid Certis|dazomet|Dazomet GR,3294,GR,3,Siagro ADAPAR 2025,2026-11-24,dazomet
-Telone II EC,"Telone|Telone EC|1,3-dichloropropene|1,3-dicloropropeno|Telone Corteva",,EC,11,Corteva,2026-11-21,"1,3-dicloropropeno"
 Fluxametamide SC,fluxametamide|fluxametamida|Sirius Insect|Sirius 10 SC,,SC,8,Nihon Nohyaku,2026-11-21,fluxametamida
 Reoute SC,Reoute|Reoute FMC|fluindapyr|Fluindapyr SC,,SC,8,FMC,2026-11-21,fluindapyr
-Dermacor CS,Dermacor|Dermacor C|Dermacor Corteva|clorantraniliprole CS,,CS,7,Corteva,2026-11-21,clorantraniliprole
+Dermacor CS,Dermacor|Dermacor C|Dermacor Corteva|clorantraniliprole CS,9515,FS,7,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 9515 Dermacor FS; 9717 Dermacor BR FS,2026-12-07,clorantraniliprole
 Racer EC,Racer|Racer Sipcam|flurocloridona|flurocloridone,,EC,11,Sipcam,2026-11-21,flurocloridona
 Cinch EC,Cinch|Cinch BASF|cinmetilina|cinmethylin,,EC,11,BASF,2026-11-21,cinmetilina
 Plenish SC,Plenish|Plenish SC FMC|flubendiamida plenish,,SC,8,FMC,2026-11-21,flubendiamida
 Tecto 450 SC,Tecto|Tecto SC|Mertect|Mertect SC|thiabendazol|thiabendazole|tiabendazol|TBZ,8396,SC,8,Siagro ADAPAR 2025,2026-11-24,tiabendazol
-Priaxor EC,Priaxor|Priaxor SE|Priaxor BASF|fluxapiroxade+piraclostrobina|fluxapyroxad pyraclostrobin,,EC,11,BASF,2026-11-21,fluxapiroxade+piraclostrobina
+Priaxor EC,Priaxor|Priaxor SE|Priaxor BASF|fluxapiroxade+piraclostrobina|fluxapyroxad pyraclostrobin,,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 8813 Orkestra SC SC; 08419 Veldara SC,2026-12-07,fluxapiroxade+piraclostrobina
 Seguris,Seguris|Seguris Syngenta|boscalida+epoxiconazol|boscalid epoxiconazol,13526,SC,8,Revista Cultivar/MAPA - Syngenta Proteção de Cultivos Lt - registro MAPA 13526,2026-12-05,protioconazol+isopirazam
 Primextra SC,Primextra|Primextra Syngenta|atrazina+metolacloro|s-metolacloro+atrazina,,SC,8,Syngenta,2026-11-21,atrazina+metolacloro
 Cropstar FS,Cropstar|Cropstar Bayer|imidaclopride+tiodicarbe|imidacloprid thiodicarb,2506,FS,8,Siagro ADAPAR 2025,2026-11-24,imidacloprido+tiodicarbe
-Raptor SL,Raptor|Raptor BASF|imazamox|Imazamox SL|imazamox herbicide,,SL,16,BASF,2026-11-21,imazamox
 Onduty WG,Onduty|Onduty BASF|imazetapir+imazapic|imazethapyr imazapic,,WG,6,BASF,2026-11-21,imazetapir+imazapic
 Bontima SC,Bontima|Bontima Syngenta|isopyrazam|Isopyrazam SC,,SC,8,Syngenta,2026-11-21,isopyrazam
 Inatreq EC,Inatreq|Inatreq Corteva|fenpicoxamide|fenpicoxamida,,EC,11,Corteva,2026-11-21,fenpicoxamida
@@ -843,13 +832,12 @@ Maxim MZ FS,Maxim MZ|Maxim MZ Syngenta|fludioxonil+mancozeb|fludioxonil mancozeb
 Fortenza FS,Fortenza|Fortenza Corteva|ciantraniliprole CS|cyantraniliprole seed,7116,FS,8,Siagro ADAPAR 2025,2026-11-24,ciantraniliprole
 Lumivia CS,Lumivia|Lumivia Corteva|clorantraniliprole+beta-ciflutrina CS|chlorantraniliprole beta-cyfluthrin,,CS,7,Corteva,2026-11-21,clorantraniliprole+beta-ciflutrina
 Jiken SC,Jiken|Jiken SC Syngenta|ciprodinil+fludioxonil SC,,SC,8,Syngenta,2026-11-21,ciprodinil+fludioxonil
-Agil 100 EC,Agil EC|propaquizafope|propaquizafop|Propaquizafop EC|Agil Corteva,2019,EC,11,Siagro ADAPAR 2025,2026-11-24,propaquizafope
+Agil 100 EC,Agil EC|propaquizafope|propaquizafop|Propaquizafop EC|Agil Corteva,2093,EC,11,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 2093 Agil EC EC propaquizafope,2026-12-07,propaquizafope
 Kerb 500 SC,Kerb|Kerb SC|propizamida|propyzamide|Propyzamide SC,,SC,8,Corteva,2026-11-21,propizamida
 Previcur Flex SL,Previcur Flex|Previcur Flex Bayer|propamocarbe+fludioxonil|propamocarb fludioxonil,,SL,16,Bayer,2026-11-21,propamocarbe+fludioxonil
-Sumi 8 WP,Sumi 8|Sumi-8|Sumi8|diniconazol|Diniconazol WP|Sumitomo fungicida,,WP,5,Sumitomo,2026-11-21,diniconazol
 Acrinatrina SC,Acrinatrina|acrinathrin|Rufast Acaricida|Certero Mite,,SC,8,generic,2026-11-21,acrinatrina
 Bulldock 125 SC,Bulldock 125 SC beta|beta-cipermetrina SC|Beta-Cypermethrin SC 125,01192,SC,8,ADAPAR PR — bula PDF 2026,2026-12-05,beta-ciflutrina
-"Tordon 2,4-D SL","Tordon 2,4-D|picloram 2,4-D|picloram+2,4-D SL|Tordon Ultra 2,4-D",4420,SL,16,Siagro ADAPAR 2025,2026-11-24,"2,4-D+picloram"
+"Tordon 2,4-D SL","Tordon 2,4-D|picloram 2,4-D|picloram+2,4-D SL|Tordon Ultra 2,4-D",358709,SL,16,"MAPA/Agrofit (auditoria 2026-12-07) - MAPA 358709 Tordon SL 2,4-D-TEA+picloram-TEA",2026-12-07,"2,4-D+picloram"
 Envoke WG,Envoke|Envoke Syngenta|trifloxissulfurom-sodio|trifloxyssulfuron-sodium|Trifloxyssulfuron WG,7001,WG,6,Siagro ADAPAR 2025,2026-11-24,trifloxissulfurom
 Aura 60 EC,Aura|Aura 60|Aura Syngenta|profoxidim|profoxydim|profoxydim rice,7107,EC,11,Siagro ADAPAR 2025,2026-11-24,profoxidim
 Valis WG,Valis|Valis WG|Valis Syngenta|valifenalate|iprovalicarb WG,,WG,6,Syngenta,2026-11-21,valifenalate
@@ -870,25 +858,24 @@ Opera SE,Opera|Piraclostrobina Epoxiconazol|Opera BASF,8601,SE,10,Agrolink/Revis
 Fox Ultra,,04223,SC,8,Revista Cultivar - Bayer S.A. - registro MAPA 04223 (fungicida),2026-12-04,protioconazol+impirfluxam
 Fox Supra,,03422,SC,8,Revista Cultivar - Bayer S.A. - registro MAPA 03422 (fungicida),2026-12-04,protioconazol+impirfluxam
 Miravis Maxx SC,Miravis Maxx|Azoxistrobina Pydiflumetofen Difenoconazol|Miravis Maxx Syngenta,24626,SC,8,Agrolink/Revista Cultivar - Syngenta,2026-11-24,azoxistrobina+pydiflumetofen+difenoconazol
-Cypress EC,Cypress|Epoxiconazol EC|Epoxiconazol BASF,7066,EC,11,Agrolink/Revista Cultivar - BASF,2026-11-24,epoxiconazol
 Orquesta Ultra SC,Orquesta Ultra|Flutriafol Difenoconazol Picoxistrobina|Orquesta,9107,SC,8,Agrolink/Revista Cultivar - Corteva,2026-11-24,flutriafol+difenoconazol+picoxistrobina
 Preza EC,Preza|Metconazol EC|Metconazol BASF,10146,EC,11,Agrolink/Revista Cultivar - BASF,2026-11-24,metconazol
 Vesaro SE,Vesaro|Fluxapiroxade Piraclostrobina Epoxiconazol|Vesaro BASF,20068,SE,10,Agrolink/Revista Cultivar - BASF,2026-11-24,fluxapiroxade+piraclostrobina+epoxiconazol
 Avitta SE,Avitta|Metominostrobina Tetraconazol|Avitta Sipcam,11098,SE,10,Agrolink/Revista Cultivar - Sipcam,2026-11-24,metominostrobina+tetraconazol
-Belyan SC,Piraclostrobina Mefentrifluconazol|Belyan BASF,23018,SC,8,Agrolink/Revista Cultivar - BASF,2026-11-24,piraclostrobina+mefentrifluconazol
+Belyan SC,Piraclostrobina Mefentrifluconazol|Belyan BASF,03922,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - Agrolink/MAPA 03922 Belyan SC,2026-12-07,mefentrifluconazol+fluxapiroxade+piraclostrobina
 Priori SC,Priori|Azoxistrobina SC|Azoxistrobina Syngenta,2198,SC,8,Agrolink/Revista Cultivar - Syngenta,2026-11-24,azoxistrobina
 Mavrik EW,Mavrik|Tau-Fluvalinato|Tau Fluvalinate|Mavrik FMC,3626,EW,14,Agrolink/Revista Cultivar - FMC,2026-11-24,tau-fluvalinato
 Acramite SC,Acramite|Bifenazate|Bifenazato|Acramite Chemtura,10548,SC,8,Agrolink/Revista Cultivar - Chemtura,2026-11-24,bifenazate
 Klap SC,Klap|Imidacloprido Beta-Cipermetrina|Klap Stockton,12468,SC,8,Agrolink/Revista Cultivar - Stockton,2026-11-24,imidacloprido+beta-cipermetrina
-Sumithion EC,Sumithion|Fenitrotion|Fenitrothion,1198,EC,11,Agrolink/Revista Cultivar - Sumitomo,2026-11-24,fenitrotion
+Sumithion EC,Sumithion|Fenitrotion|Fenitrothion,518309,EC,11,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 518309 Sumithion 500 EC EC,2026-12-07,fenitrotion
 Voliam Targo SC,Voliam Targo|Clorantraniliprole Abamectina|Voliam,10815,SC,8,Agrolink/Revista Cultivar - Syngenta,2026-11-24,clorantraniliprole+abamectina
-Premio SC,Clorantraniliprole|Premio Dupont,10478,SC,8,Agrolink/Revista Cultivar - Corteva,2026-11-24,clorantraniliprole
+Premio SC,Clorantraniliprole|Premio Dupont,9109,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 9109 Premio SC SC clorantraniliprole,2026-12-07,clorantraniliprole
 Verdict R EC,Verdict R|Verdict,7194,EC,11,Revista Cultivar - CTVA - registro MAPA 7194,2026-12-04,haloxifope-p-metilico
 Convida WG,Convida|Diclosulam|Diclosulam Corteva,7368,WG,6,Agrolink/Revista Cultivar - Corteva,2026-11-24,diclosulam
-Topik EC,Topik|Clodinafop-Propargil|Clodinafope|Topik Syngenta,3568,EC,11,Agrolink/Revista Cultivar - Syngenta,2026-11-24,clodinafop-propargil
+Topik EC,Topik|Clodinafop-Propargil|Clodinafope|Topik Syngenta,1506,EC,11,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 1506 Topik 240 EC EC clodinafope-propargil,2026-12-07,clodinafop-propargil
 Sahara WG,Sahara|Imazapique Imazapir|Sahara Basf,7656,WG,6,Agrolink/Revista Cultivar - BASF,2026-11-24,imazapique+imazapir
-Callisto SC,Mesotriona|Callisto Syngenta,7268,SC,8,Agrolink/Revista Cultivar - Syngenta,2026-11-24,mesotriona
-Accent WG,Nicossulfurom|Nicosulfuron|Accent Corteva,3626,WG,6,Agrolink/Revista Cultivar - Corteva,2026-11-24,nicossulfurom
+Callisto SC,Mesotriona|Callisto Syngenta,01004,SC,8,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 01004 Callisto SC SC mesotriona,2026-12-07,mesotriona
+Accent WG,Nicossulfurom|Nicosulfuron|Accent Corteva,5806,WG,6,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 5806 Accent WG WG nicossulfurom 750 g/kg,2026-12-07,nicossulfurom
 Haiposol Adjuvante,Haiposol|Silicone Adjuvante|Surfactante Haiposol,,ADJUVANTE,2,Agrolink/Revista Cultivar,2026-11-24,silicone siliconado
 Triton B-1956,Triton|Triton B1956|Alquilaril|Triton Rohm Haas,,ADJUVANTE,2,Agrolink/Revista Cultivar,2026-11-24,alquilarilpolietoxilado
 Extravon Adjuvante,Surfactante Extravon|Alquilnaftaleno Adjuvante,,ADJUVANTE,2,Agrolink/Revista Cultivar,2026-11-24,alquilnaftaleno sulfonato
@@ -3485,7 +3472,7 @@ Zorvec Enicade,,13722,OD,9,Revista Cultivar - CTVA Proteção de Cultivos Ltda -
 Zorvec Entido,,33021,SC,8,Revista Cultivar - CTVA Proteção de Cultivos Ltda - - registro MAPA 33021 (fungicida),2026-12-04,oxatiapiprolim+dimetomorfe
 Zorvec Vinabel,,08324,SC,8,Revista Cultivar - CTVA Proteção de Cultivos Ltda - - registro MAPA 08324 (fungicida),2026-12-04,oxatiapiprolim+zoxamida
 Zorvec Zelavin,,13822,OD,9,Revista Cultivar - CTVA Proteção de Cultivos Ltda - - registro MAPA 13822 (fungicida),2026-12-04,oxatiapiprolim
-Zoxium 800 WP,,11501,WP,5,Revista Cultivar - Gowan Produtos Agrícolas Ltda. - - registro MAPA 11501 (fungicida),2026-12-04,zoxamida
+Zoxium 800 WP,Zoxium|Zoxium SC,11501,WP,5,Revista Cultivar - Gowan Produtos Agrícolas Ltda. - - registro MAPA 11501 (fungicida),2026-12-04,zoxamida
 Adante Xtra,,28817,SC,8,Revista Cultivar - Syngenta Proteção de Cultivos Lt - registro MAPA 28817 (fungicida/inseticida),2026-12-04,azoxistrobina+ciproconazol+tiametoxam
 Agroneem,,32522,EC,11,Revista Cultivar - Ophicina Organica Fertilizantes - registro MAPA 32522 (fungicida/inseticida),2026-12-04,azadiractina
 Argenfrut RV,,4605,OLEO_MINERAL,12,Revista Cultivar - Gulf Oil do Brasil Ltda - registro MAPA 4605 (fungicida/inseticida),2026-12-04,óleo mineral
