@@ -352,7 +352,7 @@ Starane Ultra EC,Starane Ultra|Starane 250|Fluroxipir ester EC|Fluroxipir,31024,
 Velpar 75 WG,Velpar WG|Hexazinona+Diuron WG|Hexazinona 75 WG,,WG,6,pesquisa web — herbicida cana WG,2026-11-11,hexazinona+diuron
 Lorsban 750 BR WG,Lorsban WG|Clorpirifos 750 WG,,WG,6,pesquisa web — cadastro manual,2026-11-11,clorpirifos
 Natur Oil,Natur'l Oil|Natural Oil|Óleo Natural adjuvante|Oleo Natural,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo vegetal
-Zoom,Zoom Nufarm|Zoom Oil|Zoom Óleo|Zoom adjuvante oleo,,OLEO_MINERAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo mineral
+Zoom,Zoom Nufarm|Zoom Oil|Zoom Óleo|Zoom adjuvante oleo,14907,SC,8,MAPA/Agrofit - Sinon do Brasil Ltda. - registro MAPA 14907 (fungicida),2026-12-07,flutriafol
 Lannate Oil,Lannate Oleo|LannatOil,,OLEO_MINERAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo mineral
 Orobor Óleo,Orobor Oleo|Orobor|Orobor adjuvante,,OLEO_VEGETAL,12,adjuvante/óleo mineral-vegetal - verificar MAPA,2026-11-24,oleo vegetal
 Molibdenio SL,Molibdenio foliar|Molibdato amonio SL|Molibdenio 100|Mo SL|Molybdenum|Molibdeno|Molibdenio quelado,,FERTILIZANTE,18,fertilizante foliar - sem número de registro agrotóxico MAPA,2026-11-24,molibdenio
@@ -439,7 +439,7 @@ PhospH SL,PhospH|Phosph SL|Fosforo+pH adjuvante,,ADJUVANTE,2,pesquisa web — ad
 Fulltec,Fulltec Syngenta|Fulltec adjuvante|Fulltec silicone|Fulltec espalhante,,ADJUVANTE,2,cadastro manual — adjuvante siliconado super espalhante Syngenta,2026-11-16,surfactante siliconado
 Cohere,Cohere Corteva|Cohere Dow|Cohere adjuvante|Cohere oleo metilado|Cohere MSO|Oleo metilado,,ADJUVANTE,2,cadastro manual — adjuvante oleo canola metilado Corteva,2026-11-16,oleo de canola metilado
 Encourage,Encourage Syngenta|Encourage silicone|Encourage adjuvante,,ADJUVANTE,2,cadastro manual — adjuvante siliconado Syngenta,2026-11-16,surfactante siliconado
-Orion,Orion Nufarm|Orion silicone|Orion adjuvante siliconado,,ADJUVANTE,2,cadastro manual — adjuvante siliconado Nufarm,2026-11-16,surfactante siliconado
+Orion,,10601,WG,6,MAPA/Agrofit - UPL do Brasil Indústria e Comércio de Insumos - registro MAPA 10601 (herbicida),2026-12-07,amicarbazona
 Plex Silicone,Plex|Plex Silicone Nufarm|Plex adjuvante,,ADJUVANTE,2,cadastro manual — adjuvante siliconado Nufarm,2026-11-16,surfactante siliconado
 Natur'l Wet,Naturwet|Natur Wet|Natur l Wet|Oleo Natural Espalhante,,ADJUVANTE,2,cadastro manual — adjuvante oleo+espalhante,2026-11-16,oleo vegetal+surfactante
 Ninfas SC,Ninfas|Ninfas Ouro Fino|Tiametoxam+Bifentrina SC,,SC,8,pesquisa web — inseticida SC Ouro Fino,2026-11-11,tiametoxam+bifentrina
@@ -958,12 +958,12 @@ Loyant,Loyant EC Corteva|Florpirauxifen-benzil EC|Loyant Corteva,,EC,11,ADAPAR 2
 Provence 750 WG,Provence 750 WG|Provence WG|Isoxaflutol 750|Provence Bayer,,WG,6,Agrolink confirmado - Bayer isoxaflutol 750 g/kg,2026-11-25,isoxaflutol
 Provence Total,Provence Total SC|Provence Total Bayer|Indaziflam+Isoxaflutol cana,,SC,8,Agrolink confirmado - Bayer indaziflam+isoxaflutol cana,2026-11-25,indaziflam+isoxaflutol
 Provisia 50 EC,Provisia EC BASF|Imazamox Clearfield EC|Imazamox BASF,02320,EC,11,Revista Cultivar/MAPA - Basf S.A.  São Paulo - registro MAPA 02320,2026-12-05,quizalofope-p-etílico
-Addit,Addit Syngenta|Addit adjuvante|Oleo metilado soja Syngenta,,ADJUVANTE,2,ADAPAR 2026,2026-11-25,oleo metilado de soja
+Addit,Addit Syngenta|Addit adjuvante|Oleo metilado soja Syngenta,2708,SL,16,MAPA/Agrofit - Sumitomo Chemical Brasil Indústria Química S. - registro MAPA 2708 (herbicida),2026-12-07,"2,4-d-trietanolamina+picloram"
 Compress,Compress Nufarm|Compress adjuvante|Oleo vegetal metilado Nufarm,,ADJUVANTE,2,ADAPAR 2026,2026-11-25,oleo vegetal metilado
 Zelia,Zelia SC Bayer|Mesotrione Nicossulfuron SC|Zelia milho,,SC,8,ADAPAR 2026,2026-11-25,mesotrione+nicossulfuron
 Cletodim Oleum Nortox,Cletodim Oleum|Cletodim oleo Nortox EC|Cletodim oleo,,EC,11,ADAPAR 2026,2026-11-25,cletodim+oleo mineral
 Avenue Ultra,Avenue Ultra EC BASF|Avenue BASF|Clodinafop-propargil EC,,EC,11,ADAPAR 2026,2026-11-25,clodinafop-propargil
-Cartugen Max,cartugen,,FERTILIZANTE,18,usuario,2026-11-25,cobalto+niquel+molibdenio
+Cartugen Max,cartugen,43424,BIO_VIRAL,22,MAPA/Agrofit - Agbitech Controles Biológicos Ltda - registro MAPA 43424 (inseticida microbiológico),2026-12-07,spodoptera frugiperda multiple nucleopolyhedrovirus
 Sulfato de Cobalto,cobalto sulfato,,FERTILIZANTE,18,usuario,2026-11-25,cobalto
 Molibdato de Sodio,molibdato de sodio|molibdato,,FERTILIZANTE,18,usuario,2026-11-25,molibdenio
 Sulfato de Magnesio,sulfato magnesio|sal de epsom|magnésio sulfato,,FERTILIZANTE,18,usuario,2026-11-25,magnesio
