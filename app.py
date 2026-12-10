@@ -876,6 +876,9 @@ def processar():
 
     vazao = operacao.get("vazao_L_ha")
     alertas_incomp = verificar_incompatibilidades(itens_ordenados, vazao)
+    for it in itens_ordenados:
+        if it.get("alerta_unidade"):
+            alertas_incomp.insert(0, {"nivel": "medio", "mensagem": it["alerta_unidade"]})
     if inferido_por_tanque:
         alertas_incomp.insert(0, {
             "nivel": "medio",

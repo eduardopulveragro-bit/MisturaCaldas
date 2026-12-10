@@ -630,6 +630,55 @@ def _escolher_na_colisao(linhas: list[dict], escolha: str) -> dict | None:
     return pelo_nome[0] if len(pelo_nome) == 1 else None
 
 
+def _fmt_dose(v: float) -> str:
+    return f"{v:g}".replace(".", ",")
+
+
+def _trocar_unidade(item: dict, nova: str) -> dict:
+    """Mantém o número digitado e troca só a unidade, avisando (o aviso aparece para o usuário)."""
+    antiga = item.get("unidade") or ""
+    novo = dict(item)
+    novo["unidade"] = nova
+    novo["alerta_unidade"] = (
+        f"{item['produto']}: dose escrita como {_fmt_dose(item['dose'])} {antiga}, valor impossível para um produto. "
+        f"Lida como {_fmt_dose(item['dose'])} {nova}. Se não for isso, corrija a unidade."
+    )
+    return novo
+
+
+def _dose_numerica(item: dict) -> float | None:
+    dose = item.get("dose")
+    return float(dose) if isinstance(dose, (int, float)) and not isinstance(dose, bool) and dose > 0 else None
+
+
+def _corrigir_unidade_impossivel(item: dict) -> dict:
+    """Dose menor que 1 mL ou 1 g por hectare não existe em produto de calda: quem escreve '0,3 ml'
+    quase sempre quis dizer 0,3 L (e '0,5 g' = 0,5 kg). O número é mantido e a unidade sobe um degrau."""
+    dose = _dose_numerica(item)
+    if dose is None or dose >= 1:
+        return item
+    un = (item.get("unidade") or "").lower()
+    if un == "ml":
+        return _trocar_unidade(item, "L")
+    if un in ("g", "gr"):
+        return _trocar_unidade(item, "kg")
+    return item
+
+
+def _corrigir_unidade_pela_classe(item: dict, info: dict) -> dict:
+    """Herbicida SL de dose alta (glifosato, 2,4-D) escrito em mL com número pequeno: são litros."""
+    dose = _dose_numerica(item)
+    if dose is None or dose >= 50 or (item.get("unidade") or "").lower() != "ml":
+        return item
+    if (info.get("formulacao") or "").upper() != "SL":
+        return item
+    teste = {"produto": item["produto"], "_principio_ativo": _normalizar(info.get("principio_ativo", "") or ""),
+             "_nome_cadastrado": _normalizar(info.get("nome", "") or "")}
+    if _eh_glifosato(teste) or _eh_24d(teste):
+        return _trocar_unidade(item, "L")
+    return item
+
+
 def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) -> list[dict]:
     """
     Ordena itens pela posição de adição na calda.
@@ -649,6 +698,7 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) ->
     resultado = []
 
     for item in itens:
+        item = _corrigir_unidade_impossivel(item)
         colisao = _colisao_categoria(item["produto"], produtos)
         if colisao:
             # nome igual em categorias diferentes: vale a formulação escolhida pelo usuário, a escrita na mensagem ou a sigla do nome
@@ -671,6 +721,7 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) ->
             info = buscar_produto(item["produto"], produtos, item.get("unidade"), item.get("formulacao"))
 
         if info is not None:
+            item = _corrigir_unidade_pela_classe(item, info)
             # Unidade sólida (kg/g) com formulação líquida → força WG
             unidade_item = (item.get("unidade") or "").lower()
             form_info = (info.get("formulacao") or "").upper()
@@ -697,7 +748,7 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) ->
                 "formulacao": info["formulacao"],
                 "registro_mapa": info["registro_mapa"],
                 "fonte": info.get("fonte", ""),
-                "pendente": "pendente" in info.get("data_conferencia", "") or bool(info.get("_corrigido_para") or info.get("_forma_msg") or info.get("_forma_unidade") or info.get("_alerta")),
+                "pendente": "pendente" in info.get("data_conferencia", "") or bool(info.get("_corrigido_para") or info.get("_forma_msg") or info.get("_forma_unidade") or info.get("_alerta") or item.get("alerta_unidade")),
                 "_principio_ativo": _normalizar(info.get("principio_ativo", "") or ""),
                 "_nome_cadastrado": _normalizar(info.get("nome", "") or ""),
                 **({"alerta_pendente": f"nome interpretado como {info['_corrigido_para']} — confirme"}
@@ -833,11 +884,19 @@ def _eh_fomesafen(item: dict) -> bool:
     return any(n in nome for n in nomes_marca)
 
 
+_PA_GRAMINICIDAS = ("haloxifop", "clodinafop", "cletodim", "clethodim", "cyhalofop", "fenoxaprop", "fluazifop", "tepraloxidim")
+
+
 def _eh_graminicida_ec(item: dict) -> bool:
     """EC herbicidas graminicidas (pré-diluir com óleo, posicionar entre 2,4-D e Glifosato)."""
     nome = _normalizar(item["produto"])
     if re.search(r"\bselect\b", nome):  # 'Select' (cletodim), mas não 'Selecto XL' (cinetina)
         return True
+    # pelo ingrediente ativo (ex.: Daga = haloxifope): so formulacoes EC/EW, que sao as de graminicida
+    if (item.get("formulacao") or "").upper() in ("EC", "EW"):
+        pa = item.get("_principio_ativo", "") or ""
+        if any(x in pa for x in _PA_GRAMINICIDAS):
+            return True
     return any(x in nome for x in (
         "kennox", "clodinafop", "cyhalofop",
         "cletodim", "cletodin", "clethodim", "cartago",
@@ -850,7 +909,7 @@ _RE_HEAT = re.compile(r"\bheat\b|saflufenacil")  # 'Heaton' (diquate) e 'Gardwhe
 
 
 def _eh_heat(item: dict) -> bool:
-    return bool(_RE_HEAT.search(_normalizar(item["produto"])))
+    return any(_RE_HEAT.search(t) for t in _textos_item(item))
 
 
 def _dose_em_ml(item: dict) -> float:
@@ -891,9 +950,48 @@ def _priorizar_heat(resultado: list[dict]) -> list[dict]:
     return resultado
 
 
+def _tem_produto_de_risco_glif(resultado: list[dict]) -> bool:
+    """Produtos cuja regra exige o glifosato depois deles (2,4-D, fomesafen, mancozeb, Ally).
+    Saflufenacil (Heat) não entra: ele é pré-diluído em água primeiro e o glifosato vem logo depois."""
+    for item in resultado:
+        if _eh_24d(item) or _eh_fomesafen(item) or _eh_ally(item):
+            return True
+        if any(("mancozeb" in t or "unizeb" in t) for t in _textos_item(item)):
+            return True
+    return False
+
+
+def _glifosato_logo_apos_adjuvante(resultado: list[dict], sls: list[dict]) -> bool:
+    """Glifosato SL é o maior volume da calda e não há produto de risco nem sólido (WG/WP):
+    entra logo após o adjuvante, para ter a máxima água de diluição. Saflufenacil, graminicida e abamectina
+    não impedem (a pré-diluição deles com óleo vem depois do glifosato)."""
+    glifs = [s for s in sls if _glif_isolado(s)]
+    if not glifs:
+        return False
+    glif = max(glifs, key=_dose_em_ml)
+    dose = _dose_em_ml(glif)
+    if dose < 2500 or dose < max(_dose_em_ml(s) for s in sls):
+        return False
+    if any(item["posicao"] in (5, 6) and not _eh_heat(item) for item in resultado):
+        return False  # outros sólidos (WG/WP) continuam na frente
+    if _tem_produto_de_risco_glif(resultado):
+        return False
+    resultado.remove(glif)
+    ponto = 0
+    for i, item in enumerate(resultado):
+        if item["posicao"] <= 2:
+            ponto = i + 1
+    glif["posicao"] = 3
+    glif["_glif_cedo"] = True
+    resultado.insert(ponto, glif)
+    return True
+
+
 def _posicionar_sl(resultado: list[dict]) -> list[dict]:
     sls = [item for item in resultado if item["posicao"] == 16]
     if not sls:
+        return resultado
+    if _glifosato_logo_apos_adjuvante(resultado, sls):
         return resultado
 
     tem_glif_sl = any(_glif_isolado(s) for s in sls)
@@ -1021,6 +1119,8 @@ def _inserir_prediluicao(resultado, produto, oleo):
     ponto = len(resultado)
     for i, item in enumerate(resultado):
         # SL pode ter sido reposicionado (posicao=11) por _posicionar_sl — detecta pela formulação
+        if item.get("_glif_cedo"):
+            continue  # glifosato colocado logo após o adjuvante: a pré-diluição vem depois dele
         if item.get("formulacao", "").upper() == "SL" or item["posicao"] >= 16:
             ponto = i
             break
@@ -1049,13 +1149,20 @@ def _prediluir_graminicida_oleo(resultado: list[dict]) -> list[dict]:
     return _inserir_prediluicao(resultado, graminicida, oleo)
 
 
+def _eh_abamectina(item: dict) -> bool:
+    """Abamectina pelo ingrediente ativo (só formulações líquidas, as que levam pré-diluição com óleo)."""
+    if (item.get("formulacao") or "").upper() not in ("EC", "SC", "OD", "EW"):
+        return False
+    return "abamectin" in (item.get("_principio_ativo", "") or "")
+
+
 def _prediluir_abamectina_oleo(resultado: list[dict]) -> list[dict]:
     abamectina = None
     oleo = None
     oleo_ja_usado = None  # óleo reclamado por outra pré-diluição (ex: graminicida)
     for item in resultado:
         nome = _normalizar(item["produto"])
-        if any(x in nome for x in ("abamectina", "abamectin", "vertimec", "kraft")):
+        if _eh_abamectina(item) or any(x in nome for x in ("abamectina", "abamectin", "vertimec", "kraft")):
             abamectina = item
         elif ((item.get("formulacao") or "").upper() in _FORM_OLEO
               and not _eh_oleo_laranja(item)):
