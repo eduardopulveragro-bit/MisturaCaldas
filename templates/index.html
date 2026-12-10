@@ -423,6 +423,7 @@
         </button>
 
         <div id="status"></div>
+        <div style="text-align:center;margin-top:10px;"><a href="#" id="limpar-rascunho" style="font-size:12.5px;color:#9CA3AF;text-decoration:none;">Limpar tudo</a></div>
       </form>
       </div><!-- .card-body -->
     </div>
@@ -873,7 +874,7 @@
       atualizarNomePDF();
       renderDeltaT();
       resultado.style.display = 'block';
-      resultado.scrollIntoView({ behavior: 'smooth' });
+      if (!window._restaurandoRascunho) resultado.scrollIntoView({ behavior: 'smooth' });
     }
 
     async function enviar(formulacoesExtra) {
@@ -1856,6 +1857,119 @@
         try { localStorage.setItem('pwa-banner-fechado', '1'); } catch(e) {}
       });
     })();
+  </script>
+
+  <script>
+  /* Rascunho: o que foi digitado na tela inicial (produtos, doses, talhão, fazenda...) e o resultado gerado
+     ficam guardados no aparelho e voltam sozinhos ao retornar de Fazendas, Histórico ou Delta T. */
+  (function () {
+    var CHAVE = 'fieldmix_rascunho_{{ current_user.id }}';
+    var VALIDADE_MS = 24 * 60 * 60 * 1000;
+    var IGNORAR = { 'prod-busca': 1, 'nome-pdf': 1, 'chat-instrucao': 1, 'dose-box-valor': 1, 'dose-box-unid': 1 };
+    var restaurando = false, timer = null;
+
+    function campos() {
+      return Array.prototype.slice.call(document.querySelectorAll('#form input[id], #form select[id], #form textarea[id]'))
+        .filter(function (el) { return !IGNORAR[el.id]; });
+    }
+
+    function salvar() {
+      if (restaurando) return;
+      try {
+        var estado = { ts: Date.now(), campos: {}, chips: window.chipsProdutos || [], dados: (typeof dadosAtual !== 'undefined') ? dadosAtual : null, hist: window._hist || null };
+        campos().forEach(function (el) { estado.campos[el.id] = (el.type === 'checkbox') ? el.checked : el.value; });
+        var temAlgo = estado.chips.length || estado.dados || Object.keys(estado.campos).some(function (id) {
+          var v = estado.campos[id];
+          return v === true || (typeof v === 'string' && v.trim() && ['pressao-unidade', 'cliente-sel', 'pulv-sel-consultor', 'ponta-sel'].indexOf(id) < 0);
+        });
+        if (temAlgo) localStorage.setItem(CHAVE, JSON.stringify(estado)); else localStorage.removeItem(CHAVE);
+      } catch (e) { /* armazenamento cheio ou bloqueado: segue sem rascunho */ }
+    }
+
+    function agendar() { clearTimeout(timer); timer = setTimeout(salvar, 350); }
+
+    function esperarOpcao(id, valor, tentativas) {
+      return new Promise(function (resolve) {
+        (function tenta(n) {
+          var el = document.getElementById(id);
+          if (el && el.tagName === 'SELECT' && Array.prototype.some.call(el.options, function (o) { return o.value === valor; })) return resolve(el);
+          if (n <= 0) return resolve(null);
+          setTimeout(function () { tenta(n - 1); }, 150);
+        })(tentativas);
+      });
+    }
+    function pausa(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+    async function restaurar() {
+      var bruto;
+      try { bruto = localStorage.getItem(CHAVE); } catch (e) { return; }
+      if (!bruto) return;
+      var estado;
+      try { estado = JSON.parse(bruto); } catch (e) { return; }
+      if (!estado || !estado.ts || Date.now() - estado.ts > VALIDADE_MS) { try { localStorage.removeItem(CHAVE); } catch (e) {} return; }
+      restaurando = true;
+      try {
+        var c = estado.campos || {};
+        // selects encadeados (fazenda -> equipamento -> ponta): cada um recarrega o seguinte
+        var ordem = ['cliente-sel', 'pulv-sel-consultor', 'ponta-sel'];
+        for (var i = 0; i < ordem.length; i++) {
+          var id = ordem[i];
+          if (!c[id]) continue;
+          var sel = await esperarOpcao(id, c[id], 27);
+          if (sel) { sel.value = c[id]; sel.dispatchEvent(new Event('change')); await pausa(300); }
+        }
+        // demais campos por último, para nada reescrever o que foi digitado
+        Object.keys(c).forEach(function (id) {
+          if (ordem.indexOf(id) >= 0) return;
+          var el = document.getElementById(id);
+          if (!el) return;
+          if (el.type === 'checkbox') el.checked = !!c[id]; else el.value = c[id];
+        });
+        if (Array.isArray(estado.chips) && estado.chips.length) {
+          window.chipsProdutos = estado.chips;
+          if (typeof window.renderChips === 'function') window.renderChips();
+        }
+        if (estado.hist) window._hist = estado.hist;
+        if (estado.dados && estado.dados.ordem) {
+          window._restaurandoRascunho = true;
+          try { montarTabela(estado.dados); } finally { window._restaurandoRascunho = false; }
+        }
+      } catch (e) { /* rascunho quebrado: ignora */ }
+      restaurando = false;
+    }
+
+    function limparTudo() {
+      restaurando = true;
+      try { localStorage.removeItem(CHAVE); } catch (e) {}
+      document.getElementById('form').reset();
+      window.chipsProdutos = [];
+      if (typeof window.renderChips === 'function') window.renderChips();
+      window._hist = null;
+      var res = document.getElementById('resultado');
+      if (res) res.style.display = 'none';
+      ['area-reordenar', 'area-pdf'].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.display = 'none'; });
+      var h = document.getElementById('btn-historico'); if (h) h.style.display = 'none';
+      var nomePdf = document.getElementById('nome-pdf'); if (nomePdf) { nomePdf.value = ''; nomePdf.dataset.auto = ''; }
+      restaurando = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('input', agendar, true);
+    document.addEventListener('change', agendar, true);
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#chips-lista')) agendar(); }, true);
+    window.addEventListener('pagehide', salvar);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') salvar(); });
+    var lim = document.getElementById('limpar-rascunho');
+    if (lim) lim.addEventListener('click', function (e) { e.preventDefault(); limparTudo(); });
+    // sair da conta apaga o rascunho deste aparelho
+    document.querySelectorAll('a[href="/logout"]').forEach(function (a) { a.addEventListener('click', function () { try { localStorage.removeItem(CHAVE); } catch (e) {} }); });
+
+    // depois de gerar a ordem, guarda também o resultado
+    var montarOriginal = window.montarTabela;
+    window.montarTabela = function (dados) { montarOriginal(dados); salvar(); };
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restaurar); else restaurar();
+  })();
   </script>
 
   <nav class="bottom-nav">
