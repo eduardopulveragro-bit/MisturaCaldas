@@ -74,8 +74,8 @@ def test_dose_por_tanque_grande_nao_e_corrigida():
     # sem base e cabendo como dose por tanque: mantem
     r = o.ordenar_itens([{"produto": "Crucial", "dose": 100, "unidade": "L"}], area_ha=40)
     assert r[0]["unidade"] == "L"
-    # 150 L de SC por tanque de 20 ha = 7,5 L/ha: impossivel
-    r = o.ordenar_itens([{"produto": "Diflumax", "dose": 150, "unidade": "L"}], por_tanque=True, area_ha=20)
+    # 250 L de SC por tanque de 20 ha = 12,5 L/ha: impossivel
+    r = o.ordenar_itens([{"produto": "Diflumax", "dose": 250, "unidade": "L"}], por_tanque=True, area_ha=20)
     assert r[0]["unidade"] == "mL"
 
 
@@ -84,3 +84,16 @@ def test_doses_normais_nao_mudam():
                          {"produto": "Unizeb Gold", "dose": 2, "unidade": "kg", "base": "ha"},
                          {"produto": "Concorde", "dose": 10, "unidade": "L", "base": "ha"}])
     assert [i["unidade"] for i in r] == ["L", "kg", "L"] or sorted(i["unidade"] for i in r) == ["L", "L", "kg"]
+
+
+def test_limites_por_tipo_de_produto():
+    def u(nome, dose, un):
+        return o.ordenar_itens([{"produto": nome, "dose": dose, "unidade": un, "base": "ha"}])[0]["unidade"]
+    assert u("Diflumax", 8, "L") == "L"        # SC até 10 L/ha passa
+    assert u("Diflumax", 12, "L") == "mL"      # acima de 10 L/ha: era mL
+    assert u("Adjuvante", 6, "L") == "mL"      # adjuvante: máximo 5 L/ha
+    assert u("Adjuvante", 0.5, "L") == "L"
+    assert u("Concorde", 20, "L") == "L"       # fertilizante pode ir alto
+    assert u("Crucial", 2, "mL") == "L"        # SL abaixo de 50 mL: era litro
+    assert u("Diflumax", 5, "mL") == "L"       # SC abaixo de 10 mL: era litro
+    assert u("Diflumax", 150, "mL") == "mL"

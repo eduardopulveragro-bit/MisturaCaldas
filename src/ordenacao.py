@@ -657,41 +657,51 @@ def _corrigir_unidade_impossivel(item: dict) -> dict:
     return item
 
 
-_LIQ_PRAGUICIDA = {"SC", "EC", "EW", "OD", "SE", "ME", "CS", "ZC", "DC"}
+_LIQ_PRAGUICIDA = {"SC", "EC", "EW", "OD", "SE", "ME", "CS", "ZC", "DC", "FS", "EO"}
 _SOLIDO_PRAGUICIDA = {"SG", "SP", "WP", "WG", "EG"}
+_ADJUVANTES = {"ADJUVANTE", "ANTIESPUMANTE", "CONDICIONADOR", "ESPALHANTE"}
 
 
-def _limite_por_ha(forma: str, unidade: str) -> float:
-    """Maior dose por hectare que existe para o tipo de produto (L/ha para líquido, kg/ha para sólido)."""
+def _faixa_liquido(forma: str) -> tuple[float, float]:
+    """(mínimo em mL/ha, máximo em L/ha) de dose que existe para o tipo de produto líquido."""
     forma = (forma or "").upper()
-    if unidade == "l":
-        if forma in _LIQ_PRAGUICIDA:
-            return 6.0   # SC/EC/EW...: as maiores doses de bula ficam em ~5 L/ha
-        if forma == "SL":
-            return 10.0  # glifosato chega a ~8 L/ha
-        return 30.0      # fertilizante, adjuvante, óleo, biológico
-    if forma in _SOLIDO_PRAGUICIDA:
-        return 10.0      # WG/WP: as maiores doses de bula ficam em ~5 kg/ha
-    return 25.0          # fertilizante em pó e outros
+    if forma in _LIQ_PRAGUICIDA:
+        return 10.0, 10.0
+    if forma == "SL":
+        return 50.0, 10.0
+    if forma in _ADJUVANTES:
+        return 10.0, 5.0
+    if forma.startswith("OLEO"):
+        return 50.0, 5.0
+    if forma == "FERTILIZANTE":
+        return 20.0, 30.0
+    if forma.startswith("BIO_"):
+        return 10.0, 10.0
+    return 10.0, 30.0
+
+
+def _limite_solido(forma: str) -> float:
+    """Maior dose em kg/ha que existe para o tipo de produto sólido."""
+    return 10.0 if (forma or "").upper() in _SOLIDO_PRAGUICIDA else 25.0
 
 
 def _corrigir_unidade_alta(item: dict, info: dict, por_tanque: bool, area_ha: float | None) -> dict:
-    """'150 L' de um SC ou '3 kg' de um produto de gramas: acima do que existe por hectare, a unidade era mL / g."""
+    """'150 L' de um SC ou '50 kg' de um produto de gramas: acima do que existe por hectare, a unidade era mL / g."""
     dose = _dose_numerica(item)
     un = (item.get("unidade") or "").lower()
     if dose is None or un not in ("l", "lt", "kg"):
         return item
     chave = "l" if un in ("l", "lt") else "kg"
-    limite = _limite_por_ha(info.get("formulacao") or "", chave)
+    forma = info.get("formulacao") or ""
+    limite = _faixa_liquido(forma)[1] if chave == "l" else _limite_solido(forma)
     base = (item.get("base") or "").lower()
-    por_tanque_item = por_tanque or base == "tanque"
-    if por_tanque_item:
+    if por_tanque or base == "tanque":
         if not area_ha:
             return item  # dose por tanque sem área: não dá para saber
         por_ha = dose / area_ha
     else:
         por_ha = dose
-        if not base and area_ha and dose / area_ha <= limite and dose > limite:
+        if not base and area_ha and dose > limite and dose / area_ha <= limite:
             return item  # sem base informada e cabe como dose por tanque: o app decide isso depois
     if por_ha <= limite:
         return item
@@ -699,15 +709,13 @@ def _corrigir_unidade_alta(item: dict, info: dict, por_tanque: bool, area_ha: fl
 
 
 def _corrigir_unidade_pela_classe(item: dict, info: dict) -> dict:
-    """Herbicida SL de dose alta (glifosato, 2,4-D) escrito em mL com número pequeno: são litros."""
+    """mL abaixo do mínimo que existe para o tipo de produto (ex.: glifosato '2 ml', adjuvante '5 ml' de
+    óleo): o número era litro, desde que em litros ele caiba no máximo do tipo."""
     dose = _dose_numerica(item)
-    if dose is None or dose >= 50 or (item.get("unidade") or "").lower() != "ml":
+    if dose is None or (item.get("unidade") or "").lower() != "ml":
         return item
-    if (info.get("formulacao") or "").upper() != "SL":
-        return item
-    teste = {"produto": item["produto"], "_principio_ativo": _normalizar(info.get("principio_ativo", "") or ""),
-             "_nome_cadastrado": _normalizar(info.get("nome", "") or "")}
-    if _eh_glifosato(teste) or _eh_24d(teste):
+    minimo_ml, maximo_l = _faixa_liquido(info.get("formulacao") or "")
+    if dose < minimo_ml and dose <= maximo_l:
         return _trocar_unidade(item, "L")
     return item
 
