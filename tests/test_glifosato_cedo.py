@@ -46,14 +46,41 @@ def test_produtos_de_risco_mantem_glifosato_depois():
     assert n.index("2,4-D Aminol") < n.index("Crucial")
 
 
-def test_dose_em_ml_impossivel_vira_litro_com_aviso():
+def test_dose_em_ml_impossivel_vira_litro_sem_aviso():
     r = _ordem([("Mess", 0.3, "mL"), ("Diflumax", 0.150, "mL"), ("Adjuvante", 0.05, "mL"), ("Engeo Pleno S", 200, "mL")])
     por_nome = {i["produto"]: i for i in r}
     for n in ("Mess", "Diflumax", "Adjuvante"):
-        assert por_nome[n]["unidade"] == "L" and por_nome[n]["alerta_unidade"]
-    assert por_nome["Engeo Pleno S"]["unidade"] == "mL" and not por_nome["Engeo Pleno S"].get("alerta_unidade")
+        assert por_nome[n]["unidade"] == "L" and not por_nome[n].get("alerta_unidade")  # corrige sem alerta
+    assert por_nome["Engeo Pleno S"]["unidade"] == "mL"
 
 
 def test_glifosato_em_ml_com_numero_pequeno_vira_litro():
     r = _ordem([("Crucial", 2.5, "mL")])
     assert r[0]["unidade"] == "L"
+
+
+def test_dose_em_litro_impossivel_vira_ml():
+    # 150 L/ha de um SC nao existe: era 150 mL
+    r = o.ordenar_itens([{"produto": "Diflumax", "dose": 150, "unidade": "L", "base": "ha"}])
+    assert r[0]["unidade"] == "mL" and not r[0].get("alerta_unidade")
+    r = o.ordenar_itens([{"produto": "Orthene 750 BR", "dose": 50, "unidade": "kg", "base": "ha"}])
+    assert r[0]["unidade"] == "g"
+
+
+def test_dose_por_tanque_grande_nao_e_corrigida():
+    # 100 L de glifosato por tanque de 40 ha = 2,5 L/ha: legitimo
+    r = o.ordenar_itens([{"produto": "Crucial", "dose": 100, "unidade": "L"}], por_tanque=True, area_ha=40)
+    assert r[0]["unidade"] == "L"
+    # sem base e cabendo como dose por tanque: mantem
+    r = o.ordenar_itens([{"produto": "Crucial", "dose": 100, "unidade": "L"}], area_ha=40)
+    assert r[0]["unidade"] == "L"
+    # 150 L de SC por tanque de 20 ha = 7,5 L/ha: impossivel
+    r = o.ordenar_itens([{"produto": "Diflumax", "dose": 150, "unidade": "L"}], por_tanque=True, area_ha=20)
+    assert r[0]["unidade"] == "mL"
+
+
+def test_doses_normais_nao_mudam():
+    r = o.ordenar_itens([{"produto": "Crucial", "dose": 2.5, "unidade": "L", "base": "ha"},
+                         {"produto": "Unizeb Gold", "dose": 2, "unidade": "kg", "base": "ha"},
+                         {"produto": "Concorde", "dose": 10, "unidade": "L", "base": "ha"}])
+    assert [i["unidade"] for i in r] == ["L", "kg", "L"] or sorted(i["unidade"] for i in r) == ["L", "L", "kg"]

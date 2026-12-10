@@ -630,19 +630,11 @@ def _escolher_na_colisao(linhas: list[dict], escolha: str) -> dict | None:
     return pelo_nome[0] if len(pelo_nome) == 1 else None
 
 
-def _fmt_dose(v: float) -> str:
-    return f"{v:g}".replace(".", ",")
-
-
 def _trocar_unidade(item: dict, nova: str) -> dict:
-    """Mantém o número digitado e troca só a unidade, avisando (o aviso aparece para o usuário)."""
-    antiga = item.get("unidade") or ""
+    """Mantém o número digitado e troca só a unidade (correção silenciosa: o valor lido era impossível)."""
     novo = dict(item)
+    novo["unidade_original"] = item.get("unidade") or ""
     novo["unidade"] = nova
-    novo["alerta_unidade"] = (
-        f"{item['produto']}: dose escrita como {_fmt_dose(item['dose'])} {antiga}, valor impossível para um produto. "
-        f"Lida como {_fmt_dose(item['dose'])} {nova}. Se não for isso, corrija a unidade."
-    )
     return novo
 
 
@@ -652,7 +644,7 @@ def _dose_numerica(item: dict) -> float | None:
 
 
 def _corrigir_unidade_impossivel(item: dict) -> dict:
-    """Dose menor que 1 mL ou 1 g por hectare não existe em produto de calda: quem escreve '0,3 ml'
+    """Dose menor que 1 mL ou 1 g não existe em produto de calda: quem escreve '0,3 ml'
     quase sempre quis dizer 0,3 L (e '0,5 g' = 0,5 kg). O número é mantido e a unidade sobe um degrau."""
     dose = _dose_numerica(item)
     if dose is None or dose >= 1:
@@ -663,6 +655,47 @@ def _corrigir_unidade_impossivel(item: dict) -> dict:
     if un in ("g", "gr"):
         return _trocar_unidade(item, "kg")
     return item
+
+
+_LIQ_PRAGUICIDA = {"SC", "EC", "EW", "OD", "SE", "ME", "CS", "ZC", "DC"}
+_SOLIDO_PRAGUICIDA = {"SG", "SP", "WP", "WG", "EG"}
+
+
+def _limite_por_ha(forma: str, unidade: str) -> float:
+    """Maior dose por hectare que existe para o tipo de produto (L/ha para líquido, kg/ha para sólido)."""
+    forma = (forma or "").upper()
+    if unidade == "l":
+        if forma in _LIQ_PRAGUICIDA:
+            return 6.0   # SC/EC/EW...: as maiores doses de bula ficam em ~5 L/ha
+        if forma == "SL":
+            return 10.0  # glifosato chega a ~8 L/ha
+        return 30.0      # fertilizante, adjuvante, óleo, biológico
+    if forma in _SOLIDO_PRAGUICIDA:
+        return 10.0      # WG/WP: as maiores doses de bula ficam em ~5 kg/ha
+    return 25.0          # fertilizante em pó e outros
+
+
+def _corrigir_unidade_alta(item: dict, info: dict, por_tanque: bool, area_ha: float | None) -> dict:
+    """'150 L' de um SC ou '3 kg' de um produto de gramas: acima do que existe por hectare, a unidade era mL / g."""
+    dose = _dose_numerica(item)
+    un = (item.get("unidade") or "").lower()
+    if dose is None or un not in ("l", "lt", "kg"):
+        return item
+    chave = "l" if un in ("l", "lt") else "kg"
+    limite = _limite_por_ha(info.get("formulacao") or "", chave)
+    base = (item.get("base") or "").lower()
+    por_tanque_item = por_tanque or base == "tanque"
+    if por_tanque_item:
+        if not area_ha:
+            return item  # dose por tanque sem área: não dá para saber
+        por_ha = dose / area_ha
+    else:
+        por_ha = dose
+        if not base and area_ha and dose / area_ha <= limite and dose > limite:
+            return item  # sem base informada e cabe como dose por tanque: o app decide isso depois
+    if por_ha <= limite:
+        return item
+    return _trocar_unidade(item, "mL" if chave == "l" else "g")
 
 
 def _corrigir_unidade_pela_classe(item: dict, info: dict) -> dict:
@@ -679,7 +712,8 @@ def _corrigir_unidade_pela_classe(item: dict, info: dict) -> dict:
     return item
 
 
-def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) -> list[dict]:
+def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None,
+                  por_tanque: bool = False, area_ha: float | None = None) -> list[dict]:
     """
     Ordena itens pela posição de adição na calda.
     Prioridade:
@@ -722,6 +756,7 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) ->
 
         if info is not None:
             item = _corrigir_unidade_pela_classe(item, info)
+            item = _corrigir_unidade_alta(item, info, por_tanque, area_ha)
             # Unidade sólida (kg/g) com formulação líquida → força WG
             unidade_item = (item.get("unidade") or "").lower()
             form_info = (info.get("formulacao") or "").upper()
@@ -748,7 +783,7 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None) ->
                 "formulacao": info["formulacao"],
                 "registro_mapa": info["registro_mapa"],
                 "fonte": info.get("fonte", ""),
-                "pendente": "pendente" in info.get("data_conferencia", "") or bool(info.get("_corrigido_para") or info.get("_forma_msg") or info.get("_forma_unidade") or info.get("_alerta") or item.get("alerta_unidade")),
+                "pendente": "pendente" in info.get("data_conferencia", "") or bool(info.get("_corrigido_para") or info.get("_forma_msg") or info.get("_forma_unidade") or info.get("_alerta")),
                 "_principio_ativo": _normalizar(info.get("principio_ativo", "") or ""),
                 "_nome_cadastrado": _normalizar(info.get("nome", "") or ""),
                 **({"alerta_pendente": f"nome interpretado como {info['_corrigido_para']} — confirme"}

@@ -834,16 +834,6 @@ def processar():
         except _json.JSONDecodeError:
             pass
 
-    itens_ordenados = ordenar_itens(itens, formulacoes_usuario)
-
-    # Registra sugestões: produtos onde o usuário selecionou a formulação manualmente
-    for it in itens_ordenados:
-        if it.get("fonte") == "formulação informada pelo usuário":
-            try:
-                sugestoes_mod.registrar(it["produto"], it.get("formulacao", ""), current_user.id)
-            except Exception:
-                pass
-
     operacao = extrair_operacao(mensagem)
 
     form_vazao = request.form.get("vazao", "").strip()
@@ -859,6 +849,17 @@ def processar():
                 operacao[campo] = valor
 
     doses_por_tanque = request.form.get("doses_por_tanque") == "on"
+    itens_ordenados = ordenar_itens(itens, formulacoes_usuario, por_tanque=doses_por_tanque,
+                                    area_ha=operacao.get("area_tanque_ha"))
+
+    # Registra sugestões: produtos onde o usuário selecionou a formulação manualmente
+    for it in itens_ordenados:
+        if it.get("fonte") == "formulação informada pelo usuário":
+            try:
+                sugestoes_mod.registrar(it["produto"], it.get("formulacao", ""), current_user.id)
+            except Exception:
+                pass
+
     # Sem base informada, dose que por hectare passaria da taxa de aplicação só pode ser dose por tanque
     soma_por_ha = None if doses_por_tanque else soma_doses_sem_base(itens_ordenados)
     inferido_por_tanque = bool(
@@ -876,9 +877,6 @@ def processar():
 
     vazao = operacao.get("vazao_L_ha")
     alertas_incomp = verificar_incompatibilidades(itens_ordenados, vazao)
-    for it in itens_ordenados:
-        if it.get("alerta_unidade"):
-            alertas_incomp.insert(0, {"nivel": "medio", "mensagem": it["alerta_unidade"]})
     if inferido_por_tanque:
         alertas_incomp.insert(0, {
             "nivel": "medio",
