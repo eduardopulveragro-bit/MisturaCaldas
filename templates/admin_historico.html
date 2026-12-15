@@ -62,8 +62,10 @@
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
     .calda-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
     .calda-card-header { background: #10315A; color: white; padding: 10px 16px; }
-    .calda-card-usuario { font-size: 11px; color: #aed6f1; margin-bottom: 2px; font-style: italic; }
+    .calda-card-usuario { font-size: 12px; color: #fff; margin-bottom: 2px; font-weight: 700; }
     .calda-card-titulo { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; }
+    .calda-data { color: #fff; font-style: normal; font-weight: 700; }
+    .prediluir { display: block; font-size: 10px; color: #b45309; font-weight: 600; margin-top: 2px; }
     .calda-card-meta { display: flex; gap: 14px; margin-top: 5px; font-size: 11px; color: #aed6f1; flex-wrap: wrap; font-style: italic; }
     .calda-card-body { padding: 0; }
     .ordem-table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -76,7 +78,7 @@
     .td-num { width: 28px; color: #888; font-size: 11px; text-align: center !important; }
     .td-produto { font-weight: 700; color: #1a1a2e; }
     .td-form { color: #888; font-size: 11px; }
-    .td-dose { color: #1565c0; font-weight: 600; }
+    .td-dose { color: #1565c0; font-weight: 600; white-space: nowrap; }
     .td-tanque { font-weight: 700; color: #1a1a2e; }
     .row-erro td { background: #fff8e1 !important; }
     .row-erro .td-produto { color: #e65100; }
@@ -121,10 +123,44 @@
     </div>
   </header>
 
+  {% macro tabela_ordem(r) %}
+    <table class="ordem-table">
+      <thead>
+        <tr><th style="text-align:center;">#</th><th>Produto</th><th>Form.</th><th>Dose/ha</th><th>Dose/tanque</th></tr>
+      </thead>
+      <tbody>
+        {% for p in r.produtos %}
+        {% set form = {'OLEO': 'ÓLEO', 'OLEO_MINERAL': 'ÓL.MINERAL', 'OLEO_VEGETAL': 'ÓL.VEGETAL', 'OLEO_LARANJA': 'ÓL.LARANJA', 'DESCONHECIDA': '—'}.get((p.formulacao or '')|upper, (p.formulacao or '—')|upper) %}
+        {% set total = p.total_tanque if (p.total_tanque is defined and p.total_tanque is not none) else (p.dose_tanque if p.dose_tanque is defined else none) %}
+        {% set total_un = (p.total_unidade if p.total_unidade is defined else '') or (p.dose_tanque_unidade if p.dose_tanque_unidade is defined else '') %}
+        <tr{% if p.pendente or p.alerta %} class="row-erro"{% endif %}>
+          <td class="td-num">{{ loop.index }}</td>
+          <td class="td-produto">
+            {{ p.produto or '?' }}
+            {% if p.alerta_prediluicao %}<br><span class="prediluir">&gt;&gt; {{ p.alerta_prediluicao }}</span>{% endif %}
+            {% if p.alerta %}<br><span class="alerta-pill">⚠ {{ p.alerta }}</span>
+            {% elif p.pendente %}<br><span class="alerta-pill">pendente confirmação</span>{% endif %}
+          </td>
+          <td class="td-form">{{ form }}</td>
+          <td class="td-dose">
+            {% if p.dose and p.unidade and p.unidade != '—' %}
+              {% if p.base == 'tanque' %}
+                {% if p.dose_ha_calculada is defined and p.dose_ha_calculada is not none %}<strong>{{ p.dose_ha_calculada }} {{ p.dose_ha_unidade }}/ha</strong>{% else %}—{% endif %}
+                <br><small style="color:#888">(tanque: {{ p.dose }} {{ p.unidade }})</small>
+              {% else %}{{ p.dose }} {{ p.unidade }}/{{ p.base or 'ha' }}{% endif %}
+            {% else %}—{% endif %}
+          </td>
+          <td class="td-tanque">{% if total is not none and total != '' %}{{ total }} {{ total_un or '' }}{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endmacro %}
+
   <main>
     <div class="card">
       <h2>Histórico de Caldas — Visão Admin</h2>
-      <p class="subtitulo" id="subtitulo">Mostrando <strong id="sub-n">{{ registros|length }}</strong> de {{ registros|length }} caldas (últimas 1000 de todos os usuários)</p>
+      <p class="subtitulo" id="subtitulo">Mais recentes primeiro · mostrando <strong id="sub-n">{{ registros|length }}</strong> de {{ registros|length }} caldas (últimas 1000 de todos os usuários)</p>
 
       <!-- filtros: usuário (ou todos), busca e mês -->
       <div class="filtros">
@@ -181,12 +217,12 @@
 
       <!-- abas -->
       <div class="abas">
-        <div class="aba ativa" onclick="trocarAba('tabela')">Tabela</div>
-        <div class="aba" onclick="trocarAba('ordens')">Ordem de Mistura</div>
+        <div class="aba ativa" onclick="trocarAba('ordens')">Ordem de Mistura</div>
+        <div class="aba" onclick="trocarAba('tabela')">Tabela</div>
       </div>
 
       <!-- painel tabela -->
-      <div class="painel ativo" id="painel-tabela">
+      <div class="painel" id="painel-tabela">
         <div class="table-scroll">
           <table id="tabela">
             <thead>
@@ -203,8 +239,9 @@
             <tbody>
               {% for r in registros %}
               <tr class="tr-main" data-uid="{{ r.usuario_id or '' }}" data-area="{{ r.area_ha or 0 }}" data-dia="{{ (r.criado_em or '')[:10] }}" data-texto="{{ ((r.cultura or '') ~ ' ' ~ (r.talhao or '') ~ ' ' ~ ((r.produtos or []) | map(attribute='produto') | select | join(' '))) | lower }}" data-mes="{{ (r.criado_em or '')[:7] }}">
-                <td style="white-space:nowrap;color:#888;font-size:11px;">
-                  {{ (r.criado_em or '—')[:10] }}
+                <td style="white-space:nowrap;font-size:12px;">
+                  <strong>{{ r._quando }}</strong> <span style="color:#888;">{{ r._hora }}</span>
+                  {% if r._rel %}<br><span style="color:#888;font-size:11px;">{{ r._rel }}</span>{% endif %}
                 </td>
                 <td class="col-usuario">{{ r._usuario_nome }}</td>
                 <td>
@@ -234,39 +271,7 @@
                       <div class="detalhe-ordem">
                         <div class="detalhe-titulo">Ordem de mistura</div>
                         {% if r.produtos %}
-                          <table class="ordem-table">
-                            <thead>
-                              <tr>
-                                <th style="text-align:center;">#</th>
-                                <th>Produto</th>
-                                <th>Form.</th>
-                                <th>Dose/ha</th>
-                                <th>Dose/tanque</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {% for p in r.produtos %}
-                              <tr{% if p.pendente or p.alerta %} class="row-erro"{% endif %}>
-                                <td class="td-num">{{ loop.index }}</td>
-                                <td class="td-produto">
-                                  {{ p.produto or '?' }}
-                                  {% if p.alerta %}
-                                    <br><span class="alerta-pill">⚠ {{ p.alerta }}</span>
-                                  {% elif p.pendente %}
-                                    <br><span class="alerta-pill">pendente confirmação</span>
-                                  {% endif %}
-                                </td>
-                                <td class="td-form">{{ p.formulacao or '—' }}</td>
-                                <td class="td-dose">
-                                  {% if p.dose %}{{ p.dose }} {{ p.unidade or '' }}{% else %}—{% endif %}
-                                </td>
-                                <td class="td-tanque">
-                                  {% if p.dose_tanque %}{{ p.dose_tanque }} {{ p.dose_tanque_unidade or '' }}{% else %}—{% endif %}
-                                </td>
-                              </tr>
-                              {% endfor %}
-                            </tbody>
-                          </table>
+                          {{ tabela_ordem(r) }}
                         {% else %}
                           <p class="sem-produtos">Sem produtos registrados</p>
                         {% endif %}
@@ -288,7 +293,7 @@
       </div>
 
       <!-- painel ordem de mistura -->
-      <div class="painel" id="painel-ordens">
+      <div class="painel ativo" id="painel-ordens">
         <div class="cards-grid" id="grid-ordens">
           {% for r in registros %}
           <div class="calda-card"
@@ -303,46 +308,15 @@
                 {% if r.talhao %} — {{ r.talhao }}{% endif %}
               </div>
               <div class="calda-card-meta">
-                <span>{{ (r.criado_em or '')[:10] }}</span>
-                {% if r.area_ha %}<span>{{ r.area_ha }} ha</span>{% endif %}
-                {% if r.vazao_l_ha %}<span>{{ r.vazao_l_ha }} L/ha</span>{% endif %}
+                <span class="calda-data">{{ r._quando }} às {{ r._hora }}{% if r._rel %} · {{ r._rel }}{% endif %}</span>
+                {% if r.area_ha %}<span>Tanque: {{ r.area_ha }} ha</span>{% endif %}
+                {% if r.vazao_l_ha %}<span>Taxa: {{ r.vazao_l_ha }} L/ha</span>{% endif %}
+                {% if r.operacao and r.operacao.ponta %}<span>Ponta: {{ r.operacao.ponta }}</span>{% endif %}
               </div>
             </div>
             <div class="calda-card-body">
               {% if r.produtos %}
-                <table class="ordem-table">
-                  <thead>
-                    <tr>
-                      <th style="text-align:center;">#</th>
-                      <th>Produto</th>
-                      <th>Form.</th>
-                      <th>Dose/ha</th>
-                      <th>Dose/tanque</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {% for p in r.produtos %}
-                    <tr{% if p.pendente or p.alerta %} class="row-erro"{% endif %}>
-                      <td class="td-num">{{ loop.index }}</td>
-                      <td class="td-produto">
-                        {{ p.produto or '?' }}
-                        {% if p.alerta %}
-                          <br><span class="alerta-pill">⚠ {{ p.alerta }}</span>
-                        {% elif p.pendente %}
-                          <br><span class="alerta-pill">pendente confirmação</span>
-                        {% endif %}
-                      </td>
-                      <td class="td-form">{{ p.formulacao or '—' }}</td>
-                      <td class="td-dose">
-                        {% if p.dose %}{{ p.dose }} {{ p.unidade or '' }}{% else %}—{% endif %}
-                      </td>
-                      <td class="td-tanque">
-                        {% if p.dose_tanque %}{{ p.dose_tanque }} {{ p.dose_tanque_unidade or '' }}{% else %}—{% endif %}
-                      </td>
-                    </tr>
-                    {% endfor %}
-                  </tbody>
-                </table>
+                {{ tabela_ordem(r) }}
               {% else %}
                 <p class="sem-produtos">Sem produtos registrados</p>
               {% endif %}
@@ -364,7 +338,7 @@
   <script>
     function trocarAba(nome) {
       document.querySelectorAll('.aba').forEach((a, i) => {
-        const ids = ['tabela', 'ordens'];
+        const ids = ['ordens', 'tabela'];
         a.classList.toggle('ativa', ids[i] === nome);
       });
       document.querySelectorAll('.painel').forEach(p => p.classList.remove('ativo'));
@@ -419,7 +393,7 @@
     function escolherUsuario(id) {
       document.getElementById('filtro-usuario').value = id;
       filtrar();
-      document.getElementById('painel-tabela').scrollIntoView({behavior: 'smooth', block: 'start'});
+      document.querySelector('.abas').scrollIntoView({behavior: 'smooth', block: 'start'});
     }
 
     function limparFiltros() {

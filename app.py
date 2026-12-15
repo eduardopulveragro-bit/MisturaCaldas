@@ -661,6 +661,24 @@ def admin_excluir_usuario(user_id):
     return redirect(url_for("admin_usuarios"))
 
 
+def _quando_brasilia(iso):
+    """('15/12/2026', '14:32', 'hoje') no horário de Brasília (UTC-3, sem horário de verão)."""
+    from datetime import datetime, timezone, timedelta
+    if not iso:
+        return "—", "", ""
+    try:
+        dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except ValueError:
+        return str(iso)[:10], "", ""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    fuso = timezone(timedelta(hours=-3))
+    local = dt.astimezone(fuso)
+    dias = (datetime.now(fuso).date() - local.date()).days
+    rel = "hoje" if dias == 0 else "ontem" if dias == 1 else f"há {dias} dias" if dias > 1 else ""
+    return local.strftime("%d/%m/%Y"), local.strftime("%H:%M"), rel
+
+
 @app.route("/admin/historico")
 @login_required
 def admin_historico():
@@ -668,10 +686,12 @@ def admin_historico():
         return redirect(url_for("index"))
     from datetime import datetime, timezone
     registros = historico_mod.listar_todos(limit=1000)
+    registros.sort(key=lambda r: r.get("criado_em") or "", reverse=True)  # mais nova primeiro
     todos_usuarios = usuarios_mod.listar()
     usuarios_map = {u["id"]: u["nome"] for u in todos_usuarios}
     for r in registros:
         r["_usuario_nome"] = usuarios_map.get(r.get("usuario_id"), "—")
+        r["_quando"], r["_hora"], r["_rel"] = _quando_brasilia(r.get("criado_em"))
     # última atividade e contagem por usuário (uma passagem)
     ultima: dict = {}
     caldas_por_usuario: dict = {}
@@ -920,6 +940,7 @@ def processar():
                     "total_unidade": it.get("total_unidade", ""),
                     "pendente": it.get("pendente", False),
                     "alerta": it.get("alerta_pendente", ""),
+                    "alerta_prediluicao": it.get("alerta_prediluicao", ""),
                 }
                 for it in itens_ordenados
             ],
