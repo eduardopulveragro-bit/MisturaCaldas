@@ -171,6 +171,14 @@
           {% endfor %}
         </select>
         <input type="text" id="filtro-busca" placeholder="Buscar cultura, talhão, produto..." oninput="filtrar()">
+        <select id="filtro-periodo" onchange="filtrar()" title="Período">
+          <option value="">Qualquer período</option>
+          <option value="hoje">Hoje</option>
+          <option value="3">Últimos 3 dias</option>
+          <option value="7">Últimos 7 dias</option>
+          <option value="15">Últimos 15 dias</option>
+          <option value="30">Últimos 30 dias</option>
+        </select>
         <input type="month" id="filtro-mes" title="Mês" onchange="filtrar()">
         <button type="button" class="btn-limpar" onclick="limparFiltros()">Limpar</button>
       </div>
@@ -238,7 +246,7 @@
             </thead>
             <tbody>
               {% for r in registros %}
-              <tr class="tr-main" data-uid="{{ r.usuario_id or '' }}" data-area="{{ r.area_ha or 0 }}" data-dia="{{ (r.criado_em or '')[:10] }}" data-texto="{{ ((r.cultura or '') ~ ' ' ~ (r.talhao or '') ~ ' ' ~ ((r.produtos or []) | map(attribute='produto') | select | join(' '))) | lower }}" data-mes="{{ (r.criado_em or '')[:7] }}">
+              <tr class="tr-main" data-uid="{{ r.usuario_id or '' }}" data-dias="{{ r._dias }}" data-horas="{{ r._horas }}" data-area="{{ r.area_ha or 0 }}" data-dia="{{ (r.criado_em or '')[:10] }}" data-texto="{{ ((r.cultura or '') ~ ' ' ~ (r.talhao or '') ~ ' ' ~ ((r.produtos or []) | map(attribute='produto') | select | join(' '))) | lower }}" data-mes="{{ (r.criado_em or '')[:7] }}">
                 <td style="white-space:nowrap;font-size:12px;">
                   <strong>{{ r._quando }}</strong> <span style="color:#888;">{{ r._hora }}</span>
                   {% if r._rel %}<br><span style="color:#888;font-size:11px;">{{ r._rel }}</span>{% endif %}
@@ -297,7 +305,7 @@
         <div class="cards-grid" id="grid-ordens">
           {% for r in registros %}
           <div class="calda-card"
-               data-uid="{{ r.usuario_id or '' }}"
+               data-uid="{{ r.usuario_id or '' }}" data-dias="{{ r._dias }}" data-horas="{{ r._horas }}"
                data-area="{{ r.area_ha or 0 }}" data-dia="{{ (r.criado_em or '')[:10] }}"
                data-texto="{{ ((r.cultura or '') ~ ' ' ~ (r.talhao or '') ~ ' ' ~ ((r.produtos or []) | map(attribute='produto') | select | join(' '))) | lower }}"
                data-mes="{{ (r.criado_em or '')[:7] }}">
@@ -358,9 +366,17 @@
       const uid = document.getElementById('filtro-usuario').value;
       const busca = document.getElementById('filtro-busca').value.toLowerCase().trim();
       const mes = document.getElementById('filtro-mes').value;
+      const periodo = document.getElementById('filtro-periodo').value;
+
+      function noPeriodo(el) {
+        if (!periodo) return true;
+        if (periodo === 'hoje') return Number(el.dataset.dias) === 0;
+        return Number(el.dataset.horas) <= Number(periodo) * 24;
+      }
 
       function ok(el) {
         return (!uid || el.dataset.uid === uid)
+            && noPeriodo(el)
             && (!busca || el.dataset.texto.includes(busca))
             && (!mes || el.dataset.mes === mes);
       }
@@ -400,6 +416,7 @@
       document.getElementById('filtro-usuario').value = '';
       document.getElementById('filtro-busca').value = '';
       document.getElementById('filtro-mes').value = '';
+      document.getElementById('filtro-periodo').value = '';
       filtrar();
     }
 

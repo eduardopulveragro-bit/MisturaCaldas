@@ -662,21 +662,23 @@ def admin_excluir_usuario(user_id):
 
 
 def _quando_brasilia(iso):
-    """('15/12/2026', '14:32', 'hoje') no horário de Brasília (UTC-3, sem horário de verão)."""
+    """('15/12/2026', '14:32', 'hoje', dias_de_calendario, horas_corridas) no horário de Brasília (UTC-3)."""
     from datetime import datetime, timezone, timedelta
     if not iso:
-        return "—", "", ""
+        return "—", "", "", 99999, 99999
     try:
         dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
     except ValueError:
-        return str(iso)[:10], "", ""
+        return str(iso)[:10], "", "", 99999, 99999
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
     fuso = timezone(timedelta(hours=-3))
     local = dt.astimezone(fuso)
-    dias = (datetime.now(fuso).date() - local.date()).days
+    agora = datetime.now(fuso)
+    dias = (agora.date() - local.date()).days
+    horas = max(0, int((agora - local).total_seconds() // 3600))
     rel = "hoje" if dias == 0 else "ontem" if dias == 1 else f"há {dias} dias" if dias > 1 else ""
-    return local.strftime("%d/%m/%Y"), local.strftime("%H:%M"), rel
+    return local.strftime("%d/%m/%Y"), local.strftime("%H:%M"), rel, dias, horas
 
 
 @app.route("/admin/historico")
@@ -691,7 +693,7 @@ def admin_historico():
     usuarios_map = {u["id"]: u["nome"] for u in todos_usuarios}
     for r in registros:
         r["_usuario_nome"] = usuarios_map.get(r.get("usuario_id"), "—")
-        r["_quando"], r["_hora"], r["_rel"] = _quando_brasilia(r.get("criado_em"))
+        r["_quando"], r["_hora"], r["_rel"], r["_dias"], r["_horas"] = _quando_brasilia(r.get("criado_em"))
     # última atividade e contagem por usuário (uma passagem)
     ultima: dict = {}
     caldas_por_usuario: dict = {}
