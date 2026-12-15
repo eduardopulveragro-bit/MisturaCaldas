@@ -661,24 +661,46 @@ def admin_excluir_usuario(user_id):
     return redirect(url_for("admin_usuarios"))
 
 
-def _quando_brasilia(iso):
-    """('15/12/2026', '14:32', 'hoje', dias_de_calendario, horas_corridas) no horário de Brasília (UTC-3)."""
+_RE_DATA_HORA = re.compile(
+    r"^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:[.,](\d+))?)?)?\s*(Z|[+-]\d{2}(?::?\d{2})?)?$"
+)
+
+
+def _quando_brasilia(criado_em, data_aplicacao=None):
+    """Quando a calda foi feita, no horário de Brasília (UTC-3, sem horário de verão).
+    Usa criado_em (com hora); se estiver vazio ou ilegível, cai para data_aplicacao (só a data).
+    Devolve dict: quando 'dd/mm/aaaa', hora 'hh:mm' ('' se só há a data), rel 'hoje/ontem/há N dias',
+    dias (de calendário até hoje; 99999 sem data), dia_iso 'aaaa-mm-dd' ('' sem data)."""
     from datetime import datetime, timezone, timedelta
-    if not iso:
-        return "—", "", "", 99999, 99999
-    try:
-        dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
-    except ValueError:
-        return str(iso)[:10], "", "", 99999, 99999
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
     fuso = timezone(timedelta(hours=-3))
-    local = dt.astimezone(fuso)
-    agora = datetime.now(fuso)
-    dias = (agora.date() - local.date()).days
-    horas = max(0, int((agora - local).total_seconds() // 3600))
-    rel = "hoje" if dias == 0 else "ontem" if dias == 1 else f"há {dias} dias" if dias > 1 else ""
-    return local.strftime("%d/%m/%Y"), local.strftime("%H:%M"), rel, dias, horas
+    hoje = datetime.now(fuso).date()
+    vazio = {"quando": "—", "hora": "", "rel": "", "dias": 99999, "dia_iso": ""}
+
+    def com_data(d, hora=""):
+        dias = (hoje - d).days
+        rel = "hoje" if dias == 0 else "ontem" if dias == 1 else f"há {dias} dias" if dias > 1 else ""
+        return {"quando": d.strftime("%d/%m/%Y"), "hora": hora, "rel": rel, "dias": max(dias, 0), "dia_iso": d.isoformat()}
+
+    m = _RE_DATA_HORA.match(str(criado_em or "").strip())
+    if m and m.group(4):  # tem horário: converte para Brasília
+        ano, mes, dia, hh, mm, ss, frac, tz = m.groups()
+        try:
+            dt = datetime(int(ano), int(mes), int(dia), int(hh), int(mm), int(ss or 0), tzinfo=timezone.utc)
+            if tz and tz != "Z":
+                sinal = -1 if tz[0] == "-" else 1
+                dig = tz[1:].replace(":", "")
+                dt = dt - sinal * timedelta(hours=int(dig[:2]), minutes=int(dig[2:4] or 0))
+            local = dt.astimezone(fuso)
+            return com_data(local.date(), local.strftime("%H:%M"))
+        except ValueError:
+            pass
+    m = _RE_DATA_HORA.match(str(data_aplicacao or "").strip())
+    if m:
+        try:
+            return com_data(datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date())
+        except ValueError:
+            pass
+    return vazio
 
 
 @app.route("/admin/historico")
@@ -688,12 +710,14 @@ def admin_historico():
         return redirect(url_for("index"))
     from datetime import datetime, timezone
     registros = historico_mod.listar_todos(limit=1000)
-    registros.sort(key=lambda r: r.get("criado_em") or "", reverse=True)  # mais nova primeiro
     todos_usuarios = usuarios_mod.listar()
     usuarios_map = {u["id"]: u["nome"] for u in todos_usuarios}
     for r in registros:
         r["_usuario_nome"] = usuarios_map.get(r.get("usuario_id"), "—")
-        r["_quando"], r["_hora"], r["_rel"], r["_dias"], r["_horas"] = _quando_brasilia(r.get("criado_em"))
+        q = _quando_brasilia(r.get("criado_em"), r.get("data_aplicacao"))
+        r["_quando"], r["_hora"], r["_rel"], r["_dias"], r["_dia_iso"] = q["quando"], q["hora"], q["rel"], q["dias"], q["dia_iso"]
+    # mais nova primeiro: dia e, dentro do dia, o horário (caldas sem horário ficam depois das com horário)
+    registros.sort(key=lambda r: (r["_dia_iso"], r["_hora"]), reverse=True)
     # última atividade e contagem por usuário (uma passagem)
     ultima: dict = {}
     caldas_por_usuario: dict = {}
@@ -702,7 +726,7 @@ def admin_historico():
         if not uid:
             continue
         caldas_por_usuario[uid] = caldas_por_usuario.get(uid, 0) + 1
-        ts = (r.get("criado_em") or "")[:10]
+        ts = r.get("_dia_iso") or ""
         if ts and (uid not in ultima or ts > ultima[uid]):
             ultima[uid] = ts
     agora = datetime.now(timezone.utc).date()

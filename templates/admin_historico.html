@@ -246,9 +246,9 @@
             </thead>
             <tbody>
               {% for r in registros %}
-              <tr class="tr-main" data-uid="{{ r.usuario_id or '' }}" data-dias="{{ r._dias }}" data-horas="{{ r._horas }}" data-area="{{ r.area_ha or 0 }}" data-dia="{{ (r.criado_em or '')[:10] }}" data-texto="{{ ((r.cultura or '') ~ ' ' ~ (r.talhao or '') ~ ' ' ~ ((r.produtos or []) | map(attribute='produto') | select | join(' '))) | lower }}" data-mes="{{ (r.criado_em or '')[:7] }}">
+              <tr class="tr-main" data-uid="{{ r.usuario_id or '' }}" data-dias="{{ r._dias }}" data-area="{{ r.area_ha or 0 }}" data-dia="{{ r._dia_iso }}" data-texto="{{ ((r.cultura or '') ~ ' ' ~ (r.talhao or '') ~ ' ' ~ ((r.produtos or []) | map(attribute='produto') | select | join(' '))) | lower }}" data-mes="{{ r._dia_iso[:7] }}">
                 <td style="white-space:nowrap;font-size:12px;">
-                  <strong>{{ r._quando }}</strong> <span style="color:#888;">{{ r._hora }}</span>
+                  <strong>{{ r._quando }}</strong>{% if r._hora %} <span style="color:#888;">{{ r._hora }}</span>{% endif %}
                   {% if r._rel %}<br><span style="color:#888;font-size:11px;">{{ r._rel }}</span>{% endif %}
                 </td>
                 <td class="col-usuario">{{ r._usuario_nome }}</td>
@@ -305,10 +305,10 @@
         <div class="cards-grid" id="grid-ordens">
           {% for r in registros %}
           <div class="calda-card"
-               data-uid="{{ r.usuario_id or '' }}" data-dias="{{ r._dias }}" data-horas="{{ r._horas }}"
-               data-area="{{ r.area_ha or 0 }}" data-dia="{{ (r.criado_em or '')[:10] }}"
+               data-uid="{{ r.usuario_id or '' }}" data-dias="{{ r._dias }}"
+               data-area="{{ r.area_ha or 0 }}" data-dia="{{ r._dia_iso }}"
                data-texto="{{ ((r.cultura or '') ~ ' ' ~ (r.talhao or '') ~ ' ' ~ ((r.produtos or []) | map(attribute='produto') | select | join(' '))) | lower }}"
-               data-mes="{{ (r.criado_em or '')[:7] }}">
+               data-mes="{{ r._dia_iso[:7] }}">
             <div class="calda-card-header">
               <div class="calda-card-usuario">{{ r._usuario_nome }}</div>
               <div class="calda-card-titulo">
@@ -316,7 +316,7 @@
                 {% if r.talhao %} — {{ r.talhao }}{% endif %}
               </div>
               <div class="calda-card-meta">
-                <span class="calda-data">{{ r._quando }} às {{ r._hora }}{% if r._rel %} · {{ r._rel }}{% endif %}</span>
+                <span class="calda-data">{{ r._quando }}{% if r._hora %} às {{ r._hora }}{% endif %}{% if r._rel %} · {{ r._rel }}{% endif %}</span>
                 {% if r.area_ha %}<span>Tanque: {{ r.area_ha }} ha</span>{% endif %}
                 {% if r.vazao_l_ha %}<span>Taxa: {{ r.vazao_l_ha }} L/ha</span>{% endif %}
                 {% if r.operacao and r.operacao.ponta %}<span>Ponta: {{ r.operacao.ponta }}</span>{% endif %}
@@ -371,7 +371,7 @@
       function noPeriodo(el) {
         if (!periodo) return true;
         if (periodo === 'hoje') return Number(el.dataset.dias) === 0;
-        return Number(el.dataset.horas) <= Number(periodo) * 24;
+        return Number(el.dataset.dias) <= Number(periodo);
       }
 
       function ok(el) {

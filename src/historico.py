@@ -1,7 +1,7 @@
 """CRUD de histórico de caldas — Supabase."""
 import os
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -41,13 +41,19 @@ def listar(usuario_id: str, cliente_id: str | None = None) -> list[dict]:
     return r.json()
 
 
+def hoje_brasilia() -> str:
+    """Data de hoje no horário de Brasília (o servidor roda em UTC: depois das 21h a data viraria a de amanhã)."""
+    return (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y-%m-%d")
+
+
 def criar(dados: dict) -> dict:
     if not _disponivel():
         raise RuntimeError("Supabase não configurado — histórico não disponível")
     row = {
         "id": str(uuid.uuid4()),
         "usuario_id": dados["usuario_id"],
-        "data_aplicacao": dados.get("data_aplicacao") or datetime.now().strftime("%Y-%m-%d"),
+        "data_aplicacao": dados.get("data_aplicacao") or hoje_brasilia(),
+        "criado_em": dados.get("criado_em") or datetime.now(timezone.utc).isoformat(),
         "cultura": (dados.get("cultura") or "").strip(),
         "talhao": (dados.get("talhao") or "").strip(),
         "area_ha": _float_ou_none(dados.get("area_ha")),
@@ -62,12 +68,17 @@ def criar(dados: dict) -> dict:
     }
     if dados.get("cliente_id"):
         row["cliente_id"] = dados["cliente_id"]
-    if dados.get("criado_em"):
-        row["criado_em"] = dados["criado_em"]
     r = requests.post(
         _url("/rest/v1/historico_caldas"),
         headers=_headers(), json=row, timeout=10,
     )
+    if not r.ok and r.status_code == 400 and "criado_em" in r.text:
+        # tabela sem a coluna criado_em: salva sem ela (a data fica só em data_aplicacao)
+        row.pop("criado_em", None)
+        r = requests.post(
+            _url("/rest/v1/historico_caldas"),
+            headers=_headers(), json=row, timeout=10,
+        )
     if not r.ok and r.status_code == 400 and "mensagem_original" in r.text:
         # Coluna ainda não existe no banco — salva sem ela
         row.pop("mensagem_original", None)
@@ -144,12 +155,16 @@ def listar_todos(limit: int = 200) -> list[dict]:
     """Retorna todas as caldas de todos os usuários (uso admin)."""
     if not _disponivel():
         return []
-    r = requests.get(
-        _url("/rest/v1/historico_caldas")
-        + f"?order=criado_em.desc&limit={limit}"
-        + "&select=*",
-        headers=_headers(), timeout=15,
-    )
+    # data_aplicacao sempre existe; criado_em (com horário) pode estar vazio nas caldas antigas
+    for ordem in ("data_aplicacao.desc,criado_em.desc.nullslast", "data_aplicacao.desc"):
+        r = requests.get(
+            _url("/rest/v1/historico_caldas")
+            + f"?order={ordem}&limit={limit}"
+            + "&select=*",
+            headers=_headers(), timeout=15,
+        )
+        if r.status_code != 400:
+            break
     r.raise_for_status()
     return r.json()
 
