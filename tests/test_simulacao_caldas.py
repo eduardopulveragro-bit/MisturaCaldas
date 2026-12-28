@@ -44,12 +44,12 @@ def test_simulacao_de_caldas(monkeypatch):
         out = ordenar_itens([dict(i) for i in itens])
         assert len(out) == len(itens)
         for it in itens:
-            assert any(o["produto"] == it["produto"] for o in out)
+            assert any(o.get("produto_digitado", o["produto"]) == it["produto"] for o in out)  # nada some
         embaralhado = [dict(i) for i in itens]
         rnd.shuffle(embaralhado)
         assert [N(o["produto"]) for o in ordenar_itens(embaralhado)] == [N(o["produto"]) for o in out]
         for it, a in zip(itens, alvos):
-            o = next(x for x in out if x["produto"] == it["produto"])
+            o = next(x for x in out if x.get("produto_digitado", x["produto"]) == it["produto"])
             total += 1
             if o["formulacao"] != "DESCONHECIDA" and N(o.get("_nome_cadastrado", "")) == N(a["nome"]):
                 certo += 1

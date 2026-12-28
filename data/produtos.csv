@@ -1266,7 +1266,7 @@ Engeo,Engeo EG|Engeo Syngenta,02402,EC,11,Bula Syngenta (17.01.2023) - registro 
 Eforia,Eforia Syngenta|Eforia ZC|Engeo Pleno Zeon,5210,ZC,7,Bula Syngenta - registro MAPA 5210 - mistura de CS e SC (ZC),2026-12-04,tiametoxam+lambda-cialotrina
 Dimilin 480 SC,Dimilin SC|Dimilin Crompton,31520,SC,8,Revista Cultivar - UPL - registro MAPA 31520,2026-12-04,diflubenzurom
 Dimilin 80 WG,Dimilin 80|Dimilin WG,2607,WG,6,Revista Cultivar - UPL - registro MAPA 2607,2026-12-04,diflubenzurom
-Mess,,,OLEO,12,sugestão de usuários aprovada pelo administrador (o 250 da mensagem era a dose) - bula não encontrada,pendente (2026-12-04),
+Mess,Mees,,OLEO,12,sugestão de usuários aprovada pelo administrador (o 250 da mensagem era a dose) - bula não encontrada,pendente (2026-12-04),
 Dimitônico,Dimitonico,,FERTILIZANTE,18,Dimicron - fertilizante foliar (dimicron.com.br/produtos/dimitonico-full-performance),2026-12-04,macro e micronutrientes+aminoacidos+extrato de algas+substancias humicas
 Mitekill,,24920,BIO_FUNGICO,21,Revista Cultivar - Agrobiológica Sustentabilidade S - registro MAPA 24920 (biológico),2026-12-04,Hirsutella thompsonii Cepa CCT 7765
 Thomptrix,,24920,BIO_FUNGICO,21,Revista Cultivar - Agrobiológica Sustentabilidade S - registro MAPA 24920 (biológico),2026-12-04,Hirsutella thompsonii Cepa CCT 7765
@@ -5922,3 +5922,15 @@ LimoVitta,LimoVitta Vittara,,OLEO_LARANJA,12,lista do administrador - óleo de l
 Leven ADJ,Leven ADJ Biomix,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Biomix,2026-12-07,óleo de laranja
 Leven ADJ Plus,Leven ADJ Plus Biomix,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Biomix,2026-12-07,óleo de laranja
 Action Invictus,Action Invictus Agro Moreira,,OLEO_LARANJA,12,lista do administrador - óleo de laranja - empresa: Agro Moreira,2026-12-07,óleo de laranja
+Vital,,,FERTILIZANTE,18,sugestão de usuários aprovada pelo administrador (2026-12-28) - bula não localizada,pendente (2026-12-28),
+Active,,,FERTILIZANTE,18,sugestão de usuários aprovada pelo administrador (2026-12-28) - bula não localizada,pendente (2026-12-28),
+Crop Evo,,,FERTILIZANTE,18,sugestão de usuários aprovada pelo administrador (2026-12-28) - bula não localizada,pendente (2026-12-28),
+P-51,P51|P 51,,FERTILIZANTE,18,sugestão de usuários aprovada pelo administrador (2026-12-28) - bula não localizada,pendente (2026-12-28),
+Bioativador Folha,Bioativador foliar,,FERTILIZANTE,18,sugestão de usuários aprovada pelo administrador (2026-12-28) - bula não localizada,pendente (2026-12-28),
+Simbiose Molibdênio,Mo Simbiose|Simbiose Mo,,FERTILIZANTE,18,sugestão de usuários aprovada pelo administrador (2026-12-28) - bula não localizada,pendente (2026-12-28),
+Potência NiCoMo,,,FERTILIZANTE,18,sugestão de usuários aprovada pelo administrador (2026-12-28) - bula não localizada,pendente (2026-12-28),
+MN130RR,MN 130 RR,,FERTILIZANTE,18,sugestão de usuários aprovada pelo administrador (2026-12-28) - bula não localizada,pendente (2026-12-28),
+Metarizium,Metarhizium,,BIO_FUNGICO,21,nome genérico de fungo (bioinseticida) - sugestão de usuários; a formulação SG sugerida não se aplica,pendente (2026-12-28),Metarhizium
+Tebuco 430,Tebuconazol 430|Tebuconazole 430,,SC,8,"nome genérico informado por usuários, aprovado pelo administrador - confirme a marca",pendente (2026-12-28),tebuconazol
+Tebuco,,,SC,8,"nome genérico informado por usuários, aprovado pelo administrador - confirme a marca",pendente (2026-12-28),tebuconazol
+Difenoconazol 250,,,EC,11,"nome genérico informado por usuários, aprovado pelo administrador - confirme a marca",pendente (2026-12-28),difenoconazol

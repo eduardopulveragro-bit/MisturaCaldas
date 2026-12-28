@@ -630,6 +630,29 @@ def _escolher_na_colisao(linhas: list[dict], escolha: str) -> dict | None:
     return pelo_nome[0] if len(pelo_nome) == 1 else None
 
 
+_SIGLAS_NO_NOME = {"SL", "SC", "EC", "EW", "OD", "SE", "ME", "CS", "ZC", "WG", "WP", "SG", "SP", "FS"}
+
+
+def _nome_exibido(digitado: str, info: dict) -> str:
+    """Nome que aparece na ordem quando o app entendeu um erro de escrita ('roundap' -> 'Roundup').
+    Só troca quando a diferença é de grafia: entre o nome e os apelidos do cadastro, o mais parecido
+    tem que ser quase igual e não pode perder palavra ('Starter Manganês' não vira 'Starter SL')."""
+    alvo = _chave_busca(digitado).replace(" ", "")
+    opcoes = [info.get("nome", "")] + (info.get("nomes_alternativos") or "").split("|")
+    melhor, nota = digitado, 0.0
+    for opcao in (o.strip() for o in opcoes if o and o.strip()):
+        chave = _chave_busca(opcao).replace(" ", "")
+        r = SequenceMatcher(None, alvo, chave).ratio()
+        if r > nota and len(chave) >= len(alvo) * 0.8:
+            melhor, nota = opcao, r
+    if nota < (0.75 if len(alvo) >= 6 else 0.8):  # nome curto exige mais semelhança ('Ares' não vira 'Arek')
+        return digitado
+    partes = melhor.split()
+    if len(partes) > 1 and len(digitado.split()) < len(partes) and partes[-1].upper() in _SIGLAS_NO_NOME:
+        melhor = " ".join(partes[:-1])  # não acrescenta sigla que ninguém digitou ('Maxcell' -> 'Maxcel')
+    return melhor
+
+
 def _trocar_unidade(item: dict, nova: str) -> dict:
     """Mantém o número digitado e troca só a unidade (correção silenciosa: o valor lido era impossível)."""
     novo = dict(item)
@@ -765,6 +788,10 @@ def ordenar_itens(itens: list[dict], formulacoes_usuario: dict | None = None,
         if info is not None:
             item = _corrigir_unidade_pela_classe(item, info)
             item = _corrigir_unidade_alta(item, info, por_tanque, area_ha)
+            if info.get("_corrigido_para"):
+                exibido = _nome_exibido(item["produto"], info)
+                if exibido != item["produto"]:
+                    item = {**item, "produto": exibido, "produto_digitado": item["produto"]}
             # Unidade sólida (kg/g) com formulação líquida → força WG
             unidade_item = (item.get("unidade") or "").lower()
             form_info = (info.get("formulacao") or "").upper()
