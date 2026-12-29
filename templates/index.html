@@ -1548,8 +1548,19 @@
         doc.setFontSize(10);
         doc.setFont('helvetica', 'normal');
         doc.setTextColor(60, 60, 60);
-        var linhas = doc.splitTextToSize(obsTexto, pw - 30);
-        doc.text(linhas, 15, finalY);
+        var linhaH = doc.getLineHeight() / doc.internal.scaleFactor;
+        obsTexto.split(/\r?\n/).forEach(function (paragrafo) {
+          // linha que começa com emoji, "•" ou "* " vira item de lista: ponto recuado e texto alinhado
+          var item = paragrafo.match(/^\s*(?:\u2022|\*(?=\s))\s*(.*)$/);
+          var x = item ? 24 : 15;
+          var partes = doc.splitTextToSize(item ? item[1] : paragrafo, pw - 15 - x);
+          (partes.length ? partes : ['']).forEach(function (parte, i) {
+            if (finalY > 283) { doc.addPage(); finalY = 15; }
+            if (item && i === 0) { doc.setFillColor(30, 30, 30); doc.circle(19.5, finalY - 1.2, 0.75, 'F'); }
+            doc.text(parte, x, finalY);
+            finalY += linhaH;
+          });
+        });
       }
 
       doc.setFontSize(9);
