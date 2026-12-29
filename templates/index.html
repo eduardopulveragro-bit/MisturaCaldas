@@ -1246,15 +1246,16 @@
     });
 
     /* As fontes do PDF só desenham o alfabeto ocidental: um emoji sai como "&þ" e ainda espaça a linha toda.
-       Emoji e marcadores viram um ponto de destaque; o que não tem como desenhar sai do texto. */
-    function textoPdf(s) {
+       Na observação, emoji e marcadores viram um ponto de destaque (marcador); em nomes, eles só saem. */
+    function textoPdf(s, marcador) {
       return String(s || '').normalize('NFC')
         .replace(/[\u2192\u2794\u27A1]/g, '->')
         .replace(/\u2265/g, '>=').replace(/\u2264/g, '<=')
         .replace(/\u0394/g, 'Delta ').replace(/\u03BC/g, '\u00B5')
-        .replace(/(?:(?:(?![\u00A9\u00AE\u2122])\p{Extended_Pictographic}|[\u2023\u2043\u25A0-\u25FF\u2600-\u27BF\u2B00-\u2BFF])[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]*)+/gu, '\u2022')
+        .replace(/(?:(?:(?![\u00A9\u00AE\u2122])\p{Extended_Pictographic}|[\u2023\u2043\u25A0-\u25FF\u2600-\u27BF\u2B00-\u2BFF])[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]*)+/gu, marcador || '')
         .replace(/[^\n\r\t\x20-\x7E\xA0-\xFF\u0152\u0153\u0160\u0161\u0178\u017D\u017E\u0192\u02C6\u02DC\u2013\u2014\u2018-\u201A\u201C-\u201E\u2020-\u2022\u2026\u2030\u2039\u203A\u20AC\u2122]/gu, '')
-        .replace(/\u2022(?=\S)/g, '\u2022 ');
+        .replace(/\u2022(?=\S)/g, '\u2022 ')
+        .replace(/[ \t]+$/gm, '');
     }
 
     async function gerarPDF() {
@@ -1537,9 +1538,10 @@
         } catch(e) {}
       }
 
-      var obsTexto = textoPdf(document.getElementById('observacao').value).trim();
+      var obsTexto = textoPdf(document.getElementById('observacao').value, '\u2022').trim();
       if (obsTexto) {
         var finalY = pdfNextY + 2;
+        if (finalY > 272) { doc.addPage(); finalY = 15; } // título nunca fica sozinho no pé da folha
         doc.setFontSize(11);
         doc.setFont('helvetica', 'bold');
         doc.setTextColor(27, 94, 32);
@@ -1563,10 +1565,13 @@
         });
       }
 
-      doc.setFontSize(9);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(150, 150, 150);
-      doc.text('PulverAgro — Consultoria em Pulverização', pw / 2, 290, { align: 'center' });
+      for (var pagina = 1; pagina <= doc.internal.getNumberOfPages(); pagina++) {
+        doc.setPage(pagina);
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(150, 150, 150);
+        doc.text('PulverAgro — Consultoria em Pulverização', pw / 2, 290, { align: 'center' });
+      }
 
       // nome do arquivo: só o que a pessoa escreveu (talhão ou o campo do PDF); sem nada, um nome curto e fixo
       var nomeArquivo = (document.getElementById('nome-pdf').value || '').trim()
@@ -1977,6 +1982,7 @@
       window.chipsProdutos = [];
       if (typeof window.renderChips === 'function') window.renderChips();
       window._hist = null;
+      dadosAtual = null;   // senão o resultado antigo era guardado de novo e voltava na próxima visita
       var res = document.getElementById('resultado');
       if (res) res.style.display = 'none';
       ['area-reordenar', 'area-pdf'].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.display = 'none'; });

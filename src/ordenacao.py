@@ -1205,18 +1205,29 @@ def _prediluir_graminicida_oleo(resultado: list[dict]) -> list[dict]:
     """Graminicida EC + Óleo: pré-diluir juntos. A posição entre 2,4-D e Glifosato é
     garantida porque _inserir_prediluicao coloca o par antes dos SL (pos 16), e
     _separar_glif_24d move Glifosato SL para o final após este passo."""
-    graminicida = None
+    graminicidas = []
     oleo = None
     for item in resultado:
         if _eh_graminicida_ec(item) and not item.get("alerta_prediluicao"):
-            graminicida = item
+            graminicidas.append(item)
         elif ((item.get("formulacao") or "").upper() in _FORM_OLEO
               and not _eh_oleo_laranja(item)
               and not item.get("alerta_prediluicao")):
             oleo = item
-    if not graminicida or not oleo:
+    if not graminicidas or not oleo:
         return resultado
-    return _inserir_prediluicao(resultado, graminicida, oleo)
+    primeiro, demais = graminicidas[0], graminicidas[1:]
+    resultado = _inserir_prediluicao(resultado, primeiro, oleo)
+    # havendo mais de um graminicida, todos vão na mesma pré-diluição com o óleo
+    for item in demais:
+        resultado.remove(item)
+        item["alerta_prediluicao"] = f"pré-diluir com {oleo['produto']} antes de adicionar"
+    posicao = resultado.index(primeiro) + 1
+    resultado[posicao:posicao] = demais
+    if demais:
+        nomes = [g["produto"] for g in graminicidas]
+        oleo["alerta_prediluicao"] = f"pré-diluir com {', '.join(nomes[:-1])} e {nomes[-1]} antes de adicionar"
+    return resultado
 
 
 def _eh_abamectina(item: dict) -> bool:

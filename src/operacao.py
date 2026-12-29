@@ -70,23 +70,27 @@ def soma_doses_sem_base(itens: list[dict]) -> float:
     return total
 
 
+_UNIDADE_ESCRITA = {"l": "L", "lt": "L", "ml": "mL", "kg": "kg", "g": "g", "gr": "g"}
+
+
 def calcular_totais_tanque(itens: list[dict], area_ha: float) -> list[dict]:
     """Adiciona 'total_tanque' e 'total_formatado' a cada item.
     Quando base='tanque': dose já é o total; calcula dose/ha de volta.
     """
     for item in itens:
-        dose = item.get("dose") or 0
+        dose = item.get("dose")
+        if not isinstance(dose, (int, float)) or not dose:
+            continue  # sem dose não há total (antes aparecia "0 ?")
         unidade = (item.get("unidade") or "").lower()
         base = item.get("base") or ""
 
         if base == "tanque" and area_ha:
             # Dose informada é o total por carga — calcula equivalente por ha
+            escrita = _UNIDADE_ESCRITA.get(unidade, unidade)
             item["total_tanque"] = dose
-            item["total_unidade"] = unidade.upper() or "?"
-            if area_ha:
-                dose_ha = round(dose / area_ha, 4)
-                item["dose_ha_calculada"] = dose_ha
-                item["dose_ha_unidade"] = unidade.upper() or "?"
+            item["total_unidade"] = escrita
+            item["dose_ha_calculada"] = round(dose / area_ha, 4)
+            item["dose_ha_unidade"] = escrita
             continue
 
         total = dose * area_ha
