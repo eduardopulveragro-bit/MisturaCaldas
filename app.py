@@ -17,7 +17,7 @@ load_dotenv(_ENV_PATH, override=True)
 
 from src.parser import extrair_itens
 from src.ordenacao import ordenar_itens
-from src.operacao import extrair_operacao, calcular_totais_tanque, soma_doses_sem_base
+from src.operacao import extrair_operacao, calcular_totais_tanque, soma_doses_sem_base, ler_velocidade
 from src.alertas_incompatibilidade import verificar_incompatibilidades
 from src import assinatura as assinatura_mod
 from src import redefinir_senha as senha_mod
@@ -893,6 +893,10 @@ def processar():
                 continue
             if 0 < valor <= limite:
                 operacao[campo] = valor
+
+    velocidade = ler_velocidade(request.form.get("velocidade", ""))
+    if velocidade:
+        operacao["velocidade_km_h"] = velocidade
 
     doses_por_tanque = request.form.get("doses_por_tanque") == "on"
     itens_ordenados = ordenar_itens(itens, formulacoes_usuario, por_tanque=doses_por_tanque,

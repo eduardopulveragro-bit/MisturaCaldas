@@ -385,6 +385,11 @@
           </div>
         </div>
 
+        <div style="margin-bottom:16px;">
+          <label for="velocidade">Velocidade de trabalho <span style="color:#9CA3AF;font-weight:400;font-size:12px;">(km/h, opcional)</span></label>
+          <input type="text" id="velocidade" name="velocidade" inputmode="decimal" autocomplete="off" maxlength="30" placeholder="Ex: 18 ou 16 a 20" style="width:100%;box-sizing:border-box;border:1px solid #ccc;border-radius:6px;padding:10px 12px;font-size:14px;">
+        </div>
+
         <div style="margin-bottom:8px;">
           <label>Buscar produto</label>
           <div id="chips-lista" class="chips-lista"></div>
@@ -864,6 +869,7 @@
         if (dados.operacao.area_tanque_ha) partes.push('Tanque: ' + dados.operacao.area_tanque_ha + ' ha');
         if (dados.operacao.vazao_L_ha) partes.push('Taxa de aplicação: ' + dados.operacao.vazao_L_ha + ' L/ha');
         if (dados.operacao.ponta) partes.push('Ponta: ' + dados.operacao.ponta);
+        if (dados.operacao.velocidade_km_h) partes.push('Velocidade: ' + dados.operacao.velocidade_km_h + ' km/h');
         if (partes.length) operacaoInfo.textContent = partes.join(' | ');
       }
 
@@ -1239,6 +1245,18 @@
       document.getElementById('nome-aplicacao').addEventListener('input', atualizarNomePDF);
     });
 
+    /* As fontes do PDF só desenham o alfabeto ocidental: um emoji sai como "&þ" e ainda espaça a linha toda.
+       Emoji e marcadores viram um ponto de destaque; o que não tem como desenhar sai do texto. */
+    function textoPdf(s) {
+      return String(s || '').normalize('NFC')
+        .replace(/[\u2192\u2794\u27A1]/g, '->')
+        .replace(/\u2265/g, '>=').replace(/\u2264/g, '<=')
+        .replace(/\u0394/g, 'Delta ').replace(/\u03BC/g, '\u00B5')
+        .replace(/(?:(?:(?![\u00A9\u00AE\u2122])\p{Extended_Pictographic}|[\u2023\u2043\u25A0-\u25FF\u2600-\u27BF\u2B00-\u2BFF])[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]*)+/gu, '\u2022')
+        .replace(/[^\n\r\t\x20-\x7E\xA0-\xFF\u0152\u0153\u0160\u0161\u0178\u017D\u017E\u0192\u02C6\u02DC\u2013\u2014\u2018-\u201A\u201C-\u201E\u2020-\u2022\u2026\u2030\u2039\u203A\u20AC\u2122]/gu, '')
+        .replace(/\u2022(?=\S)/g, '\u2022 ');
+    }
+
     async function gerarPDF() {
       if (!dadosAtual) return;
       var jsPDF = window.jspdf.jsPDF;
@@ -1287,7 +1305,7 @@
         doc.setTextColor(40, 40, 40);
         doc.text('Cliente:', textX, infoY);
         doc.setFont('helvetica', 'normal');
-        doc.text(clienteNome, textX + doc.getTextWidth('Cliente: ') + 1.5, infoY);
+        doc.text(textoPdf(clienteNome), textX + doc.getTextWidth('Cliente: ') + 1.5, infoY);
         infoY += 5;
       }
 
@@ -1299,7 +1317,7 @@
         doc.setTextColor(40, 40, 40);
         doc.text('Talhão:', textX, infoY);
         doc.setFont('helvetica', 'normal');
-        doc.text(escHtml(nomeApl), textX + doc.getTextWidth('Talhão: ') + 1.5, infoY);
+        doc.text(textoPdf(nomeApl), textX + doc.getTextWidth('Talhão: ') + 1.5, infoY);
         infoY += 5;
       }
 
@@ -1325,7 +1343,7 @@
         doc.setTextColor(40, 40, 40);
         doc.text('Equipamento:', textX, infoY);
         doc.setFont('helvetica', 'normal');
-        doc.text(escHtml(equipamento), textX + doc.getTextWidth('Equipamento: ') + 1.5, infoY);
+        doc.text(textoPdf(equipamento), textX + doc.getTextWidth('Equipamento: ') + 1.5, infoY);
         infoY += 5;
       }
 
@@ -1373,23 +1391,26 @@
       var boxX = 15, boxW = pw - 30, boxH = 16;
       doc.setFillColor(27, 94, 32);
       doc.roundedRect(boxX, y, boxW, boxH, 2.5, 2.5, 'F');
+      var cards = [['Taxa de aplicação', vazaoTxt], ['Área/tanque', areaTxt]];
+      var velTxt = textoPdf(document.getElementById('velocidade').value).replace(/\s*km\s*\/?\s*h\s*$/i, '').trim();
+      if (velTxt) cards.push(['Velocidade', velTxt + ' km/h']);
+      var colW = boxW / cards.length;
       doc.setDrawColor(255, 255, 255);
       doc.setLineWidth(0.3);
       doc.setLineDash([1, 1], 0);
-      doc.line(boxX + boxW / 2, y + 3, boxX + boxW / 2, y + boxH - 3);
+      for (var c = 1; c < cards.length; c++) doc.line(boxX + colW * c, y + 3, boxX + colW * c, y + boxH - 3);
       doc.setLineDash([], 0);
-      var midL = boxX + boxW / 4;
-      var midR = boxX + boxW * 3 / 4;
-      doc.setFontSize(7);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(180, 220, 180);
-      doc.text('Taxa de aplicação', midL, y + 5.5, { align: 'center' });
-      doc.text('Área/tanque', midR, y + 5.5, { align: 'center' });
-      doc.setFontSize(12);
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(255, 255, 255);
-      doc.text(vazaoTxt, midL, y + 12.5, { align: 'center' });
-      doc.text(areaTxt, midR, y + 12.5, { align: 'center' });
+      cards.forEach(function (card, i) {
+        var meio = boxX + colW * (i + 0.5);
+        doc.setFontSize(7);
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(180, 220, 180);
+        doc.text(card[0], meio, y + 5.5, { align: 'center' });
+        doc.setFontSize(12);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(255, 255, 255);
+        doc.text(card[1], meio, y + 12.5, { align: 'center' });
+      });
       y += boxH + 3;
 
       doc.setDrawColor(200, 200, 200);
@@ -1416,9 +1437,9 @@
         } else {
           doseHa = '---';
         }
-        var nome = escHtml(item.produto.replace(/\b\w/g, c => c.toUpperCase()));
+        var nome = textoPdf(item.produto.replace(/\b\w/g, c => c.toUpperCase()));
         if (item.alerta_prediluicao) {
-          nome += '\n>> ' + escHtml(item.alerta_prediluicao);
+          nome += '\n>> ' + textoPdf(item.alerta_prediluicao);
         }
         var qtdTanque = '---';
         if (item.total_tanque != null) {
@@ -1516,7 +1537,7 @@
         } catch(e) {}
       }
 
-      var obsTexto = (document.getElementById('observacao').value || '').trim();
+      var obsTexto = textoPdf(document.getElementById('observacao').value).trim();
       if (obsTexto) {
         var finalY = pdfNextY + 2;
         doc.setFontSize(11);

@@ -115,3 +115,19 @@ def calcular_totais_tanque(itens: list[dict], area_ha: float) -> list[dict]:
             item["total_unidade"] = unidade
 
     return itens
+
+
+_RE_VELOCIDADE = re.compile(
+    r"^\s*(\d{1,2}(?:[.,]\d+)?)(?:\s*(?:a|até|-|–)\s*(\d{1,2}(?:[.,]\d+)?))?\s*(?:km\s*/?\s*h)?\s*$", re.I
+)
+
+
+def ler_velocidade(texto: str) -> str | None:
+    """Velocidade de trabalho do formulário, em km/h: "18", "18,5" ou uma faixa "16 a 20"."""
+    m = _RE_VELOCIDADE.match(texto or "")
+    if not m:
+        return None
+    valores = [v for v in m.groups() if v]
+    if any(float(v.replace(",", ".")) <= 0 for v in valores):
+        return None
+    return " a ".join(valores)

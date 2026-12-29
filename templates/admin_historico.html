@@ -320,6 +320,7 @@
                 {% if r.area_ha %}<span>Tanque: {{ r.area_ha }} ha</span>{% endif %}
                 {% if r.vazao_l_ha %}<span>Taxa: {{ r.vazao_l_ha }} L/ha</span>{% endif %}
                 {% if r.operacao and r.operacao.ponta %}<span>Ponta: {{ r.operacao.ponta }}</span>{% endif %}
+                {% if r.operacao and r.operacao.velocidade_km_h %}<span>Velocidade: {{ r.operacao.velocidade_km_h }} km/h</span>{% endif %}
               </div>
             </div>
             <div class="calda-card-body">
