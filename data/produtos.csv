@@ -1,6 +1,6 @@
 nome,nomes_alternativos,registro_mapa,formulacao,posicao,fonte,data_conferencia,principio_ativo
 Roundup Original Mais,Roundup Original Mais CI|Original Mais|Roundup Mais|Original,1119,SL,16,consulta web - Monsanto/Bayer glifosato sal de diamonio 577 g/L - confirmar registro na bula,pendente (2026-12-04),glifosato (sal de diamônio)
-Roundup Original DI,Roundup|Glifosato|Glifosato Nufarm|Glifos|Original DI|Glyphosate|Glyphosate SL|Glyphosate isopropyl,0513,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 0513 Roundup Original DI SL,2026-12-07,glifosato
+Roundup Original DI,Roundup|Glifosato|Glifosato Nufarm|Glifos|Original DI|Glyphosate|Glyphosate SL|Glyphosate isopropyl|Glysate,0513,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 0513 Roundup Original DI SL,2026-12-07,glifosato
 Engeo Pleno S,Engeo Pleno|Engeo Pleno CS|Engeo Pleno ZC|Tiametoxam Lambda-Cialotrina|Engeo Pleno - Sub Judice,6105,ZC,7,Bula Syngenta (16.02.2024) - registro MAPA 06105 - mistura de SC e suspensão de encapsulados (ZC),2026-12-04,tiametoxam+lambda-cialotrina
 Lannate BR,Lannate|Metomil|Lannate 215|Metomil SL|Lannate 215 SL,1238603,SL,16,MAPA/Agrofit (auditoria 2026-12-07) - MAPA 1238603 Lannate BR SL,2026-12-07,metomil
 Opera Ultra,Opera Ultra BASF,9310,EC,11,"Bula BASF/ADAPAR - Opera Ultra EC, registro MAPA 9310 (fungicida)",2026-12-05,metconazol+piraclostrobina
@@ -3245,7 +3245,7 @@ Propiconazole Nortox,,17807,EC,11,Revista Cultivar - Nortox S.A. - registro MAPA
 Propiconazole Nortox 500 EC,,11022,EC,11,Revista Cultivar - Nortox S.A. - registro MAPA 11022 (fungicida),2026-12-04,propiconazol
 Proplant,,9005,SL,16,Revista Cultivar - UPL do Brasil Indústria e Comérc - registro MAPA 9005 (fungicida),2026-12-04,cloridrato de propamocarbe
 Prosoy,,18825,SC,8,Revista Cultivar - Tecnomyl Brasil Distribuidora de - registro MAPA 18825 (fungicida),2026-12-04,picoxistrobina+protioconazol
-Prosoy T,,21025,SC,8,Revista Cultivar - Tecnomyl Brasil Distribuidora de - registro MAPA 21025 (fungicida),2026-12-04,protioconazol+trifloxistrobina
+Prosoy T,Tenox,21025,SC,8,Revista Cultivar - Tecnomyl Brasil Distribuidora de - registro MAPA 21025 (fungicida),2026-12-04,protioconazol+trifloxistrobina
 Protecnil 720 SC,,41025,SC,8,Revista Cultivar - Proregistros Registros de Produt - registro MAPA 41025 (fungicida),2026-12-04,clorotalonil
 Protection Nortox,,00125,SC,8,Revista Cultivar - Nortox S.A. - registro MAPA 00125 (fungicida),2026-12-04,fluazinam+tiofanato-metílico (benzimidazol
 Prothioconazole + Trifloxystrobin 325 SC Yonon,,15025,SC,8,Revista Cultivar - Yonon Brasil Defensivos Agricola - registro MAPA 15025 (fungicida),2026-12-04,protioconazol+trifloxistrobina
@@ -5935,3 +5935,53 @@ Tebuco 430,Tebuconazol 430|Tebuconazole 430,,SC,8,"nome genérico informado por 
 Tebuco,,,SC,8,"nome genérico informado por usuários, aprovado pelo administrador - confirme a marca",pendente (2026-12-28),tebuconazol
 Difenoconazol 250,,,EC,11,"nome genérico informado por usuários, aprovado pelo administrador - confirme a marca",pendente (2026-12-28),difenoconazol
 Quebec,Quebec Goplan,SP-002587-9.000011,FERTILIZANTE,18,rótulo do produto (foto do administrador) - fertilizante organomineral foliar classe A - Goplan / Sinergia Agro,2026-12-29,
+Sysco,Sysco Goplan,,FERTILIZANTE,18,"Goplan - fertilizante foliar com cobre 5,6% (agromercador.ag e patrocinioonline.com.br); linha Especiais em goplan.com.br",2026-12-29,cobre
+StarterMn Platinum,Starter Mn|Starter Manganês|StarterMn,,FERTILIZANTE,18,"corteva.com - StarterMn Platinum, fertilizante foliar com manganês",2026-12-29,manganês
+Ácido cítrico,Acido citrico|Ác. cítrico,,ADJUVANTE,2,condicionador de calda (acidificante); ácido informado pelos usuários,2026-12-29,ácido cítrico
+Nutry Complex MN Platinum,Nutry Complex MN|Nutry Complex MN Platinum Union|Nutry Complex MN Platinum Unio,,FERTILIZANTE,18,lista de produtos digitada em calda por usuário (classe informada na própria lista); bula não localizada,pendente (2026-12-29),
+Mag S,Mag S Union|Mag S Union Agro,,FERTILIZANTE,18,lista de produtos digitada em calda por usuário (classe informada na própria lista); bula não localizada,pendente (2026-12-29),
+Vitta Care Cobre Plant Defender,Vitta Care Cobre|Vitta Care,,FERTILIZANTE,18,lista de produtos digitada em calda por usuário (classe informada na própria lista); bula não localizada,pendente (2026-12-29),cobre
+Ml Zn,,,FERTILIZANTE,18,sugestão de usuários - bula não localizada,pendente (2026-12-29),
+Nutry Cana,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nitrox Max Equilíbrio,Nutry NitroMax Equilíbrio,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry ATR,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Manganês,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry PA 15,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Citrusmax,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Ecocana,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Batata,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Café,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Molibdênio Ultra,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Soja CoMo,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry BM Gilmax Premium,Nutry BM Gilmax,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry N 30,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Fosfito 20,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Fosfito 26,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Manganês R7,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Mn 10,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Zinco,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Zinco S,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Boro L,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Mg 8,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry MS Multimicro,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Mn 25,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Multi Phos 400,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Planta Forte,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Multi K 400,Nutry Multi-K 400,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Cotton,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Plenus Premium,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Plenus C4,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Virtus,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Nutry Amino,,,FERTILIZANTE,18,unionagro.com.br/produtos - fertilizante da linha Nutry (Union Agro); bula não localizada,2026-12-29,
+Agridex,,,ADJUVANTE,2,unionagro.com.br/produtos - linha adjuvante (Union Agro); bula não localizada,2026-12-29,
+Nutry Agris,,,ADJUVANTE,2,unionagro.com.br/produtos - linha adjuvante (Union Agro); bula não localizada,2026-12-29,
+Triomax,,,ADJUVANTE,2,unionagro.com.br/produtos - linha adjuvante (Union Agro); bula não localizada,2026-12-29,
+Nexus,,,ADJUVANTE,2,unionagro.com.br/produtos - linha adjuvante (Union Agro); bula não localizada,2026-12-29,
+Bravium,,,ADJUVANTE,2,unionagro.com.br/produtos - linha adjuvante (Union Agro); bula não localizada,2026-12-29,
+MagGO,Maggo Goplan,,FERTILIZANTE,18,goplan.com.br/produtos - fertilizante (Goplan); bula não localizada,2026-12-29,
+Manzin,,,FERTILIZANTE,18,goplan.com.br/produtos - fertilizante (Goplan); bula não localizada,2026-12-29,
+Monico,,,FERTILIZANTE,18,goplan.com.br/produtos - fertilizante (Goplan); bula não localizada,2026-12-29,
+Skymobil,,,FERTILIZANTE,18,goplan.com.br/produtos - fertilizante (Goplan); bula não localizada,2026-12-29,
+Kopi Manutenção,Kopi Manutencao,,FERTILIZANTE,18,goplan.com.br/produtos - fertilizante (Goplan); bula não localizada,2026-12-29,
+Kopi Performance,,,FERTILIZANTE,18,goplan.com.br/produtos - fertilizante (Goplan); bula não localizada,2026-12-29,
+Kopi Steel,,,FERTILIZANTE,18,goplan.com.br/produtos - fertilizante (Goplan); bula não localizada,2026-12-29,
