@@ -1,0 +1,37 @@
+{% from "_tabela_ordem.html" import tabela_ordem %}
+{% if not registros %}
+  <p class="sem-produtos">Nenhuma calda salva para este usuário.</p>
+{% else %}
+  {% if produtos %}
+  <div class="usados">
+    <span class="usados-titulo">Produtos usados:</span>
+    {% for nome, qtd in produtos %}<span class="produto-pill">{{ nome }}<span class="produto-freq">×{{ qtd }}</span></span>{% endfor %}
+  </div>
+  {% endif %}
+  {% for r in registros %}
+  <div class="calda-box">
+    <div class="calda-box-topo">
+      <strong>{{ r._quando }}{% if r._hora %} às {{ r._hora }}{% endif %}</strong>{% if r._rel %}<span>{{ r._rel }}</span>{% endif %}
+      {% if r.cultura %}<span>{{ r.cultura }}</span>{% endif %}
+      {% if r.talhao %}<span>Talhão: {{ r.talhao }}</span>{% endif %}
+      {% if r.area_ha %}<span>Tanque: {{ r.area_ha }} ha</span>{% endif %}
+      {% if r.vazao_l_ha %}<span>Taxa: {{ r.vazao_l_ha }} L/ha</span>{% endif %}
+      {% if r.operacao and r.operacao.ponta %}<span>Ponta: {{ r.operacao.ponta }}</span>{% endif %}
+      {% if r.operacao and r.operacao.velocidade_km_h %}<span>Velocidade: {{ r.operacao.velocidade_km_h }} km/h</span>{% endif %}
+    </div>
+    <div class="calda-box-parte">
+      <div class="calda-box-titulo">O que o usuário digitou</div>
+      {% if r.mensagem_original %}<pre class="msg-pre">{{ r.mensagem_original }}</pre>
+      {% else %}<p class="sem-produtos">O texto digitado não foi salvo nesta calda.</p>{% endif %}
+    </div>
+    <div class="calda-box-parte">
+      <div class="calda-box-titulo">O que o aplicativo gerou</div>
+      {% if r.produtos %}<div class="table-scroll">{{ tabela_ordem(r) }}</div>
+      {% else %}<p class="sem-produtos">Sem produtos registrados</p>{% endif %}
+      {% if r.operacao and r.operacao.alertas_gerados %}
+        {% for a in r.operacao.alertas_gerados %}<div class="calda-box-alerta">⚠ {{ a }}</div>{% endfor %}
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+{% endif %}

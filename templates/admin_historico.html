@@ -65,28 +65,10 @@
     .calda-card-usuario { font-size: 12px; color: #fff; margin-bottom: 2px; font-weight: 700; }
     .calda-card-titulo { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; }
     .calda-data { color: #fff; font-style: normal; font-weight: 700; }
-    .prediluir { display: block; font-size: 10px; color: #b45309; font-weight: 600; margin-top: 2px; }
     .calda-card-meta { display: flex; gap: 14px; margin-top: 5px; font-size: 11px; color: #aed6f1; flex-wrap: wrap; font-style: italic; }
     .calda-card-body { padding: 0; }
-    .ordem-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .ordem-table th { background: #10315A; color: white; padding: 7px 12px; text-align: left; font-size: 11px; white-space: nowrap; }
-    .ordem-table th:not(:first-child) { text-align: right; }
-    .ordem-table td { padding: 8px 12px; border-bottom: 1px solid #f0f4f8; vertical-align: middle; }
-    .ordem-table td:not(:first-child):not(:nth-child(2)) { text-align: right; }
-    .ordem-table tr:last-child td { border-bottom: none; }
-    .ordem-table tr:hover td { background: #f8fafc; }
-    .td-num { width: 28px; color: #888; font-size: 11px; text-align: center !important; }
-    .td-produto { font-weight: 700; color: #1a1a2e; }
-    .td-form { color: #888; font-size: 11px; }
-    .td-dose { color: #1565c0; font-weight: 600; white-space: nowrap; }
-    .td-tanque { font-weight: 700; color: #1a1a2e; }
-    .row-erro td { background: #fff8e1 !important; }
-    .row-erro .td-produto { color: #e65100; }
-    .alerta-pill { display: inline-block; background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; border-radius: 4px; padding: 1px 6px; font-size: 10px; margin-top: 2px; }
-    .sem-produtos { font-size: 12px; color: #aaa; font-style: italic; padding: 12px; }
     .msg-original { margin: 10px 0 0; border-top: 1px solid #eef; padding-top: 8px; }
     .msg-original summary { font-size: 11px; color: #267A25; cursor: pointer; font-weight: 600; padding: 2px 0; }
-    .msg-pre { background: #f5f7fa; border-radius: 6px; padding: 10px 12px; font-size: 12px; white-space: pre-wrap; word-break: break-word; color: #333; margin-top: 8px; font-family: inherit; }
 
     /* linha de detalhe expansível */
     .btn-ver { background: #e8f0fe; border: none; border-radius: 4px; padding: 3px 8px; cursor: pointer; font-size: 12px; color: #10315A; font-weight: 700; line-height: 1.4; }
@@ -109,6 +91,7 @@
       .cards-grid { grid-template-columns: 1fr; }
     }
   </style>
+  {% include "_tabela_ordem_css.html" %}
 </head>
 <body>
   <header>
@@ -123,39 +106,7 @@
     </div>
   </header>
 
-  {% macro tabela_ordem(r) %}
-    <table class="ordem-table">
-      <thead>
-        <tr><th style="text-align:center;">#</th><th>Produto</th><th>Form.</th><th>Dose/ha</th><th>Dose/tanque</th></tr>
-      </thead>
-      <tbody>
-        {% for p in r.produtos %}
-        {% set form = {'OLEO': 'ÓLEO', 'OLEO_MINERAL': 'ÓL.MINERAL', 'OLEO_VEGETAL': 'ÓL.VEGETAL', 'OLEO_LARANJA': 'ÓL.LARANJA', 'DESCONHECIDA': '—'}.get((p.formulacao or '')|upper, (p.formulacao or '—')|upper) %}
-        {% set total = p.total_tanque if (p.total_tanque is defined and p.total_tanque is not none) else (p.dose_tanque if p.dose_tanque is defined else none) %}
-        {% set total_un = (p.total_unidade if p.total_unidade is defined else '') or (p.dose_tanque_unidade if p.dose_tanque_unidade is defined else '') %}
-        <tr{% if p.pendente or p.alerta %} class="row-erro"{% endif %}>
-          <td class="td-num">{{ loop.index }}</td>
-          <td class="td-produto">
-            {{ p.produto or '?' }}
-            {% if p.alerta_prediluicao %}<br><span class="prediluir">&gt;&gt; {{ p.alerta_prediluicao }}</span>{% endif %}
-            {% if p.alerta %}<br><span class="alerta-pill">⚠ {{ p.alerta }}</span>
-            {% elif p.pendente %}<br><span class="alerta-pill">pendente confirmação</span>{% endif %}
-          </td>
-          <td class="td-form">{{ form }}</td>
-          <td class="td-dose">
-            {% if p.dose and p.unidade and p.unidade != '—' %}
-              {% if p.base == 'tanque' %}
-                {% if p.dose_ha_calculada is defined and p.dose_ha_calculada is not none %}<strong>{{ p.dose_ha_calculada }} {{ p.dose_ha_unidade }}/ha</strong>{% else %}—{% endif %}
-                <br><small style="color:#888">(tanque: {{ p.dose }} {{ p.unidade }})</small>
-              {% else %}{{ p.dose }} {{ p.unidade }}/{{ p.base or 'ha' }}{% endif %}
-            {% else %}—{% endif %}
-          </td>
-          <td class="td-tanque">{% if total is not none and total != '' %}{{ total }} {{ total_un or '' }}{% else %}—{% endif %}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  {% endmacro %}
+  {% from "_tabela_ordem.html" import tabela_ordem %}
 
   <main>
     <div class="card">

@@ -596,26 +596,31 @@ def admin_usuarios():
         return redirect(url_for("index"))
     usuarios = usuarios_mod.listar()
     contagem_caldas = historico_mod.contar_todos()
-    registros = historico_mod.listar_todos(limit=1000)
-    # agrupa produtos por usuário: {uid: {nome_produto: contagem}}
-    freq: dict = {}
-    for r in registros:
-        uid = r.get("usuario_id")
-        if not uid:
-            continue
-        for p in (r.get("produtos") or []):
-            nome = (p.get("produto") or "").strip()
-            if nome:
-                freq.setdefault(uid, {})
-                freq[uid][nome] = freq[uid].get(nome, 0) + 1
     for u in usuarios:
         u["telefone_fmt"], u["whatsapp_link"] = _telefone_para_exibir(u.get("telefone"))
         u["num_caldas"] = contagem_caldas.get(u["id"], 0)
-        # ordena por frequência decrescente
-        u["produtos_usados"] = sorted(
-            freq.get(u["id"], {}).items(), key=lambda x: x[1], reverse=True
-        )
     return render_template("admin_usuarios.html", usuarios=usuarios)
+
+
+@app.route("/admin/usuarios/<user_id>/caldas")
+@login_required
+def admin_usuario_caldas(user_id):
+    """Trecho HTML com as caldas de um usuário, aberto dentro da linha dele na lista de usuários."""
+    if not current_user.admin:
+        return "Acesso negado", 403
+    if not usuarios_mod.buscar_por_id(user_id):
+        return "Usuário não encontrado", 404
+    registros = historico_mod.listar_do_usuario(user_id)
+    frequencia: dict = {}
+    for r in registros:
+        r.update({f"_{k}": v for k, v in _quando_brasilia(r.get("criado_em"), r.get("data_aplicacao")).items()})
+        for p in (r.get("produtos") or []):
+            nome = (p.get("produto") or "").strip()
+            if nome:
+                frequencia[nome] = frequencia.get(nome, 0) + 1
+    registros.sort(key=lambda r: (r["_dia_iso"], r["_hora"]), reverse=True)
+    produtos = sorted(frequencia.items(), key=lambda x: x[1], reverse=True)
+    return render_template("_caldas_usuario.html", registros=registros, produtos=produtos)
 
 
 @app.route("/admin/usuarios/criar", methods=["POST"])
@@ -935,6 +940,10 @@ def processar():
                 f"acima da taxa de aplicação ({vazao:g} L/ha). Se na verdade são por hectare, confira a taxa."
             ),
         })
+
+    # Guarda junto da calda os alertas mostrados, para o administrador ver o mesmo que o usuário viu
+    if alertas_incomp:
+        operacao["alertas_gerados"] = [a["mensagem"] for a in alertas_incomp]
 
     # Fazenda escolhida no formulário: só vale se pertencer ao usuário logado
     cliente_id_form = request.form.get("cliente_id", "").strip() or None

@@ -24,6 +24,24 @@ def _url(path: str = "") -> str:
     return os.environ.get("SUPABASE_URL", "").rstrip("/") + path
 
 
+PAGINA = 1000  # máximo de linhas que o Supabase devolve por consulta
+
+
+def _buscar_tudo(consulta: str) -> list[dict]:
+    """GET paginado em historico_caldas: `consulta` sem limit/offset e com order estável."""
+    linhas: list[dict] = []
+    while True:
+        r = requests.get(
+            _url("/rest/v1/historico_caldas") + f"?{consulta}&limit={PAGINA}&offset={len(linhas)}",
+            headers=_headers(), timeout=15,
+        )
+        r.raise_for_status()
+        lote = r.json()
+        linhas.extend(lote)
+        if len(lote) < PAGINA:
+            return linhas
+
+
 def listar(usuario_id: str, cliente_id: str | None = None) -> list[dict]:
     if not _disponivel():
         return []
@@ -173,17 +191,19 @@ def contar_todos() -> dict:
     """Retorna {usuario_id: count} para todos os usuários."""
     if not _disponivel():
         return {}
-    r = requests.get(
-        _url("/rest/v1/historico_caldas?select=usuario_id&limit=20000"),
-        headers=_headers(), timeout=15,
-    )
-    r.raise_for_status()
     contagem: dict = {}
-    for row in r.json():
+    for row in _buscar_tudo("select=usuario_id&order=id"):
         uid = row.get("usuario_id")
         if uid:
             contagem[uid] = contagem.get(uid, 0) + 1
     return contagem
+
+
+def listar_do_usuario(usuario_id: str) -> list[dict]:
+    """Todas as caldas de um usuário, sem o teto de 1000 (uso admin)."""
+    if not _disponivel():
+        return []
+    return _buscar_tudo(f"usuario_id=eq.{usuario_id}&select=*&order=data_aplicacao.desc,id")
 
 
 def migrar_tabela() -> dict:

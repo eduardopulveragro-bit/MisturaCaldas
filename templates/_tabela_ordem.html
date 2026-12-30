@@ -1,0 +1,33 @@
+  {% macro tabela_ordem(r) %}
+    <table class="ordem-table">
+      <thead>
+        <tr><th style="text-align:center;">#</th><th>Produto</th><th>Form.</th><th>Dose/ha</th><th>Dose/tanque</th></tr>
+      </thead>
+      <tbody>
+        {% for p in r.produtos %}
+        {% set form = {'OLEO': 'ÓLEO', 'OLEO_MINERAL': 'ÓL.MINERAL', 'OLEO_VEGETAL': 'ÓL.VEGETAL', 'OLEO_LARANJA': 'ÓL.LARANJA', 'DESCONHECIDA': '—'}.get((p.formulacao or '')|upper, (p.formulacao or '—')|upper) %}
+        {% set total = p.total_tanque if (p.total_tanque is defined and p.total_tanque is not none) else (p.dose_tanque if p.dose_tanque is defined else none) %}
+        {% set total_un = (p.total_unidade if p.total_unidade is defined else '') or (p.dose_tanque_unidade if p.dose_tanque_unidade is defined else '') %}
+        <tr{% if p.pendente or p.alerta %} class="row-erro"{% endif %}>
+          <td class="td-num">{{ loop.index }}</td>
+          <td class="td-produto">
+            {{ p.produto or '?' }}
+            {% if p.alerta_prediluicao %}<br><span class="prediluir">&gt;&gt; {{ p.alerta_prediluicao }}</span>{% endif %}
+            {% if p.alerta %}<br><span class="alerta-pill">⚠ {{ p.alerta }}</span>
+            {% elif p.pendente %}<br><span class="alerta-pill">pendente confirmação</span>{% endif %}
+          </td>
+          <td class="td-form">{{ form }}</td>
+          <td class="td-dose">
+            {% if p.dose and p.unidade and p.unidade != '—' %}
+              {% if p.base == 'tanque' %}
+                {% if p.dose_ha_calculada is defined and p.dose_ha_calculada is not none %}<strong>{{ p.dose_ha_calculada }} {{ p.dose_ha_unidade }}/ha</strong>{% else %}—{% endif %}
+                <br><small style="color:#888">(tanque: {{ p.dose }} {{ p.unidade }})</small>
+              {% else %}{{ p.dose }} {{ p.unidade }}/{{ p.base or 'ha' }}{% endif %}
+            {% else %}—{% endif %}
+          </td>
+          <td class="td-tanque">{% if total is not none and total != '' %}{{ total }} {{ total_un or '' }}{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endmacro %}

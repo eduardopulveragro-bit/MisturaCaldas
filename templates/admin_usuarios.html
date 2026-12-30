@@ -12,7 +12,7 @@
     .header-brand img { height: 72px; display: block; }
     header a.nav-link { color: #10315A; text-decoration: none; font-size: 13px; font-weight: 600; }
     header a.nav-link:hover { color: #267A25; }
-    main { max-width: 820px; margin: 24px auto; padding: 0 16px; }
+    main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
     .card { background: white; border-radius: 8px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; }
     h2 { font-size: 16px; color: #10315A; margin-bottom: 16px; font-weight: 700; }
     .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -39,7 +39,18 @@
     .btn-criar:hover { background: #1a4070; }
     .caldas-toggle { cursor: pointer; color: #10315A; font-weight: 700; text-decoration: underline dotted; user-select: none; }
     .caldas-toggle:hover { color: #267A25; }
-    .tr-produtos td { padding: 4px 10px 10px 10px; background: #f8fafc; border-bottom: 2px solid #e2e8f0; }
+    button.caldas-toggle { background: none; border: none; font: inherit; font-weight: 700; padding: 4px 10px; }
+    .tr-caldas > td { padding: 0; background: #f0f4f8; border-bottom: 2px solid #10315A; }
+    /* acompanha a rolagem lateral da tabela: o painel fica sempre do tamanho da tela */
+    .painel-caldas { position: sticky; left: 0; padding: 12px; max-height: 70vh; overflow-y: auto; }
+    .usados { margin-bottom: 10px; }
+    .usados-titulo { font-size: 11px; color: #888; margin-right: 6px; }
+    .calda-box { background: white; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+    .calda-box-topo { background: #10315A; color: white; padding: 8px 12px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+    .calda-box-parte { padding: 10px 12px; border-top: 1px solid #e2e8f0; }
+    .calda-box-titulo { font-size: 11px; font-weight: 700; color: #10315A; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+    .calda-box-alerta { font-size: 12px; background: #fff3e0; color: #b45309; border-radius: 4px; padding: 6px 10px; margin-top: 6px; }
+    .calda-box .msg-pre { margin-top: 0; }
     .produto-pill { display: inline-block; background: #e8f0fe; color: #10315A; border-radius: 4px; padding: 2px 8px; font-size: 11px; margin: 2px; white-space: nowrap; }
     .produto-freq { font-size: 10px; color: #888; margin-left: 2px; }
     @media (max-width: 600px) {
@@ -51,6 +62,7 @@
       .card { padding: 16px; }
     }
   </style>
+  {% include "_tabela_ordem_css.html" %}
 </head>
 <body>
   <header>
@@ -76,7 +88,7 @@
             <th class="col-email">Email</th>
             <th>WhatsApp</th>
             <th>Plano</th>
-            <th>Caldas / Produtos</th>
+            <th>Caldas</th>
             <th>Status</th>
             <th></th>
           </tr>
@@ -101,9 +113,9 @@
             <td>{{ u.plano or 'trial' }}</td>
             <td style="text-align:center;">
               {% if u.num_caldas > 0 %}
-                <span class="caldas-toggle" onclick="toggleProdutos('u{{ loop.index }}')" title="Ver produtos usados">
+                <button type="button" class="caldas-toggle" aria-expanded="false" onclick="abrirCaldas('{{ u.id }}', this)" title="Ver as caldas deste usuário">
                   {{ u.num_caldas }} ▾
-                </span>
+                </button>
               {% else %}
                 <span style="color:#bbb;">0</span>
               {% endif %}
@@ -131,16 +143,6 @@
               {% endif %}
             </td>
           </tr>
-          {% if u.produtos_usados %}
-          <tr class="tr-produtos" id="u{{ loop.index }}" style="display:none;">
-            <td colspan="7">
-              <span style="font-size:11px;color:#888;margin-right:6px;">Produtos usados:</span>
-              {% for nome, qtd in u.produtos_usados %}
-                <span class="produto-pill">{{ nome }}<span class="produto-freq">×{{ qtd }}</span></span>
-              {% endfor %}
-            </td>
-          </tr>
-          {% endif %}
           {% endfor %}
         </tbody>
       </table>
@@ -193,10 +195,38 @@
         })
         .catch(function () { btn.disabled = false; alert('Erro ao gerar o link.'); });
     }
-    function toggleProdutos(id) {
-      var tr = document.getElementById(id);
-      if (tr) tr.style.display = tr.style.display === 'none' ? '' : 'none';
+    function ajustarPainel(painel) {
+      var area = document.querySelector('.table-scroll');
+      painel.style.width = area.clientWidth + 'px';
     }
+    function abrirCaldas(id, btn) {
+      var linha = btn.closest('tr');
+      var prox = linha.nextElementSibling;
+      if (prox && prox.classList.contains('tr-caldas')) {
+        prox.hidden = !prox.hidden;
+        btn.setAttribute('aria-expanded', String(!prox.hidden));
+        if (!prox.hidden) ajustarPainel(prox.querySelector('.painel-caldas'));
+        return;
+      }
+      var tr = document.createElement('tr');
+      tr.className = 'tr-caldas';
+      tr.innerHTML = '<td colspan="7"><div class="painel-caldas">Carregando…</div></td>';
+      linha.after(tr);
+      var painel = tr.querySelector('.painel-caldas');
+      ajustarPainel(painel);
+      btn.setAttribute('aria-expanded', 'true');
+      fetch('/admin/usuarios/' + encodeURIComponent(id) + '/caldas')
+        .then(function (r) { if (!r.ok || r.redirected) throw new Error(); return r.text(); })
+        .then(function (html) { painel.innerHTML = html; })
+        .catch(function () {
+          tr.remove();
+          btn.setAttribute('aria-expanded', 'false');
+          alert('Não foi possível carregar as caldas. Atualize a página e tente de novo.');
+        });
+    }
+    window.addEventListener('resize', function () {
+      document.querySelectorAll('.painel-caldas').forEach(ajustarPainel);
+    });
   </script>
 </body>
 </html>
