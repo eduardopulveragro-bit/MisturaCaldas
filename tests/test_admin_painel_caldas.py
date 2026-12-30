@@ -60,3 +60,29 @@ def test_alertas_mostrados_ficam_guardados_na_calda(monkeypatch):
         s["_user_id"] = "ana"
     assert c.post("/processar", data={"mensagem": "roundup 2 l"}).status_code == 200
     assert salvas[0]["operacao"]["alertas_gerados"] == ["Cuidado"]
+
+
+def test_reordenar_atualiza_a_calda_salva(monkeypatch):
+    ana = {"id": "ana", "email": "b@b", "nome": "Ana", "admin": False, "ativo": True, "onboarding_completo": True}
+    monkeypatch.setattr(A.usuarios_mod, "buscar_por_id", lambda i: ana)
+
+    class _Bloco:
+        type, text = "text", '{"nomes": ["Daga", "Roundup"]}'
+
+    class _Cliente:
+        class messages:
+            @staticmethod
+            def create(**kw):
+                return type("R", (), {"content": [_Bloco()]})()
+
+    from src import parser
+    monkeypatch.setattr(parser, "_criar_cliente", lambda: _Cliente())
+    salvas = []
+    monkeypatch.setattr(A.historico_mod, "atualizar", lambda *a: salvas.append(a))
+    c = A.app.test_client()
+    with c.session_transaction() as s:
+        s["_user_id"] = "ana"
+    r = c.post("/reordenar", json={"itens": [{"produto": "Roundup"}, {"produto": "Daga"}],
+                                   "instrucao": "daga primeiro", "historico_id": "h1"})
+    assert r.status_code == 200
+    assert salvas == [("h1", "ana", {"produtos": [{"produto": "Daga"}, {"produto": "Roundup"}]})]

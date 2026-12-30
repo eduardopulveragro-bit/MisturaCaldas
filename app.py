@@ -1011,6 +1011,9 @@ def processar():
                 "dose_ha_calculada": it.get("dose_ha_calculada"),
                 "dose_ha_unidade": it.get("dose_ha_unidade", ""),
                 "pergunta": it.get("alerta_pendente", "") if it.get("formulacao") == "DESCONHECIDA" else "",
+                # seguem junto para não se perderem quando a tela regrava o histórico (salvar ou reordenar)
+                "pendente": it.get("pendente", False),
+                "alerta": it.get("alerta_pendente", ""),
             }
             for it in itens_ordenados
         ],
@@ -1074,6 +1077,12 @@ def reordenar():
                 raise ValueError(f"nome duplicado: {nome_novo!r}")
             usados.add(chave)
             nova_lista.append(nome_para_item[chave])
+        # A calda já salva passa a mostrar a ordem nova (atualizar só mexe em registro do próprio usuário)
+        if dados.get("historico_id"):
+            try:
+                historico_mod.atualizar(dados["historico_id"], current_user.id, {"produtos": nova_lista})
+            except Exception as e:
+                logger.warning("reordenar-historico: %s", e)
         return jsonify({"itens": nova_lista})
     except Exception as e:
         logger.warning("reordenar: %s", e)

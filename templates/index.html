@@ -1196,7 +1196,7 @@
         var r = await fetch('/reordenar', {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({itens: dadosAtual.ordem, instrucao: instrucao})
+          body: JSON.stringify({itens: dadosAtual.ordem, instrucao: instrucao, historico_id: window._hist ? window._hist.id : null})
         });
         var resp = await r.json();
         if (resp.erro) { chatMsgs.innerHTML += '<div style="color:#c00;margin-bottom:4px;">✗ ' + resp.erro + '</div>'; return; }
